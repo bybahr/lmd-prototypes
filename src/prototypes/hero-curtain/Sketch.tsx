@@ -47,13 +47,12 @@ function L({ x1, y1, x2, y2, d = 0, cls = 'line' }: { x1: number; y1: number; x2
   return <line x1={x1} y1={y1} x2={x2} y2={y2} pathLength={1} className={`hc-draw ${cls}`} style={dl(d)} />
 }
 
-function Balloon({ x, y, tx, ty, label, d }: { x: number; y: number; tx: number; ty: number; label: string; d: number }) {
+function Callout({ x, y, tx, ty, label, d, anchor = 'start' }: { x: number; y: number; tx: number; ty: number; label: string; d: number; anchor?: 'start' | 'end' }) {
   return (
     <g>
       <L x1={x} y1={y} x2={tx} y2={ty} d={d} cls="cons" />
       <circle cx={tx} cy={ty} r={1.6} className="hc-fade dot" style={dl(d + 0.5)} />
-      <circle cx={x} cy={y} r={7.5} pathLength={1} className="hc-draw line" style={dl(d)} />
-      <text x={x} y={y + 2.6} textAnchor="middle" className="hc-fade t-balloon" style={dl(d + 0.4)}>
+      <text x={x + (anchor === 'start' ? 3 : -3)} y={y + 2.2} textAnchor={anchor} className="hc-fade t-small" style={dl(d + 0.4)}>
         {label}
       </text>
     </g>
@@ -96,7 +95,7 @@ export default function Sketch({ compact = false }: { compact?: boolean }) {
         .hc-sk .dot { fill: var(--hc-line); }
         .hc-sk text { fill: rgba(214,236,240,.82); font-family: 'IBM Plex Mono', ui-monospace, monospace; }
         .hc-sk .t-dim { font-size: ${dimFont}px; letter-spacing: .08em; }
-        .hc-sk .t-small { font-size: 6.2px; letter-spacing: .1em; }
+        .hc-sk .t-small { font-size: 6.6px; letter-spacing: .1em; }
         .hc-sk .t-big { font-size: 9px; letter-spacing: .12em; fill: #fff; font-weight: 500; }
         .hc-sk .t-balloon { font-size: 8px; fill: #fff; }
         .hc-sk .t-red { fill: #ff6b72; }
@@ -180,18 +179,12 @@ export default function Sketch({ compact = false }: { compact?: boolean }) {
       {/* ---------- balloons + title block (desktop only) ---------- */}
       {!compact && (
         <>
-          <Balloon x={44} y={92} tx={85} ty={110} label="A" d={1.2} />
-          <Balloon x={44} y={348} tx={86} ty={330} label="B" d={1.3} />
-          <Balloon x={176} y={392} tx={213} ty={384} label="C" d={1.4} />
-          <Balloon x={76} y={432} tx={126} ty={448} label="D" d={1.5} />
-          <Balloon x={646} y={352} tx={585} ty={323} label="E" d={1.6} />
+          <Callout x={104} y={58} tx={92} ty={44} label="A · LED DISPLAY SURFACE" d={1.2} />
+          <Callout x={104} y={360} tx={112} ty={337} label="B · LOWER BEZEL BAR" d={1.3} />
+          <Callout x={240} y={386} tx={228} ty={378} label="C · STAND COLUMN ×2" d={1.4} />
+          <Callout x={300} y={456} tx={290} ty={438} label="D · BASE FRAME + CASTERS" d={1.5} />
+          <Callout x={558} y={358} tx={574} ty={323} label="E · LEYARD BADGE" d={1.6} anchor="end" />
 
-          <g className="hc-fade" style={dl(1.7)}>
-            <text x={20} y={488} className="t-small">A  LED DISPLAY SURFACE · 135″ 16:9</text>
-            <text x={20} y={498} className="t-small">B  LOWER BEZEL BAR</text>
-            <text x={20} y={508} className="t-small">C  STAND COLUMN ×2</text>
-            <text x={20} y={518} className="t-small">D  BASE FRAME + CASTERS · E  LEYARD BADGE</text>
-          </g>
 
           <g className="hc-fade" style={dl(1.8)}>
             <rect x={440} y={478} width={240} height={44} className="thin" />

@@ -186,11 +186,11 @@ function Products() {
               key={c.t}
               href="#products"
               className={`hc-rise group relative flex flex-col overflow-hidden rounded-[4px] border border-white/10 bg-[#0d1316] transition hover:border-white/30 ${
-                c.lead ? 'sm:col-span-2' : ''
+                c.lead ? 'border-[rgba(224,65,74,0.45)]' : ''
               }`}
               style={{ transitionDelay: `${(i % 4) * 70}ms` }}
             >
-              <div className={`relative overflow-hidden ${c.lead ? 'aspect-[2.15/1]' : 'aspect-[4/3]'} bg-[radial-gradient(ellipse_at_center,#1a2427,#0d1316_70%)]`}>
+              <div className={`relative overflow-hidden aspect-[4/3] bg-[radial-gradient(ellipse_at_center,#1a2427,#0d1316_70%)]`}>
                 <img
                   src={IMG(c.img)}
                   alt=""

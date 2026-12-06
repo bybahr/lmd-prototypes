@@ -87,7 +87,12 @@ export default function Hero({ lang }: { lang: Lang }) {
 
       const { D } = curtainGeometry(W, H, mobile)
       const start = H - (mobile ? 18 : 26) // lower run starts near the bottom
-      const end = -10 // lower run just past the top
+      // Desktop: the lower run travels past the top of the hero.
+      // Phone: the product sits low, so stop just above it and fade out there.
+      let end = -10
+      if (mobile && canvasRef.current) {
+        end = canvasRef.current.getBoundingClientRect().top - sticky.getBoundingClientRect().top - 24
+      }
       const e = ease(clamp((p - 0.02) / 0.86))
       const yR = start + (end - start) * e
       const yL = yR - D
@@ -218,14 +223,14 @@ export default function Hero({ lang }: { lang: Lang }) {
               src="/hero-curtain/m135-cutout.png"
               alt="Leyard M135 all-in-one LED video wall on its mobile stand"
               className="absolute select-none"
-              style={{ ...box(80, 28, 520, 444), filter: 'drop-shadow(0 0 1px rgba(255,255,255,.18))' }}
+              style={{ ...box(80, 28, 520, 444), filter: 'brightness(1.25) drop-shadow(0 0 1px rgba(255,255,255,.22))' }}
               draggable={false}
             />
             {/* the client's intro video, in the screen area */}
             <div className="absolute overflow-hidden bg-black" style={screen}>
               <video
                 ref={videoRef}
-                className="h-full w-full object-cover"
+                className="h-full w-full scale-[1.42] object-cover"
                 src="/shared/leyardme/intro-video.mp4"
                 autoPlay
                 muted
@@ -255,7 +260,7 @@ export default function Hero({ lang }: { lang: Lang }) {
         {!reduced && (
           <div
             ref={tagRef}
-            className={`hc-mono pointer-events-none absolute ${rtl ? 'left-6 md:left-9' : 'right-6 md:right-9'} text-[10px] uppercase tracking-[0.18em]`}
+            className={`pointer-events-none absolute ${rtl ? 'hc-ar left-6 text-[12px] md:left-9' : 'hc-mono right-6 text-[10px] uppercase tracking-[0.18em] md:right-9'}`}
             style={{ top: 'var(--yR, 100%)' }}
           >
             <div className="-translate-y-[calc(100%+8px)] text-[rgba(214,236,240,0.8)]">▲ {t.above}</div>
@@ -301,7 +306,7 @@ export default function Hero({ lang }: { lang: Lang }) {
           </p>
           <h1
             className={`mt-4 text-white md:mt-6 ${
-              rtl ? 'text-[34px] font-bold leading-[1.25] md:text-[56px]' : 'hc-display text-[30px] font-semibold leading-[1.02] md:text-[clamp(40px,4.4vw,68px)]'
+              rtl ? 'text-[34px] font-bold leading-[1.25] md:text-[56px]' : 'hc-display text-[30px] font-semibold leading-[1.02] md:text-[clamp(36px,3.7vw,60px)]'
             }`}
           >
             {t.h1[0]}
