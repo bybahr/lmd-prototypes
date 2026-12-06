@@ -569,14 +569,9 @@ function FinalFrame({
           {!L.phone && <p className="ha-cat__shown">{copy.product.shown}</p>}
         </div>
         {!L.phone && (
-          <div className="flex shrink-0 flex-col items-end gap-3" style={{ pointerEvents: on ? 'auto' : 'none' }}>
-            <a href="#contact" className="ha-btn ha-btn--paper">
-              {copy.ctaPrimary} <span aria-hidden>{rtl ? '←' : '→'}</span>
-            </a>
-            <a href="#products" className="ha-cat__link">
-              {copy.ctaSecondary} {rtl ? '←' : '→'}
-            </a>
-          </div>
+          <a href="#contact" className="ha-btn ha-btn--paper shrink-0" style={{ pointerEvents: on ? 'auto' : 'none' }}>
+            {copy.ctaPrimary}
+          </a>
         )}
       </div>
 
@@ -588,14 +583,11 @@ function FinalFrame({
         />
       )}
 
-      {/* phone: one action, one quiet link */}
+      {/* phone: the one action */}
       {L.phone && (
         <div className="absolute inset-x-5" style={{ top: L.factsTop + 20, ...rise(t.facts), pointerEvents: on ? 'auto' : 'none' }}>
-          <a href="#contact" className="ha-btn ha-btn--red w-full justify-between">
-            {copy.ctaPrimary} <span aria-hidden>{rtl ? '←' : '→'}</span>
-          </a>
-          <a href="#products" className="ha-textlink mt-3 inline-block">
-            {copy.ctaSecondary} {rtl ? '←' : '→'}
+          <a href="#contact" className="ha-btn ha-btn--red w-full justify-center">
+            {copy.ctaPrimary}
           </a>
         </div>
       )}

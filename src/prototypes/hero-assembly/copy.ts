@@ -27,7 +27,6 @@ export const COPY = {
       note: '600 × 337.5 mm · 1 of the 64 in the wall shown',
     },
     ctaPrimary: 'Request a quote',
-    ctaSecondary: 'Explore products',
     scroll: 'Scroll to assemble',
   },
 } as const

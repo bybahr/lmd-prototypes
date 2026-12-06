@@ -241,15 +241,6 @@
     font-weight: 600;
     color: var(--ha-navy);
   }
-  .ha-cat__link {
-    font-size: 13px;
-    font-weight: 600;
-    color: #f2f1ec;
-    border-bottom: 1px solid rgba(242, 241, 236, 0.5);
-  }
-  .ha-cat__link:hover {
-    border-color: #f2f1ec;
-  }
   .ha-textlink:hover {
     color: var(--ha-red);
   }
