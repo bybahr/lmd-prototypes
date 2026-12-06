@@ -56,8 +56,3 @@
   }
 }
 
-/* Line drawing styles */
-.hc-sk .line { fill: none; stroke: var(--hc-navy); stroke-width: 1.1; }
-.hc-sk .thin { fill: none; stroke: var(--hc-navy); stroke-width: 0.6; opacity: 0.7; }
-.hc-sk .dash { fill: none; stroke: var(--hc-navy); stroke-width: 0.6; opacity: 0.4; stroke-dasharray: 5 4; }
-.hc-sk text { fill: var(--hc-navy); font-family: 'Mona Sans', system-ui, sans-serif; font-weight: 500; }

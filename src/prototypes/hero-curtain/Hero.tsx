@@ -1,20 +1,25 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
-import { COMPOSITION_ASPECT, TILES, TileSketch, inTile } from './tiles'
+import Sketch, { GRID, SCREEN, VIEWBOX, box } from './Sketch'
 import { copy, type Lang } from './copy'
 
 /*
- * Approach D, "The Curtain", with tiles.
- * Two stacked layers share one composition of four tiles:
- *   - sheet layer: paper white, each tile is its product's line drawing
- *   - product layer: flat brand grey, each tile is the real product photo
- *     (plus the client's intro video in the M135's screen)
- * The product layer is clipped below a stepped line. Scroll raises the line;
- * because the tiles sit at different heights it reveals them one by one,
- * and the caption on the left follows the tile being revealed.
+ * Approach D, "The Curtain", with a tiled screen.
+ * Three stacked layers share one stage box:
+ *   A. sheet: paper + the navy line drawing of the Leyard M135 (Sketch.tsx),
+ *      its screen drawn as a grid of tiles
+ *   B. product: flat brand grey + the real M135 (cut out of
+ *      /shared/leyardme/product-m135.webp) with the client's intro video in its screen,
+ *      clipped below the stepped curtain line
+ *   C. cover: a second copy of the sheet, clipped to the screen tiles that are
+ *      below the line but not yet revealed
+ * So the stand and frame follow the line smoothly, while the screen turns real
+ * tile by tile: once the line has passed a tile, its drawing slips up and away.
  */
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) * 0.7 + t * 0.3
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
+const TILE_MS = 320
 
 function useMedia(q: string) {
   const [m, setM] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches)
@@ -35,6 +40,8 @@ function geometry(W: number, H: number, mobile: boolean) {
   return { xs, sw, D }
 }
 
+const N = GRID.cols * GRID.rows
+
 export default function Hero({ lang }: { lang: Lang }) {
   const t = copy[lang]
   const rtl = lang === 'ar'
@@ -44,47 +51,49 @@ export default function Hero({ lang }: { lang: Lang }) {
   const sectionRef = useRef<HTMLElement>(null)
   const stickyRef = useRef<HTMLDivElement>(null)
   const sceneRef = useRef<HTMLDivElement>(null)
+  const coverRef = useRef<HTMLDivElement>(null)
   const lineRef = useRef<SVGPathElement>(null)
   const lineSvgRef = useRef<SVGSVGElement>(null)
-  const compRef = useRef<HTMLDivElement>(null)
-  const tileRefs = useRef<(HTMLDivElement | null)[]>([])
+  const stageRef = useRef<HTMLDivElement>(null)
 
-  const [active, setActive] = useState(reduced ? 0 : -1)
+  const [step, setStep] = useState(reduced ? 2 : 0)
 
   useLayoutEffect(() => {
     const section = sectionRef.current
     const sticky = stickyRef.current
     const scene = sceneRef.current
-    if (!section || !sticky || !scene) return
-    let raf = 0
-    let last = -1
+    const cover = coverRef.current
+    const stage = stageRef.current
+    if (!section || !sticky || !scene || !cover || !stage) return
 
-    const render = () => {
+    // per-tile reveal progress: 0 = drawing, 1 = real
+    const rev = new Float32Array(N).fill(reduced ? 1 : 0)
+    let raf = 0
+    let prev = 0
+
+    const tick = (now: number) => {
       raf = 0
+      const dt = prev ? Math.min(64, now - prev) : 16
+      prev = now
       const W = sticky.clientWidth
       const H = sticky.clientHeight
       const rect = section.getBoundingClientRect()
       const p = reduced ? 1 : clamp(-rect.top / Math.max(1, rect.height - H))
-      if (Math.abs(p - last) < 0.0005 && last !== -1) return
-      last = p
+      const origin = sticky.getBoundingClientRect()
+      const st = stage.getBoundingClientRect()
 
       const { xs, sw, D } = geometry(W, H, mobile)
-      const origin = sticky.getBoundingClientRect()
       const start = H - (mobile ? 18 : 28)
-      // Desktop: the lower run travels past the top. Phone: it stops just above the tiles.
-      let end = -6
-      if (mobile && compRef.current) end = compRef.current.getBoundingClientRect().top - origin.top - 24
+      // Desktop: the lower run travels past the top. Phone: it stops just above the product.
+      const end = mobile ? st.top - origin.top - 24 : -6
       const yR = start + (end - start) * ease(clamp((p - 0.02) / 0.86))
       const yL = yR - D
-
       const X = (x: number) => (rtl ? W - x : x)
       const k = sw / 2
       const edge = `M ${X(-4)} ${yL} L ${X(xs)} ${yL} C ${X(xs + k)} ${yL} ${X(xs + sw - k)} ${yR} ${X(xs + sw)} ${yR} L ${X(W + 4)} ${yR}`
-      scene.style.clipPath = p >= 0.995 ? 'none' : `path('${edge} L ${X(W + 4)} ${H + 4} L ${X(-4)} ${H + 4} Z')`
       lineRef.current?.setAttribute('d', edge)
       if (lineSvgRef.current) lineSvgRef.current.style.opacity = p > 0.92 ? '0' : '1'
 
-      // Which tile is being revealed? Line height at a given x:
       const yAt = (x: number) => {
         const u = rtl ? W - x : x
         if (u <= xs) return yL
@@ -92,117 +101,125 @@ export default function Hero({ lang }: { lang: Lang }) {
         const s = (u - xs) / sw
         return yL + D * s * s * (3 - 2 * s)
       }
-      let crossing = -1
-      let crossingF = 0
-      let lastDone = -1
-      let lastDoneGap = Infinity
-      tileRefs.current.forEach((el, i) => {
-        if (!el) return
-        const r = el.getBoundingClientRect()
-        const top = r.top - origin.top
-        const y = yAt(r.left - origin.left + r.width / 2)
-        const f = clamp((top + r.height - y) / r.height)
-        if (f > 0 && f < 1 && f > crossingF) {
-          crossing = i
-          crossingF = f
+
+      // Screen tiles in sticky coordinates
+      const sx = (st.width / VIEWBOX.w)
+      const sy = (st.height / VIEWBOX.h)
+      const left0 = st.left - origin.left + (SCREEN.x - VIEWBOX.x) * sx
+      const top0 = st.top - origin.top + (SCREEN.y - VIEWBOX.y) * sy
+      const tw = (SCREEN.w / GRID.cols) * sx
+      const th = (SCREEN.h / GRID.rows) * sy
+
+      // The product layer shows everything below the line, plus the whole screen:
+      // the screen is governed only by the tiles (layer C), never cut by the curve.
+      // Both subpaths wind the same way, so path() fills their union.
+      const sw2 = SCREEN.w * sx
+      const sh2 = SCREEN.h * sy
+      // Mirroring for RTL flips the curtain's winding, so flip the rectangle's too.
+      const screenRect = rtl
+        ? `M ${left0} ${top0} V ${top0 + sh2} H ${left0 + sw2} V ${top0} Z`
+        : `M ${left0} ${top0} H ${left0 + sw2} V ${top0 + sh2} H ${left0} Z`
+      const below = `${edge} L ${X(W + 4)} ${H + 4} L ${X(-4)} ${H + 4} Z`
+      scene.style.clipPath = p >= 0.995 ? 'none' : `path('${below} ${screenRect}')`
+
+      let d = ''
+      let moving = false
+      for (let r = 0; r < GRID.rows; r++) {
+        for (let c = 0; c < GRID.cols; c++) {
+          const i = r * GRID.cols + c
+          const x = left0 + c * tw
+          const y = top0 + r * th
+          // a tile turns once the line has passed most of it
+          const target = yAt(x + tw / 2) < y + th * 0.3 ? 1 : 0
+          if (rev[i] !== target) {
+            const stepAmt = dt / TILE_MS
+            rev[i] = target > rev[i] ? Math.min(1, rev[i] + stepAmt) : Math.max(0, rev[i] - stepAmt)
+            moving = true
+          }
+          const covered = 1 - easeOut(rev[i])
+          if (covered > 0.001) {
+            // the drawing stays on the top part of the tile and slips upward
+            const h = th * covered
+            d += `M ${x} ${y} H ${x + tw} V ${y + h} H ${x} Z `
+          }
         }
-        if (f >= 1 && top - y < lastDoneGap) {
-          lastDone = i
-          lastDoneGap = top - y
-        }
-      })
-      setActive(crossing >= 0 ? crossing : lastDone)
+      }
+      cover.style.clipPath = d ? `path('${d}')` : 'inset(100% 0 0 0)'
+      setStep(p < 0.12 ? 0 : p < 0.86 ? 1 : 2)
+      if (moving) req()
     }
     const req = () => {
-      if (!raf) raf = requestAnimationFrame(render)
+      if (!raf) raf = requestAnimationFrame(tick)
     }
-    render()
-    window.addEventListener('scroll', req, { passive: true })
-    const ro = new ResizeObserver(() => {
-      last = -1
-      req()
-    })
+    const onScroll = () => req()
+    req()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    const ro = new ResizeObserver(req)
     ro.observe(sticky)
     return () => {
-      window.removeEventListener('scroll', req)
+      window.removeEventListener('scroll', onScroll)
       ro.disconnect()
       if (raf) cancelAnimationFrame(raf)
     }
   }, [mobile, rtl, reduced])
 
-  // The composition sits in the same place in both layers, so drawing and photo line up.
-  const compStyle: CSSProperties = mobile
-    ? { left: '4vw', width: '92vw', bottom: '6svh', aspectRatio: String(COMPOSITION_ASPECT) }
+  // Same stage box in every layer, so the drawing and the product line up exactly.
+  const stageStyle: CSSProperties = mobile
+    ? { left: '4vw', width: '92vw', bottom: '6svh', aspectRatio: `${VIEWBOX.w} / ${VIEWBOX.h}` }
     : {
-        top: 'calc(50% + 20px)',
-        [rtl ? 'left' : 'right']: '3.5vw',
-        width: `min(50vw, calc((100svh - 200px) * ${COMPOSITION_ASPECT}))`,
-        aspectRatio: String(COMPOSITION_ASPECT),
+        top: 'calc(50% + 24px)',
+        [rtl ? 'left' : 'right']: '2.5vw',
+        width: 'min(53vw, calc((100svh - 170px) * 1.19))',
+        aspectRatio: `${VIEWBOX.w} / ${VIEWBOX.h}`,
         transform: 'translateY(-50%)',
       }
 
-  const cap = active >= 0 ? t.captions[TILES[active].id] : t.idle
   const side = rtl ? 'right-[max(24px,5vw)]' : 'left-[max(24px,5vw)]'
   // Height of the band under the line's left run at rest: 28px + step drop (see geometry()).
   const band = 'calc(28px + clamp(60px, 10svh, 120px))'
+
+  const sheet = (
+    <>
+      <div className="absolute" style={stageStyle}>
+        <Sketch compact={mobile} />
+      </div>
+    </>
+  )
 
   return (
     <section
       ref={sectionRef}
       className="relative"
       style={{ height: reduced ? '100svh' : mobile ? '230svh' : '280svh' }}
-      aria-label="Four Leyard products, from drawing to product"
+      aria-label="Leyard M135, from drawing to product"
     >
       <div ref={stickyRef} className="sticky top-0 h-[100svh] min-h-[620px] overflow-hidden bg-[var(--hc-paper)] text-[var(--hc-navy)]">
-        {/* ---------- Sheet: line drawings ---------- */}
-        <div className="absolute" style={compStyle}>
-          {TILES.map((tile) => (
-            <div
-              key={tile.id}
-              className="absolute border border-[var(--hc-navy)]/25"
-              style={{ left: `${tile.at.l}%`, top: `${tile.at.t}%`, width: `${tile.at.w}%`, height: `${tile.at.h}%` }}
-            >
-              <TileSketch crop={tile.crop} delay={tile.delay}>
-                {tile.sketch}
-              </TileSketch>
-            </div>
-          ))}
-        </div>
+        {/* A. sheet */}
+        {sheet}
 
-        {/* ---------- Product: flat grey, clipped by the curtain ---------- */}
+        {/* B. product, clipped by the curtain */}
         <div ref={sceneRef} className="absolute inset-0 bg-[var(--hc-grey)]" style={{ clipPath: 'inset(100% 0 0 0)' }}>
-          <div ref={compRef} className="absolute" style={compStyle}>
-            {TILES.map((tile, i) => (
-              <div
-                key={tile.id}
-                ref={(el) => void (tileRefs.current[i] = el)}
-                className="absolute overflow-hidden bg-white"
-                style={{ left: `${tile.at.l}%`, top: `${tile.at.t}%`, width: `${tile.at.w}%`, height: `${tile.at.h}%` }}
-              >
-                <img
-                  src={tile.src}
-                  alt={t.captions[tile.id].name}
-                  draggable={false}
-                  className="absolute max-w-none select-none"
-                  style={{
-                    left: `${(-tile.crop.x / tile.crop.w) * 100}%`,
-                    top: `${(-tile.crop.y / tile.crop.h) * 100}%`,
-                    width: `${(tile.photo.w / tile.crop.w) * 100}%`,
-                    height: `${(tile.photo.h / tile.crop.h) * 100}%`,
-                  }}
-                />
-                {tile.screen && (
-                  <div className="absolute overflow-hidden bg-black" style={inTile(tile.crop, tile.screen)}>
-                    {/* The source video is letterboxed; scale to fill the 16:9 screen. */}
-                    <video className="h-full w-full scale-[1.42] object-cover" src="/shared/leyardme/intro-video.mp4" autoPlay muted loop playsInline preload="auto" />
-                  </div>
-                )}
-              </div>
-            ))}
+          <div ref={stageRef} className="absolute" style={stageStyle}>
+            <img
+              src="/hero-curtain/m135-cutout.png"
+              alt="Leyard M135 all-in-one LED video wall on its mobile stand"
+              className="absolute select-none"
+              style={box(80, 28, 520, 444)}
+              draggable={false}
+            />
+            <div className="absolute overflow-hidden bg-black" style={box(86, 35, 506, 284)}>
+              {/* The source video is letterboxed; scale to fill the 16:9 screen. */}
+              <video className="h-full w-full scale-[1.42] object-cover" src="/shared/leyardme/intro-video.mp4" autoPlay muted loop playsInline preload="auto" />
+            </div>
           </div>
         </div>
 
-        {/* ---------- The curtain line: flat red ---------- */}
+        {/* C. drawing still on the screen tiles that have not turned yet */}
+        <div ref={coverRef} className="absolute inset-0 bg-[var(--hc-paper)]" style={{ clipPath: 'inset(100% 0 0 0)' }} aria-hidden>
+          {sheet}
+        </div>
+
+        {/* The curtain line: flat red */}
         <svg ref={lineSvgRef} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
           <path ref={lineRef} fill="none" stroke="var(--hc-red)" strokeWidth="2" />
         </svg>
@@ -224,24 +241,21 @@ export default function Hero({ lang }: { lang: Lang }) {
                   {t.links[2][0]}
                 </a>
               </div>
-              <Caption cap={cap} active={active} mobile />
+              <Caption t={t} step={step} mobile />
             </div>
           ) : (
             <>
-              {/* top: what we do, one action, quiet links */}
               <div className={`absolute z-10 ${side} top-[max(116px,15svh)] w-[min(34vw,460px)]`}>
                 <p className="text-[18px] leading-[1.55]">{t.lede}</p>
-                <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center gap-2 rounded-[2px] bg-[var(--hc-red)] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#93212a]"
-                  >
-                    {t.cta}
-                    <span aria-hidden className={rtl ? 'rotate-180' : ''}>
-                      →
-                    </span>
-                  </a>
-                </div>
+                <a
+                  href="#contact"
+                  className="mt-7 inline-flex items-center gap-2 rounded-[2px] bg-[var(--hc-red)] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#93212a]"
+                >
+                  {t.cta}
+                  <span aria-hidden className={rtl ? 'rotate-180' : ''}>
+                    →
+                  </span>
+                </a>
                 <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[14px]">
                   {t.links.map(([label, href]) => (
                     <li key={label}>
@@ -251,10 +265,10 @@ export default function Hero({ lang }: { lang: Lang }) {
                     </li>
                   ))}
                 </ul>
-                <Caption cap={cap} active={active} viewLabel={t.view} />
+                <Caption t={t} step={step} />
               </div>
 
-              {/* bottom: the headline sits on the curtain line's resting height */}
+              {/* the headline rests on the curtain line */}
               <h1 className={`absolute z-10 ${side}`} style={{ bottom: `calc(${band} + 18px)` }}>
                 <span className="block text-[clamp(22px,2.1vw,32px)] font-medium">{t.h1Small}</span>
                 <span
@@ -264,7 +278,7 @@ export default function Hero({ lang }: { lang: Lang }) {
                 </span>
               </h1>
 
-              {/* facts, in the band under the line's left run */}
+              {/* facts from the brief, in the band under the line */}
               <dl
                 className={`absolute bottom-0 z-10 ${side} flex items-center`}
                 style={{ height: band, width: rtl ? 'calc(43vw - max(24px,5vw) - 24px)' : 'calc(57vw - max(24px,5vw) - 24px)' }}
@@ -284,32 +298,16 @@ export default function Hero({ lang }: { lang: Lang }) {
   )
 }
 
-function Caption({
-  cap,
-  active,
-  mobile,
-  viewLabel,
-}: {
-  cap: { name: string; spec: string }
-  active: number
-  mobile?: boolean
-  viewLabel?: string
-}) {
+function Caption({ t, step, mobile }: { t: (typeof copy)[Lang]; step: number; mobile?: boolean }) {
   return (
-    <div className={`${mobile ? 'mt-6' : 'mt-12'} border-t border-[var(--hc-navy)]/20 pt-4`} aria-live="polite">
-      <div key={active} className="hc-fade" style={{ ['--d' as string]: '0s' }}>
-        <div>
-          <span className={`${mobile ? 'text-[16px]' : 'text-[22px]'} font-semibold`} dir="ltr">
-            {cap.name}
-          </span>
-        </div>
-        <p className={`mt-1 ${mobile ? 'text-[13px]' : 'text-[15px]'} opacity-75`}>{cap.spec}</p>
-        {!mobile && active >= 0 && viewLabel && (
-          <a href="#products" className="mt-2 inline-block text-[14px] font-semibold text-[var(--hc-red)]">
-            {viewLabel} →
-          </a>
-        )}
+    <div className={`${mobile ? 'mt-6' : 'mt-12'} border-t border-[var(--hc-navy)]/20 pt-4`}>
+      <div className={`${mobile ? 'text-[16px]' : 'text-[22px]'} font-semibold`}>
+        {t.product.name}
       </div>
+      <p className={`mt-1 ${mobile ? 'text-[13px]' : 'text-[15px]'} opacity-75`}>{t.product.spec}</p>
+      <p key={step} className={`hc-fade mt-3 ${mobile ? 'text-[13px]' : 'text-[14px]'} opacity-60`} style={{ ['--d' as string]: '0s' }} aria-live="polite">
+        {t.stages[step]}
+      </p>
     </div>
   )
 }
