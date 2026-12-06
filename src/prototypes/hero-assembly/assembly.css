@@ -12,9 +12,6 @@
     background: var(--ha-paper);
     color: var(--ha-navy);
   }
-  .ha-root[dir='rtl'] {
-    font-family: 'IBM Plex Sans Arabic', 'Mona Sans', sans-serif;
-  }
 
   /* ---------- line drawing ---------- */
   .ha-ln {
@@ -142,6 +139,13 @@
   .ha-btn--red:hover {
     background: var(--ha-red-dark);
   }
+  .ha-btn--paper {
+    background: var(--ha-paper);
+    color: var(--ha-red);
+  }
+  .ha-btn--paper:hover {
+    background: #fff;
+  }
   .ha-btn--line {
     border: 1.5px solid var(--ha-navy);
     color: var(--ha-navy);
@@ -197,7 +201,7 @@
   }
 
   .ha-cat {
-    border-top: 1px solid rgba(242, 241, 236, 0.35);
+    border-top: 1px solid rgba(242, 241, 236, 0.45);
     padding-top: 14px;
     color: #f2f1ec;
     display: flex;
@@ -212,12 +216,12 @@
   .ha-cat__spec {
     margin-top: 3px;
     font-size: 13px;
-    color: rgba(242, 241, 236, 0.75);
+    color: rgba(242, 241, 236, 0.88);
   }
   .ha-cat__shown {
     margin-top: 2px;
     font-size: 12px;
-    color: rgba(242, 241, 236, 0.5);
+    color: rgba(242, 241, 236, 0.72);
   }
 
   .ha-index__label {

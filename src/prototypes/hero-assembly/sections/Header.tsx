@@ -3,7 +3,7 @@ import type { Copy } from '../copy'
 
 const HREFS = ['#products', '#markets', '#projects', '#about', '#services', '#contact']
 
-export default function Header({ copy, onLang }: { copy: Copy; onLang: () => void }) {
+export default function Header({ copy }: { copy: Copy }) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -12,17 +12,14 @@ export default function Header({ copy, onLang }: { copy: Copy; onLang: () => voi
         <a href="#top" className="shrink-0" aria-label="Leyard Middle East, home">
           <img src="/shared/leyardme/logo-color.png" alt="Leyard Middle East" className="h-[22px] w-auto md:h-[26px]" />
         </a>
-        <nav className="ms-6 hidden items-center gap-7 lg:flex" aria-label="Main">
+        <nav className="ms-auto hidden items-center gap-7 lg:flex" aria-label="Main">
           {copy.nav.map((n, i) => (
             <a key={n} href={HREFS[i]} className="ha-navlink">
               {n}
             </a>
           ))}
         </nav>
-        <div className="ms-auto flex items-center gap-3">
-          <button onClick={onLang} className="ha-navlink h-9 rounded-[2px] border border-[#112228]/25 px-3 text-[13px] hover:border-[#112228]" aria-label="Switch language">
-            {copy.langSwitch}
-          </button>
+        <div className="ms-auto flex items-center gap-3 lg:ms-9">
           <a href="#contact" className="ha-btn ha-btn--red hidden !h-9 !px-4 !text-[13px] sm:inline-flex">
             {copy.sales}
           </a>

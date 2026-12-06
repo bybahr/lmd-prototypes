@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import './assembly.css'
-import { COPY, type Lang } from './copy'
+import { COPY } from './copy'
 import AssemblyHero from './hero/AssemblyHero'
 import Header from './sections/Header'
 
 const FONTS =
-  'https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap'
+  'https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&display=swap'
 
 function useFonts() {
   useEffect(() => {
@@ -24,16 +24,13 @@ function useFonts() {
 
 export default function Page() {
   useFonts()
-  // ?lang=ar opens the Arabic (RTL) view directly, handy for the meeting.
-  const [lang, setLang] = useState<Lang>(() => (new URLSearchParams(window.location.search).get('lang') === 'ar' ? 'ar' : 'en'))
-  const rtl = lang === 'ar'
-  const copy = COPY[lang]
+  const copy = COPY.en
 
   return (
-    <div id="top" className="ha-root min-h-screen" dir={rtl ? 'rtl' : 'ltr'} lang={lang}>
-      <Header copy={copy} onLang={() => setLang(rtl ? 'en' : 'ar')} />
+    <div id="top" className="ha-root min-h-screen" lang="en">
+      <Header copy={copy} />
       <main>
-        <AssemblyHero copy={copy} rtl={rtl} />
+        <AssemblyHero copy={copy} rtl={false} />
       </main>
     </div>
   )

@@ -47,7 +47,7 @@ import { useHeroProgress, useReducedMotion, useViewport } from './useHeroProgres
 //   0.24–0.54  parts slide together, the drawing fills in with flat tones
 //   0.50–0.70  the cabinet turns to face you and the LED face lights up red
 //   0.70–0.92  camera pulls back: the cabinet becomes one tile of an 8 x 8 wall, tiles light with the video
-//   0.80–0.96  a flat navy wall shape slides in behind it: the installed wall
+//   0.80–0.96  a flat red wall shape slides in behind it: the installed wall
 
 const DEG = Math.PI / 180
 const HEADER = 72
@@ -58,6 +58,7 @@ const GRID = 8 // 8 x 8 cabinets of 600 x 337.5 mm = 4.8 x 2.7 m
 const FOCUS = { r: 3, c: 4 }
 
 const NAVY = '#112228'
+const BLOCK = '#AF272F' // Leyard red: the one bold flat shape
 const PAPER = '#f2f1ec'
 
 function makeLayout(w: number, h: number, rtl: boolean) {
@@ -245,7 +246,7 @@ export default function AssemblyHero({ copy, rtl }: { copy: Copy; rtl: boolean }
   const worldSvg = `translate(${Cw[0] + T[0]} ${Cw[1] + T[1]}) scale(${ws}) translate(${-Cw[0]} ${-Cw[1]})`
   const worldCss = { transformOrigin: `${Cw[0]}px ${Cw[1]}px`, transform: `translate(${T[0]}px, ${T[1]}px) scale(${ws})` }
 
-  // the flat navy block slides in behind the wall; its chamfered corner echoes the cabinet's
+  // the flat red block slides in behind the wall; its chamfered corner echoes the cabinet's
   const blk = L.block
   const blockShift = (1 - t.block) * (L.phone ? L.h - blk.y : L.w - blk.x + 40)
   const c = blk.chamfer
@@ -329,7 +330,7 @@ export default function AssemblyHero({ copy, rtl }: { copy: Copy; rtl: boolean }
         {/* installed: flat navy wall shape, floor and people (behind the screen) */}
         <svg className="absolute inset-0 h-full w-full" aria-hidden>
           <g transform={blockTransform} style={{ opacity: t.block > 0 ? 1 : 0 }}>
-            <path d={blockPath} fill={NAVY} />
+            <path d={blockPath} fill={BLOCK} />
           </g>
         </svg>
 
@@ -504,7 +505,7 @@ export default function AssemblyHero({ copy, rtl }: { copy: Copy; rtl: boolean }
 
 // ---------- final frame ----------
 // Once the wall is installed: one composition instead of "headline, subhead, two buttons".
-// The headline crosses the edge of the navy block and changes colour where it overlaps it;
+// The headline crosses the edge of the red block and changes colour where it overlaps it;
 // the product gets a catalogue caption with the one primary action under it; a small market
 // index sits in the empty paper above the headline.
 
@@ -547,7 +548,7 @@ function FinalFrame({
 
   return (
     <div dir={rtl ? 'rtl' : 'ltr'} className="pointer-events-none absolute inset-0 z-10">
-      {/* headline, twice: ink on paper, light where it runs over the navy block */}
+      {/* headline, twice: ink on paper, light where it runs over the red block */}
       <div className="absolute inset-0" style={{ opacity: t.final }}>
         <div className="absolute" style={headPos}>
           <FinalHeadline lines={copy.finalTitle} rtl={rtl} phone={L.phone} tone="ink" />
@@ -568,7 +569,7 @@ function FinalFrame({
           {!L.phone && <p className="ha-cat__shown">{copy.product.shown}</p>}
         </div>
         {!L.phone && (
-          <a href="#contact" className="ha-btn ha-btn--red shrink-0" style={{ pointerEvents: on ? 'auto' : 'none' }}>
+          <a href="#contact" className="ha-btn ha-btn--paper shrink-0" style={{ pointerEvents: on ? 'auto' : 'none' }}>
             {copy.ctaPrimary} <span aria-hidden>{rtl ? '←' : '→'}</span>
           </a>
         )}
