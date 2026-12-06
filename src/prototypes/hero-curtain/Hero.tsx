@@ -42,7 +42,7 @@ const hash = (r: number, c: number) => {
   return ((h ^ (h >>> 16)) >>> 0) / 4294967295
 }
 
-const GAP_RATIO = 0.14
+const GAP_RATIO = 0.08
 const TILE_MS = 300
 const NAVY = '#112228'
 const RED = '#af272f'
@@ -79,7 +79,7 @@ function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Lay
   // Grid in modules. SAUDI on top; ARABIA below, stepped in to the right.
   // On desktop the wall is wider, so the words sit further left and leave room
   // for the screen block in the top-right corner.
-  const COLS = mobile ? 38 : 48
+  const COLS = mobile ? 38 : 56
   const ROWS = 18
   const lit = new Map<string, 'on' | 'red'>()
   word('SAUDI', mobile ? 1 : 3, 2, lit)
@@ -105,7 +105,7 @@ function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Lay
   const HEADER = 80
   const media = mobile
     ? { c0: 29, c1: 37, r0: 2, r1: 8 }
-    : { c0: 31, c1: COLS - 1, r0: Math.min(2, Math.ceil((HEADER - top) / p)), r1: 8 }
+    : { c0: 35, c1: COLS - 1, r0: Math.min(2, Math.ceil((HEADER - top) / p)), r1: 8 }
   const isMedia = (r: number, c: number) => {
     if (lit.has(`${r}-${c}`)) return false
     const inside = r >= media.r0 && r <= media.r1 && c >= media.c0 && c <= media.c1
@@ -143,6 +143,8 @@ function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Lay
       if (r >= ROWS && !l) continue
       if (!l) {
         if (r >= 9 && c < lowerStart) continue
+        // desktop: a clear channel between the SAUDI block and the screen
+        if (!mobile && r <= media.r1 && c >= 31 && c < media.c0) continue
         // ragged, stepped edges and a few gaps
         const edge = Math.min(r, r >= 9 ? c - lowerStart : c)
         if (r <= 1 && c < 6 - r * 3) continue
@@ -169,9 +171,23 @@ function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Lay
     }
     // above the paragraph: rows 12-16 of the wall's rhythm, longest at the bottom
     ;[0.22, 0.4, 0.7, 0.52, 0.86].forEach((reach, i) => band(12 + i, top + (12 + i) * p, reach))
-    // under the paragraph: two rows running off the bottom edge
-    band(30, H - 1.55 * p, 0.62)
-    band(31, H - 0.55 * p, 0.38)
+    // under the paragraph: a ragged spill off the bottom-left corner, rows of
+    // uneven length, broken up, with a few strays
+    const bottom = [
+      { r: 28, y: H - 3.6 * p, reach: 0.18, holes: 0.3 },
+      { r: 29, y: H - 2.6 * p, reach: 0.5, holes: 0.28 },
+      { r: 30, y: H - 1.6 * p, reach: 0.34, holes: 0.2 },
+      { r: 31, y: H - 0.6 * p, reach: 0.72, holes: 0.24 },
+    ]
+    bottom.forEach(({ r, y, reach, holes }) => {
+      const n = Math.max(1, Math.round(maxCols * reach))
+      for (let k = 0; k < n + 3; k++) {
+        const h = hash(r + 90, k + 90)
+        // past the row's end only a few strays survive
+        if (k >= n ? h > 0.22 : h < holes) continue
+        cells.push({ x: -p * 0.35 + k * p, y, s, r, c: -1 - k, lit: 'off' })
+      }
+    })
   }
 
   // Box around the screen modules, for sizing the video
@@ -292,7 +308,7 @@ export default function Hero() {
         const on = easeOut(rev[i])
         // modules with content lose their drawing as they light up; empty ones stay
         // drawn (hollow), just lighter, so the letters read clearly
-        const o = Math.round((cell.lit === 'off' ? 1 - 0.6 * on : 1 - on) * 100) / 100
+        const o = Math.round((cell.lit === 'off' ? 1 - 0.78 * on : 1 - on) * 100) / 100
         if (shown[i] !== o) {
           rects[i]?.style.setProperty('opacity', String(o))
           shown[i] = o
@@ -401,7 +417,7 @@ export default function Hero() {
           ref={madeRef}
           aria-hidden
           className={`hc-display absolute z-[5] leading-[0.8] ${
-            mobile ? 'left-5 top-[118px] text-[50px]' : 'left-[max(24px,5vw)] top-[max(138px,17svh)] text-[clamp(72px,min(8.6vw,14svh),164px)]'
+            mobile ? 'left-5 top-[118px] text-[50px]' : 'left-[max(24px,5vw)] top-[max(138px,17svh)] text-[clamp(60px,min(7.2vw,12svh),138px)]'
           }`}
         >
           Made in
