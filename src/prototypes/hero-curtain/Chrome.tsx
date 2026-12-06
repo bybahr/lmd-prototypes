@@ -125,7 +125,6 @@ function Cta({ sk, className = '', style }: { sk: boolean; className?: string; s
       style={style}
     >
       <Txt sk={sk} text={copy.cta} seed={3} words={false} />
-      <span aria-hidden>→</span>
     </a>
   )
 }

@@ -98,20 +98,49 @@ function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Lay
   const clearUntil = text ? text.left + (text.right - text.left) * 0.8 : -1
   const besideText = (x: number, r: number) => r <= 1 && x + s < clearUntil
 
-  // A block of modules that becomes a screen: beside SAUDI down to its baseline,
-  // and on desktop up to the header line, filling the top-right corner.
+  // A screen grown into the wall: beside SAUDI and, on desktop, up to the header
+  // line in the top-right corner. Its edges are ragged (modules drop out towards
+  // the edges, a few strays sit outside), so it reads as part of the wall rather
+  // than a rectangle placed on it.
   const HEADER = 80
   const media = mobile
     ? { c0: 29, c1: 37, r0: 2, r1: 8 }
     : { c0: 31, c1: COLS - 1, r0: Math.min(2, Math.ceil((HEADER - top) / p)), r1: 8 }
-  const isMedia = (r: number, c: number) => r >= media.r0 && r <= media.r1 && c >= media.c0 && c <= media.c1
+  const isMedia = (r: number, c: number) => {
+    if (lit.has(`${r}-${c}`)) return false
+    const inside = r >= media.r0 && r <= media.r1 && c >= media.c0 && c <= media.c1
+    const h = hash(r * 3 + 1, c * 5 + 2)
+    if (inside) {
+      const dl = c - media.c0 // distance from the left edge
+      const dt = r - media.r0 // distance from the top edge
+      if (dl === 0) return h < 0.35
+      if (dl === 1) return h < 0.7
+      if (dt === 0) return h < 0.55 || dl > 8
+      if (dt === 1 && dl < 5) return h < 0.75
+      return h > 0.03
+    }
+    // the screen spills a little into the gap row under SAUDI ...
+    if (r === media.r1 + 1 && c >= media.c0 + 2 && c <= media.c1) return h < (c > media.c0 + 7 ? 0.55 : 0.3)
+    // ... and leaves a few strays just left of it
+    if (c === media.c0 - 1 && r > media.r0 + 1 && r < media.r1) return h < 0.22
+    return false
+  }
 
   const cells: Cell[] = []
-  for (let r = Math.min(0, media.r0); r < ROWS; r++) {
+  const add = (r: number, c: number, l: Cell['lit']) => {
+    const x = x0 + c * p
+    const y = top + r * p
+    if (!l && besideText(x, r)) return
+    // Modules with nothing to show stay drawn (hollow) after the curtain,
+    // except the few covering "IN", which fall away to reveal it.
+    const overText = !!text && x + s > text.left && x < text.right && y + s > text.top && y < text.bottom
+    cells.push({ x, y, s, r, c, lit: l || (overText ? '' : 'off') })
+  }
+  for (let r = Math.min(0, media.r0); r < ROWS + 1; r++) {
     for (let c = 0; c < COLS; c++) {
-      const key = `${r}-${c}`
-      const l = isMedia(r, c) ? 'media' : (lit.get(key) ?? '')
+      const l = isMedia(r, c) ? 'media' : (lit.get(`${r}-${c}`) ?? '')
       if (r < 0 && !l) continue
+      if (r >= ROWS && !l) continue
       if (!l) {
         if (r >= 9 && c < lowerStart) continue
         // ragged, stepped edges and a few gaps
@@ -120,20 +149,36 @@ function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Lay
         if (hash(r, c) < (edge < 2 ? 0.35 : 0.05)) continue
         if (r === ROWS - 1 && hash(c, r) < 0.5) continue
       }
-      const x = x0 + c * p
-      const y = top + r * p
-      if (!l && besideText(x, r)) continue
-      // Modules with nothing to show stay drawn (hollow) after the curtain,
-      // except the few covering "IN", which fall away to reveal it.
-      const overText = !!text && x + s > text.left && x < text.right && y + s > text.top && y < text.bottom
-      cells.push({ x, y, s, r, c, lit: l || (overText ? '' : 'off') })
+      add(r, c, l)
     }
   }
+
+  // Desktop: an uneven spill of modules down the lower left, running a little
+  // above the paragraph and on under it. Per row: how far it reaches left of the
+  // staircase edge, and (below the main wall) how far it runs right.
+  if (!mobile) {
+    const leftReach: Record<number, number> = { 13: 1, 14: 2, 15: 4, 16: 3, 17: 7, 18: 9, 19: 8, 20: 6, 21: 4, 22: 2, 23: 1 }
+    const rightReach: Record<number, number> = { 18: 11, 19: 9, 20: 7, 21: 6, 22: 3, 23: 2 }
+    for (let r = 13; r <= 23; r++) {
+      const c0 = lowerStart - leftReach[r]
+      const c1 = r >= ROWS ? lowerStart + (rightReach[r] ?? 0) : lowerStart - 1
+      for (let c = c0; c <= c1; c++) {
+        const edge = Math.min(c - c0, c1 - c)
+        if (hash(r + 40, c + 40) < (edge === 0 ? 0.45 : 0.14)) continue
+        add(r, c, '')
+      }
+    }
+  }
+
+  // Box around the screen modules, for sizing the video
+  const ms = cells.filter((c) => c.lit === 'media')
+  const mx0 = Math.min(...ms.map((c) => c.x))
+  const my0 = Math.min(...ms.map((c) => c.y))
   const mediaBox = {
-    x: x0 + media.c0 * p,
-    y: top + media.r0 * p,
-    w: (media.c1 - media.c0 + 1) * p - p * GAP_RATIO,
-    h: (media.r1 - media.r0 + 1) * p - p * GAP_RATIO,
+    x: mx0,
+    y: my0,
+    w: Math.max(...ms.map((c) => c.x + c.s)) - mx0,
+    h: Math.max(...ms.map((c) => c.y + c.s)) - my0,
   }
   return { cells, top, W, H, x0, p, cols: COLS, rows: ROWS, lowerStart, gapRatio: GAP_RATIO, mediaBox }
 }
@@ -339,10 +384,10 @@ export default function Hero() {
         </svg>
 
         {/* drawn chrome, then the real chrome clipped below the curtain */}
-        <div ref={sketchRef} className="absolute inset-0">
+        <div ref={sketchRef} className="absolute inset-0 z-[9]">
           <Chrome variant="sketch" layout={layout} mobile={mobile} onMenu={() => setMenu((m) => !m)} menuOpen={menu} />
         </div>
-        <div ref={solidRef} className="absolute inset-0" style={{ clipPath: 'inset(100% 0 0 0)' }}>
+        <div ref={solidRef} className="absolute inset-0 z-[9]" style={{ clipPath: 'inset(100% 0 0 0)' }}>
           <Chrome variant="solid" layout={layout} mobile={mobile} onMenu={() => setMenu((m) => !m)} menuOpen={menu} />
         </div>
 
