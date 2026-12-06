@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { copy } from './copy'
 
 /*
@@ -82,9 +82,9 @@ function layoutFor(W: number, H: number, mobile: boolean): Layout {
   // Lower half of the wall starts further right: an unfinished staircase.
   const lowerStart = mobile ? 2 : 7
 
-  const p = mobile ? (W * 1.0) / COLS : Math.min((W * 0.74) / COLS, (H * 0.52) / ROWS)
+  const p = mobile ? (W * 1.0) / COLS : Math.min((W * 0.74) / COLS, (H * 0.5) / ROWS)
   const x0 = W - COLS * p + p * GAP_RATIO
-  const top = mobile ? Math.max(200, H * 0.25) : Math.max(270, H * 0.31)
+  const top = mobile ? Math.max(180, H * 0.22) : Math.max(210, H * 0.25)
   const s = p * (1 - GAP_RATIO)
 
   const cells: Cell[] = []
@@ -150,7 +150,7 @@ export default function Hero() {
       const p = reduced ? 1 : clamp(-rect.top / Math.max(1, rect.height - H))
 
       const { xs, sw, D } = geometry(W, H, mobile)
-      const start = H - (mobile ? 18 : 28)
+      const start = H - (mobile ? 18 : 14)
       const end = mobile ? layout.top - 24 : -6
       const yR = start + (end - start) * ease(clamp((p - 0.02) / 0.86))
       const yL = yR - D
@@ -208,22 +208,6 @@ export default function Hero() {
     // the wall draws itself in from the top-right corner
     return (
       <svg ref={drawRef} className="hc-sk pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
-        {/* overall dimension, drawing style */}
-        {(() => {
-          const { x0, p, cols, rows, top, W, lowerStart } = layout
-          const y = top + rows * p + 10
-          const a = Math.max(x0 + lowerStart * p, 0)
-          const b = Math.min(x0 + cols * p - p * 0.14, W - 2)
-          return (
-            <g className="hc-fade" style={{ ['--d' as string]: '1.2s' }}>
-              <line x1={a} y1={y} x2={b} y2={y} className="hc-cab-in" />
-              <line x1={a} y1={y - 5} x2={a} y2={y + 5} className="hc-cab-in" />
-              <text x={a + 8} y={y + 18} className="hc-cab-t">
-                {cols - lowerStart} modules
-              </text>
-            </g>
-          )
-        })()}
         {layout.cells.map((c, i) => (
           <rect
             key={`${c.r}-${c.c}`}
@@ -276,34 +260,68 @@ export default function Hero() {
         <h1 className="sr-only">Made in Saudi Arabia</h1>
         <p
           aria-hidden
-          className={`hc-display absolute z-10 font-bold leading-[0.85] ${
-            mobile ? 'left-5 top-[92px] text-[64px]' : 'left-[max(24px,5vw)] top-[max(96px,11svh)] text-[clamp(88px,11.5vw,200px)]'
+          className={`hc-display absolute z-10 leading-[0.8] ${
+            mobile ? 'left-5 top-[90px] text-[72px]' : 'left-[max(24px,5vw)] top-[max(92px,10svh)] text-[clamp(96px,min(11vw,19svh),190px)]'
           }`}
         >
           Made in
         </p>
 
-        <div
-          className={`absolute z-10 ${
-            mobile ? 'inset-x-5' : 'left-[max(24px,5vw)] bottom-[calc(28px+clamp(60px,10svh,120px)+28px)] w-[min(27vw,380px)]'
-          }`}
-          style={mobile && layout ? { top: layout.top + layout.rows * layout.p + 44 } : undefined}
-        >
-          <p className={`opacity-80 ${mobile ? 'text-[14px] leading-relaxed' : 'text-[16px] leading-[1.6]'}`}>{copy.lede}</p>
-          <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${mobile ? 'mt-4' : 'mt-7'}`}>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-[2px] bg-[var(--hc-red)] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#93212a]"
-            >
-              {copy.cta}
-              <span aria-hidden>→</span>
-            </a>
-            <a href="#about" className="text-[14px] font-semibold underline decoration-1 underline-offset-[5px]">
-              {copy.link}
-            </a>
+        {layout && mobile && (
+          <div className="absolute inset-x-5 z-10" style={{ top: layout.top + layout.rows * layout.p + 24 }}>
+            <p className="text-[20px] leading-[1.35]">{copy.lede}</p>
+            <Actions className="mt-6" />
           </div>
-        </div>
+        )}
+
+        {layout && !mobile && <DesktopCopy layout={layout} />}
       </div>
     </section>
+  )
+}
+
+/**
+ * The paragraph starts beside the first A of ARABIA and runs on under it:
+ * a float the size of that letter makes the text wrap around it.
+ */
+function DesktopCopy({ layout }: { layout: Layout }) {
+  const { x0, p, top, W, lowerStart, cols } = layout
+  const gap = p * GAP_RATIO
+  const left = Math.max(24, W * 0.05)
+  const aLeft = x0 + lowerStart * p
+  const aRight = x0 + (lowerStart + 5) * p - gap
+  const start = top + 14.6 * p // level with the lower part of the A
+  const aBottom = top + 17 * p - gap
+  const width = aRight + p * 4 - left
+  const floatW = left + width - (aLeft - 28)
+  const dotRight = x0 + (cols - 1) * p - gap
+  return (
+    <>
+      <p
+        className="absolute z-10 text-[clamp(20px,min(1.95vw,3.4svh),36px)] leading-[1.28]"
+        style={{ left, top: start - 6, width }}
+      >
+        <span aria-hidden className="float-right" style={{ width: floatW, height: aBottom - start + 18 }} />
+        {copy.lede}
+      </p>
+      <Actions className="absolute z-10 justify-end" style={{ right: W - dotRight, top: aBottom + 30 }} />
+    </>
+  )
+}
+
+function Actions({ className = '', style }: { className?: string; style?: CSSProperties }) {
+  return (
+    <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${className}`} style={style}>
+      <a href="#about" className="text-[15px] font-medium underline decoration-1 underline-offset-[5px]">
+        {copy.link}
+      </a>
+      <a
+        href="#contact"
+        className="inline-flex items-center gap-2 rounded-[2px] bg-[var(--hc-red)] px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#93212a]"
+      >
+        {copy.cta}
+        <span aria-hidden>→</span>
+      </a>
+    </div>
   )
 }
