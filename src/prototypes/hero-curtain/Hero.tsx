@@ -153,21 +153,25 @@ function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Lay
     }
   }
 
-  // Desktop: an uneven spill of modules down the lower left, running a little
-  // above the paragraph and on under it. Per row: how far it reaches left of the
-  // staircase edge, and (below the main wall) how far it runs right.
+  // Desktop: two loose bands of modules that come in from the left edge of the
+  // screen, apart from the wall: a stepped band above the paragraph and a short
+  // band under it, along the bottom. They never cross the paragraph.
   if (!mobile) {
-    const leftReach: Record<number, number> = { 13: 1, 14: 2, 15: 4, 16: 3, 17: 7, 18: 9, 19: 8, 20: 6, 21: 4, 22: 2, 23: 1 }
-    const rightReach: Record<number, number> = { 18: 11, 19: 9, 20: 7, 21: 6, 22: 3, 23: 2 }
-    for (let r = 13; r <= 23; r++) {
-      const c0 = lowerStart - leftReach[r]
-      const c1 = r >= ROWS ? lowerStart + (rightReach[r] ?? 0) : lowerStart - 1
-      for (let c = c0; c <= c1; c++) {
-        const edge = Math.min(c - c0, c1 - c)
-        if (hash(r + 40, c + 40) < (edge === 0 ? 0.45 : 0.14)) continue
-        add(r, c, '')
+    const maxCols = Math.floor((x0 + lowerStart * p - 1.5 * p) / p)
+    const band = (r: number, y: number, reach: number) => {
+      const n = Math.max(1, Math.round(maxCols * reach))
+      for (let k = 0; k < n; k++) {
+        const fromEnd = n - 1 - k
+        if (hash(r + 60, k + 60) < (fromEnd === 0 ? 0.5 : fromEnd < 3 ? 0.25 : 0.06)) continue
+        // c < 0 keeps these apart from the wall's own columns
+        cells.push({ x: -p * 0.35 + k * p, y, s, r, c: -1 - k, lit: 'off' })
       }
     }
+    // above the paragraph: rows 12-16 of the wall's rhythm, longest at the bottom
+    ;[0.22, 0.4, 0.7, 0.52, 0.86].forEach((reach, i) => band(12 + i, top + (12 + i) * p, reach))
+    // under the paragraph: two rows running off the bottom edge
+    band(30, H - 1.55 * p, 0.62)
+    band(31, H - 0.55 * p, 0.38)
   }
 
   // Box around the screen modules, for sizing the video
