@@ -342,4 +342,3 @@ export const FaceLit = memo(function FaceLit() {
   )
 })
 
-export const HUB_SIZE = { w: HUB_W, h: HUB_H }

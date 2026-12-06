@@ -219,7 +219,7 @@ const MARKETS = [
   ['Healthcare', 'Healthcare.jpg'],
 ] as const
 const MORE_MARKETS = ['House of Worship', 'Museums', 'Rental & Staging', 'Residential', 'Retail', 'Sports & Entertainment', 'Transportation', 'Virtual Production']
-export const ALL_MARKETS = [...MARKETS.map((m) => m[0]), ...MORE_MARKETS].sort()
+const ALL_MARKETS = [...MARKETS.map((m) => m[0]), ...MORE_MARKETS].sort()
 
 function Markets() {
   return (
