@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import './styles.css'
-import Header from './Header'
 import Hero from './Hero'
 
 export default function Page() {
@@ -14,7 +13,6 @@ export default function Page() {
 
   return (
     <div className="hc min-h-screen bg-[var(--hc-paper)] text-[var(--hc-navy)]" id="top">
-      <Header />
       <main>
         <Hero />
       </main>

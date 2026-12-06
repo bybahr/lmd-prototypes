@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import Chrome from './Chrome'
 import { copy } from './copy'
 
 /*
@@ -51,7 +52,7 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
 
 type Cell = { x: number; y: number; s: number; r: number; c: number; lit: '' | 'on' | 'red' }
-type Layout = { cells: Cell[]; top: number; W: number; H: number; x0: number; p: number; cols: number; rows: number; lowerStart: number }
+type Layout = { cells: Cell[]; top: number; W: number; H: number; x0: number; p: number; cols: number; rows: number; lowerStart: number; gapRatio: number }
 
 function useMedia(q: string) {
   const [m, setM] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches)
@@ -72,7 +73,9 @@ function geometry(W: number, H: number, mobile: boolean) {
   return { xs, sw, D }
 }
 
-function layoutFor(W: number, H: number, mobile: boolean): Layout {
+type Box = { left: number; top: number; right: number; bottom: number }
+
+function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Layout {
   // Grid in modules. SAUDI on top; ARABIA below, stepped in to the right.
   const COLS = mobile ? 38 : 43
   const ROWS = 18
@@ -84,8 +87,14 @@ function layoutFor(W: number, H: number, mobile: boolean): Layout {
 
   const p = mobile ? (W * 1.0) / COLS : Math.min((W * 0.74) / COLS, (H * 0.5) / ROWS)
   const x0 = W - COLS * p + p * GAP_RATIO
-  const top = mobile ? Math.max(180, H * 0.22) : Math.max(210, H * 0.25)
+  // The letters (from row 2) always clear "Made in"; the top two rows may run
+  // beside it, with the modules under the words cut away.
+  let top = mobile ? Math.max(180, H * 0.22) : Math.max(210, H * 0.25)
+  if (text) top = Math.max(top, text.bottom + (mobile ? 16 : 22) - 2 * p)
   const s = p * (1 - GAP_RATIO)
+  const pad = p * 0.6
+  const underText = (x: number, y: number) =>
+    !!text && x + s > text.left - pad && x < text.right + pad && y + s > text.top - pad && y < text.bottom + pad
 
   const cells: Cell[] = []
   for (let r = 0; r < ROWS; r++) {
@@ -100,10 +109,13 @@ function layoutFor(W: number, H: number, mobile: boolean): Layout {
         if (hash(r, c) < (edge < 2 ? 0.35 : 0.05)) continue
         if (r === ROWS - 1 && hash(c, r) < 0.5) continue
       }
-      cells.push({ x: x0 + c * p, y: top + r * p, s, r, c, lit: l })
+      const x = x0 + c * p
+      const y = top + r * p
+      if (!l && underText(x, y)) continue
+      cells.push({ x, y, s, r, c, lit: l })
     }
   }
-  return { cells, top, W, H, x0, p, cols: COLS, rows: ROWS, lowerStart }
+  return { cells, top, W, H, x0, p, cols: COLS, rows: ROWS, lowerStart, gapRatio: GAP_RATIO }
 }
 
 export default function Hero() {
@@ -117,15 +129,27 @@ export default function Hero() {
   const drawRef = useRef<SVGSVGElement>(null)
   const lineRef = useRef<SVGPathElement>(null)
   const lineSvgRef = useRef<SVGSVGElement>(null)
+  const solidRef = useRef<HTMLDivElement>(null)
+  const sketchRef = useRef<HTMLDivElement>(null)
+  const madeRef = useRef<HTMLParagraphElement>(null)
   const [layout, setLayout] = useState<Layout | null>(null)
+  const [menu, setMenu] = useState(false)
 
   useLayoutEffect(() => {
     const sticky = stickyRef.current
-    if (!sticky) return
-    const measure = () => setLayout(layoutFor(sticky.clientWidth, sticky.clientHeight, mobile))
+    const made = madeRef.current
+    if (!sticky || !made) return
+    const measure = () => {
+      const o = sticky.getBoundingClientRect()
+      const r = made.getBoundingClientRect()
+      const text = { left: r.left - o.left, top: r.top - o.top, right: r.right - o.left, bottom: r.bottom - o.top }
+      setLayout(layoutFor(sticky.clientWidth, sticky.clientHeight, mobile, text))
+    }
     measure()
+    document.fonts?.ready.then(measure)
     const ro = new ResizeObserver(measure)
     ro.observe(sticky)
+    ro.observe(made)
     return () => ro.disconnect()
   }, [mobile])
 
@@ -134,7 +158,9 @@ export default function Hero() {
     const grey = greyRef.current
     const lit = litRef.current
     const draw = drawRef.current
-    if (!section || !grey || !lit || !draw || !layout) return
+    const solid = solidRef.current
+    const sketch = sketchRef.current
+    if (!section || !grey || !lit || !draw || !solid || !sketch || !layout) return
     const { cells, W, H } = layout
     const rects = Array.from(draw.querySelectorAll<SVGRectElement>('rect[data-i]'))
     const rev = new Float32Array(cells.length).fill(reduced ? 1 : 0)
@@ -156,7 +182,14 @@ export default function Hero() {
       const yL = yR - D
       const k = sw / 2
       const edge = `M -4 ${yL} L ${xs} ${yL} C ${xs + k} ${yL} ${xs + sw - k} ${yR} ${xs + sw} ${yR} L ${W + 4} ${yR}`
-      grey.style.clipPath = p >= 0.995 ? 'none' : `path('${edge} L ${W + 4} ${H + 4} L -4 ${H + 4} Z')`
+      const below = p >= 0.995 ? 'none' : `path('${edge} L ${W + 4} ${H + 4} L -4 ${H + 4} Z')`
+      grey.style.clipPath = below
+      solid.style.clipPath = below
+      // the drawn chrome only shows above the line
+      sketch.style.clipPath =
+        p >= 0.995
+          ? 'inset(0 0 100% 0)'
+          : `path('M -4 -4 L ${W + 4} -4 L ${W + 4} ${yR} L ${xs + sw} ${yR} C ${xs + sw - k} ${yR} ${xs + k} ${yL} ${xs} ${yL} L -4 ${yL} Z')`
       lineRef.current?.setAttribute('d', edge)
       if (lineSvgRef.current) lineSvgRef.current.style.opacity = p > 0.92 ? '0' : '1'
 
@@ -256,72 +289,36 @@ export default function Hero() {
           <path ref={lineRef} fill="none" stroke="var(--hc-red)" strokeWidth="2" />
         </svg>
 
-        {/* "Made in" in type; the wall says the rest. The full phrase stays readable for screen readers. */}
+        {/* drawn chrome, then the real chrome clipped below the curtain */}
+        <div ref={sketchRef} className="absolute inset-0">
+          <Chrome variant="sketch" layout={layout} mobile={mobile} onMenu={() => setMenu((m) => !m)} menuOpen={menu} />
+        </div>
+        <div ref={solidRef} className="absolute inset-0" style={{ clipPath: 'inset(100% 0 0 0)' }}>
+          <Chrome variant="solid" layout={layout} mobile={mobile} onMenu={() => setMenu((m) => !m)} menuOpen={menu} />
+        </div>
+
+        {/* "Made in" is the one thing already real. The wall says the rest. */}
         <h1 className="sr-only">Made in Saudi Arabia</h1>
         <p
+          ref={madeRef}
           aria-hidden
-          className={`hc-display absolute z-10 leading-[0.8] ${
-            mobile ? 'left-5 top-[96px] text-[40px]' : 'left-[max(24px,5vw)] top-[max(104px,12svh)] text-[clamp(56px,min(6.4vw,11svh),116px)]'
+          className={`hc-display absolute z-20 leading-[0.8] ${
+            mobile ? 'left-5 top-[100px] text-[44px]' : 'left-[max(24px,5vw)] top-[max(116px,14svh)] text-[clamp(64px,min(7.4vw,12.5svh),140px)]'
           }`}
         >
           Made in
         </p>
 
-        {layout && mobile && (
-          <div className="absolute inset-x-5 z-10" style={{ top: layout.top + layout.rows * layout.p + 24 }}>
-            <p className="text-[20px] leading-[1.35]">{copy.lede}</p>
-            <Actions className="mt-6" />
-          </div>
+        {menu && (
+          <nav className="absolute inset-x-0 top-[68px] z-30 border-t border-[var(--hc-navy)]/15 bg-[var(--hc-paper)] px-5 pb-6 pt-2 lg:hidden">
+            {copy.nav.map((n) => (
+              <a key={n} href="#top" onClick={() => setMenu(false)} className="block border-b border-[var(--hc-navy)]/15 py-3.5 text-[15px]">
+                {n}
+              </a>
+            ))}
+          </nav>
         )}
-
-        {layout && !mobile && <DesktopCopy layout={layout} />}
       </div>
     </section>
-  )
-}
-
-/**
- * The paragraph starts beside the first A of ARABIA and runs on under it:
- * a float the size of that letter makes the text wrap around it.
- */
-function DesktopCopy({ layout }: { layout: Layout }) {
-  const { x0, p, top, W, lowerStart, cols } = layout
-  const gap = p * GAP_RATIO
-  const left = Math.max(24, W * 0.05)
-  const aLeft = x0 + lowerStart * p
-  const aRight = x0 + (lowerStart + 5) * p - gap
-  const start = top + 14.6 * p // level with the lower part of the A
-  const aBottom = top + 17 * p - gap
-  const width = aRight + p * 4 - left
-  const floatW = left + width - (aLeft - 28)
-  const dotRight = x0 + (cols - 1) * p - gap
-  return (
-    <>
-      <p
-        className="absolute z-10 text-[clamp(20px,min(1.95vw,3.4svh),36px)] leading-[1.28]"
-        style={{ left, top: start - 6, width }}
-      >
-        <span aria-hidden className="float-right" style={{ width: floatW, height: aBottom - start + 18 }} />
-        {copy.lede}
-      </p>
-      <Actions className="absolute z-10 justify-end" style={{ right: W - dotRight, top: aBottom + 30 }} />
-    </>
-  )
-}
-
-function Actions({ className = '', style }: { className?: string; style?: CSSProperties }) {
-  return (
-    <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${className}`} style={style}>
-      <a href="#about" className="text-[15px] font-medium underline decoration-1 underline-offset-[5px]">
-        {copy.link}
-      </a>
-      <a
-        href="#contact"
-        className="inline-flex items-center gap-2 rounded-[2px] bg-[var(--hc-red)] px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#93212a]"
-      >
-        {copy.cta}
-        <span aria-hidden>→</span>
-      </a>
-    </div>
   )
 }
