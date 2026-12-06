@@ -64,7 +64,7 @@
 
 
 /* Cabinet drawing */
-.hc-sk .hc-cab { fill: none; stroke: var(--hc-navy); stroke-width: 1.1; }
+.hc-sk .hc-cab { fill: var(--hc-paper); stroke: var(--hc-navy); stroke-width: 1.1; }
 .hc-sk .hc-cab-in { fill: none; stroke: var(--hc-navy); stroke-width: 0.6; opacity: 0.45; }
 .hc-sk .hc-cab-t { fill: var(--hc-navy); font: 500 11px 'Helvetica Neue', Helvetica, Arial, sans-serif; }
 

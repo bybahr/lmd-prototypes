@@ -87,14 +87,14 @@ function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Lay
 
   const p = mobile ? (W * 1.0) / COLS : Math.min((W * 0.74) / COLS, (H * 0.5) / ROWS)
   const x0 = W - COLS * p + p * GAP_RATIO
-  // The letters (from row 2) always clear "Made in"; the top two rows may run
-  // beside it, with the modules under the words cut away.
+  // "Made in" tucks under the top two rows of modules: its bottom sits just above
+  // the letters (row 2), so part of "IN" is hidden behind modules until they fall away.
   let top = mobile ? Math.max(180, H * 0.22) : Math.max(210, H * 0.25)
-  if (text) top = Math.max(top, text.bottom + (mobile ? 16 : 22) - 2 * p)
+  if (text) top = text.bottom - (mobile ? 1.85 : 1.95) * p
   const s = p * (1 - GAP_RATIO)
-  const pad = p * 0.6
-  const underText = (x: number, y: number) =>
-    !!text && x + s > text.left - pad && x < text.right + pad && y + s > text.top - pad && y < text.bottom + pad
+  // Keep "MADE" clear: in the top rows, modules start around the I of "IN".
+  const clearUntil = text ? text.left + (text.right - text.left) * 0.8 : -1
+  const besideText = (x: number, r: number) => r <= 1 && x + s < clearUntil
 
   const cells: Cell[] = []
   for (let r = 0; r < ROWS; r++) {
@@ -111,7 +111,7 @@ function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Lay
       }
       const x = x0 + c * p
       const y = top + r * p
-      if (!l && underText(x, y)) continue
+      if (!l && besideText(x, r)) continue
       cells.push({ x, y, s, r, c, lit: l })
     }
   }
@@ -240,7 +240,7 @@ export default function Hero() {
     const maxC = Math.max(...layout.cells.map((c) => c.c))
     // the wall draws itself in from the top-right corner
     return (
-      <svg ref={drawRef} className="hc-sk pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
+      <svg ref={drawRef} className="hc-sk pointer-events-none absolute inset-0 z-[6] h-full w-full" aria-hidden>
         {layout.cells.map((c, i) => (
           <rect
             key={`${c.r}-${c.c}`}
@@ -261,7 +261,7 @@ export default function Hero() {
   const litCells = useMemo(
     () =>
       layout && (
-        <svg ref={litRef} className="pointer-events-none absolute inset-0 h-full w-full" style={{ clipPath: 'inset(100% 0 0 0)' }} aria-hidden>
+        <svg ref={litRef} className="pointer-events-none absolute inset-0 z-[7] h-full w-full" style={{ clipPath: 'inset(100% 0 0 0)' }} aria-hidden>
           {layout.cells
             .filter((c) => c.lit)
             .map((c) => (
@@ -285,7 +285,7 @@ export default function Hero() {
         {drawing}
         {litCells}
 
-        <svg ref={lineSvgRef} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+        <svg ref={lineSvgRef} className="pointer-events-none absolute inset-0 z-[8] h-full w-full overflow-visible" aria-hidden>
           <path ref={lineRef} fill="none" stroke="var(--hc-red)" strokeWidth="2" />
         </svg>
 
@@ -297,13 +297,13 @@ export default function Hero() {
           <Chrome variant="solid" layout={layout} mobile={mobile} onMenu={() => setMenu((m) => !m)} menuOpen={menu} />
         </div>
 
-        {/* "Made in" is the one thing already real. The wall says the rest. */}
+        {/* "Made in" is the one thing already real, tucked partly behind the top modules. */}
         <h1 className="sr-only">Made in Saudi Arabia</h1>
         <p
           ref={madeRef}
           aria-hidden
-          className={`hc-display absolute z-20 leading-[0.8] ${
-            mobile ? 'left-5 top-[100px] text-[44px]' : 'left-[max(24px,5vw)] top-[max(116px,14svh)] text-[clamp(64px,min(7.4vw,12.5svh),140px)]'
+          className={`hc-display absolute z-[5] leading-[0.8] ${
+            mobile ? 'left-5 top-[118px] text-[50px]' : 'left-[max(24px,5vw)] top-[max(138px,17svh)] text-[clamp(72px,min(8.6vw,14svh),164px)]'
           }`}
         >
           Made in
