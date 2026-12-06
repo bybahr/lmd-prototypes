@@ -62,7 +62,6 @@ function Callout({ x, y, tx, ty, label, d, anchor = 'start' }: { x: number; y: n
 export default function Sketch({ compact = false }: { compact?: boolean }) {
   const v = VIEWBOX
   const grooves = [325, 328.5, 331.5, 334.5, 337]
-  const hatch = Array.from({ length: 50 }, (_, i) => 46 + i * 12)
   const dimFont = compact ? 15 : 7.5
 
   const leftBase = (
@@ -88,28 +87,26 @@ export default function Sketch({ compact = false }: { compact?: boolean }) {
       aria-hidden
     >
       <style>{`
-        .hc-sk .line { fill: none; stroke: var(--hc-line); stroke-width: 1.15; }
-        .hc-sk .thin { fill: none; stroke: var(--hc-line); stroke-width: 0.7; opacity: .75; }
-        .hc-sk .cons { fill: none; stroke: var(--hc-cons); stroke-width: 0.8; }
-        .hc-sk .dash { fill: none; stroke: var(--hc-cons); stroke-width: 0.8; }
-        .hc-sk .dot { fill: var(--hc-line); }
-        .hc-sk text { fill: rgba(214,236,240,.82); font-family: 'IBM Plex Mono', ui-monospace, monospace; }
-        .hc-sk .t-dim { font-size: ${dimFont}px; letter-spacing: .08em; }
-        .hc-sk .t-small { font-size: 6.6px; letter-spacing: .1em; }
-        .hc-sk .t-big { font-size: 9px; letter-spacing: .12em; fill: #fff; font-weight: 500; }
-        .hc-sk .t-balloon { font-size: 8px; fill: #fff; }
-        .hc-sk .t-red { fill: #ff6b72; }
-        .hc-sk .arrow { fill: var(--hc-line); }
+        .hc-sk .line { fill: none; stroke: var(--hc-navy); stroke-width: 1.1; }
+        .hc-sk .thin { fill: none; stroke: var(--hc-navy); stroke-width: 0.6; opacity: .7; }
+        .hc-sk .cons { fill: none; stroke: var(--hc-navy); stroke-width: 0.6; opacity: .45; }
+        .hc-sk .dash { fill: none; stroke: var(--hc-navy); stroke-width: 0.6; opacity: .35; }
+        .hc-sk .dot { fill: var(--hc-navy); }
+        .hc-sk text { fill: var(--hc-navy); font-family: 'Mona Sans', system-ui, sans-serif; }
+        .hc-sk .t-dim { font-size: ${dimFont}px; font-weight: 500; }
+        .hc-sk .t-small { font-size: 7.2px; opacity: .8; }
+        .hc-sk .t-big { font-size: 8.6px; font-weight: 700; }
+        .hc-sk .t-red { fill: var(--hc-red); }
+        .hc-sk .arrow { fill: var(--hc-navy); }
+        .hc-sk .bg { fill: var(--hc-paper); }
       `}</style>
 
       {/* ---------- construction lines (centre lines, diagonal) ---------- */}
       <g className="hc-fade" style={dl(0.9)}>
-        <line x1={338.5} y1={-4} x2={338.5} y2={474} className="dash" strokeDasharray="14 4 2 4" />
-        <line x1={64} y1={177} x2={600} y2={177} className="dash" strokeDasharray="14 4 2 4" />
         <line x1={86} y1={319} x2={591} y2={35} className="dash" strokeDasharray="5 4" />
       </g>
       <g transform="translate(338.5 177) rotate(-29.43)" className="hc-fade" style={dl(1.3)}>
-        <rect x={-30} y={compact ? -24 : -15} width={60} height={compact ? 20 : 11} fill="#112228" />
+        <rect x={-30} y={compact ? -24 : -15} width={60} height={compact ? 20 : 11} className="bg" />
         <text x={0} y={compact ? -9 : -7} textAnchor="middle" className="t-dim">
           135″ · 16:9
         </text>
@@ -140,8 +137,6 @@ export default function Sketch({ compact = false }: { compact?: boolean }) {
       {/* floor */}
       <g className="hc-fade" style={dl(1.1)}>
         <line x1={40} y1={466} x2={640} y2={466} className="thin" />
-        {!compact &&
-          hatch.map((x) => <line key={x} x1={x} y1={466} x2={x - 6} y2={472} className="cons" />)}
       </g>
 
       {/* ---------- dimensions ---------- */}
@@ -152,9 +147,9 @@ export default function Sketch({ compact = false }: { compact?: boolean }) {
       <g className="hc-fade" style={dl(1.3)}>
         <path d="M85,-14 l7,-2.4 v4.8 Z" className="arrow" />
         <path d="M592,-14 l-7,-2.4 v4.8 Z" className="arrow" />
-        <rect x={compact ? 268 : 290} y={compact ? -26 : -20} width={compact ? 141 : 97} height={compact ? 16 : 11} fill="#112228" />
+        <rect x={compact ? 268 : 290} y={compact ? -26 : -20} width={compact ? 141 : 97} height={compact ? 16 : 11} className="bg" />
         <text x={338.5} y={compact ? -12.5 : -11.6} textAnchor="middle" className="t-dim">
-          1920 px · FULL HD
+          1920 px · Full HD
         </text>
       </g>
       {/* height */}
@@ -167,7 +162,7 @@ export default function Sketch({ compact = false }: { compact?: boolean }) {
             <path d="M616,34 l-2.4,7 h4.8 Z" className="arrow" />
             <path d="M616,320 l-2.4,-7 h4.8 Z" className="arrow" />
             <g transform="translate(616 177) rotate(90)">
-              <rect x={-24} y={-6} width={48} height={11} fill="#112228" />
+              <rect x={-24} y={-6} width={48} height={11} className="bg" />
               <text x={0} y={2.4} textAnchor="middle" className="t-dim">
                 1080 px
               </text>
@@ -179,11 +174,11 @@ export default function Sketch({ compact = false }: { compact?: boolean }) {
       {/* ---------- balloons + title block (desktop only) ---------- */}
       {!compact && (
         <>
-          <Callout x={104} y={58} tx={92} ty={44} label="A · LED DISPLAY SURFACE" d={1.2} />
-          <Callout x={104} y={360} tx={112} ty={337} label="B · LOWER BEZEL BAR" d={1.3} />
-          <Callout x={240} y={386} tx={228} ty={378} label="C · STAND COLUMN ×2" d={1.4} />
-          <Callout x={300} y={456} tx={290} ty={438} label="D · BASE FRAME + CASTERS" d={1.5} />
-          <Callout x={558} y={358} tx={574} ty={323} label="E · LEYARD BADGE" d={1.6} anchor="end" />
+          <Callout x={104} y={58} tx={92} ty={44} label="LED display surface" d={1.2} />
+          <Callout x={104} y={360} tx={112} ty={337} label="Lower bezel bar" d={1.3} />
+          <Callout x={240} y={386} tx={228} ty={378} label="Stand column ×2" d={1.4} />
+          <Callout x={300} y={456} tx={290} ty={438} label="Base frame on casters" d={1.5} />
+          <Callout x={558} y={358} tx={574} ty={323} label="Leyard badge" d={1.6} anchor="end" />
 
 
           <g className="hc-fade" style={dl(1.8)}>
@@ -193,12 +188,12 @@ export default function Sketch({ compact = false }: { compact?: boolean }) {
             <line x1={618} y1={478} x2={618} y2={493} className="thin" />
             <line x1={560} y1={508} x2={560} y2={522} className="thin" />
             <line x1={618} y1={508} x2={618} y2={522} className="thin" />
-            <text x={446} y={488.4} className="t-big">LEYARD MIDDLE EAST</text>
+            <text x={446} y={488.4} className="t-big">Leyard Middle East</text>
             <text x={624} y={488.4} className="t-big t-red">DWG 001</text>
-            <text x={446} y={503} className="t-small">LEYARD M135 · ALL-IN-ONE LED VIDEO WALL</text>
+            <text x={446} y={503} className="t-small">Leyard M135 · all-in-one LED video wall</text>
             <text x={446} y={517.5} className="t-small">135″ · 1920×1080</text>
-            <text x={566} y={517.5} className="t-small">SCALE NTS</text>
-            <text x={624} y={517.5} className="t-small">SHEET 1/1</text>
+            <text x={566} y={517.5} className="t-small">Scale NTS</text>
+            <text x={624} y={517.5} className="t-small">Sheet 1/1</text>
           </g>
         </>
       )}

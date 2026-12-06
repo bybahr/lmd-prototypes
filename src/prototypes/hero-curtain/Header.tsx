@@ -24,32 +24,32 @@ export default function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lan
     <header
       dir={rtl ? 'rtl' : 'ltr'}
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${rtl ? 'hc-ar' : ''} ${
-        solid || open ? 'border-b border-white/10 bg-[#070a0c]/92 backdrop-blur-md' : 'bg-gradient-to-b from-black/40 to-transparent'
+        solid || open ? 'border-b border-[var(--hc-navy)]/15 bg-[var(--hc-paper)]' : ''
       }`}
     >
       <div className="mx-auto flex h-[68px] items-center gap-6 px-5 md:h-[76px] md:px-[max(28px,5vw)]">
         <a href="#top" className="shrink-0" aria-label="Leyard Middle East, home">
-          <img src="/shared/leyardme/logo-white.png" alt="Leyard Middle East" className="h-[22px] w-auto md:h-[26px]" />
+          <img src="/shared/leyardme/logo-color.png" alt="Leyard Middle East" className="h-[22px] w-auto md:h-[26px]" />
         </a>
         <nav className="ms-6 hidden items-center gap-7 lg:flex">
           {t.nav.map((n, i) => (
-            <a key={n} href={`#${ids[i]}`} className="text-[14px] text-white/80 transition hover:text-white">
+            <a key={n} href={`#${ids[i]}`} className="text-[14px] text-[var(--hc-navy)] transition hover:text-[var(--hc-red)]">
               {n}
             </a>
           ))}
         </nav>
         <div className="ms-auto flex items-center gap-3">
-          <div className="flex overflow-hidden rounded-[3px] border border-white/20 text-[12px]" role="group" aria-label="Language">
+          <div className="flex overflow-hidden rounded-[2px] border border-[var(--hc-navy)]/30 text-[12px] text-[var(--hc-navy)]" role="group" aria-label="Language">
             <button
               onClick={() => setLang('en')}
-              className={`px-2.5 py-1.5 transition ${lang === 'en' ? 'bg-white text-black' : 'text-white/75 hover:text-white'}`}
+              className={`px-2.5 py-1.5 transition ${lang === 'en' ? 'bg-[var(--hc-navy)] text-white' : 'hover:text-[var(--hc-red)]'}`}
               aria-pressed={lang === 'en'}
             >
               EN
             </button>
             <button
               onClick={() => setLang('ar')}
-              className={`hc-ar px-2.5 py-1.5 transition ${lang === 'ar' ? 'bg-white text-black' : 'text-white/75 hover:text-white'}`}
+              className={`hc-ar px-2.5 py-1.5 transition ${lang === 'ar' ? 'bg-[var(--hc-navy)] text-white' : 'hover:text-[var(--hc-red)]'}`}
               aria-pressed={lang === 'ar'}
             >
               عربي
@@ -57,12 +57,12 @@ export default function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lan
           </div>
           <a
             href="#contact"
-            className="hidden rounded-[3px] bg-[var(--hc-red)] px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#c42f38] sm:inline-flex"
+            className="hidden rounded-[2px] bg-[var(--hc-red)] px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#93212a] sm:inline-flex"
           >
             {t.sales}
           </a>
           <button
-            className="grid h-9 w-9 place-items-center rounded-[3px] border border-white/20 text-white lg:hidden"
+            className="grid h-9 w-9 place-items-center rounded-[2px] border border-[var(--hc-navy)]/30 text-[var(--hc-navy)] lg:hidden"
             aria-label="Menu"
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
@@ -76,18 +76,18 @@ export default function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lan
         </div>
       </div>
       {open && (
-        <nav className="border-t border-white/10 px-5 pb-6 pt-2 lg:hidden">
+        <nav className="border-t border-[var(--hc-navy)]/15 px-5 pb-6 pt-2 lg:hidden">
           {t.nav.map((n, i) => (
             <a
               key={n}
               href={`#${ids[i]}`}
               onClick={() => setOpen(false)}
-              className="block border-b border-white/10 py-3.5 text-[15px] text-white/85"
+              className="block border-b border-[var(--hc-navy)]/15 py-3.5 text-[15px] text-[var(--hc-navy)]"
             >
               {n}
             </a>
           ))}
-          <a href="#contact" onClick={() => setOpen(false)} className="mt-5 flex justify-center rounded-[3px] bg-[var(--hc-red)] py-3 text-sm font-semibold text-white">
+          <a href="#contact" onClick={() => setOpen(false)} className="mt-5 flex justify-center rounded-[2px] bg-[var(--hc-red)] py-3 text-sm font-semibold text-white">
             {t.sales}
           </a>
         </nav>

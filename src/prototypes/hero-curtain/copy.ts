@@ -5,8 +5,7 @@ export const copy = {
   en: {
     nav: ['Products', 'Markets', 'Projects', 'About', 'Support', 'Contact'],
     sales: 'Talk to sales',
-    eyebrow: 'Leyard Middle East · LED & display solutions',
-    h1: ['Every wall starts', 'as a drawing.'],
+    h1: ['Every wall', 'starts as', 'a drawing.'],
     lede:
       'We design, supply and install LED video walls across Saudi Arabia, with our own production facility in the Kingdom and local sales and service teams behind every project.',
     cta: 'Plan your video wall',
@@ -31,7 +30,6 @@ export const copy = {
   ar: {
     nav: ['المنتجات', 'القطاعات', 'المشاريع', 'من نحن', 'الدعم', 'تواصل معنا'],
     sales: 'تحدّث مع المبيعات',
-    eyebrow: 'ليارد الشرق الأوسط · حلول شاشات LED والعرض',
     h1: ['كل شاشة عرض', 'تبدأ برسمة.'],
     lede:
       'نصمّم ونورّد ونركّب جدران الفيديو LED في جميع أنحاء المملكة العربية السعودية، مع منشأة إنتاج خاصة بنا داخل المملكة وفرق مبيعات وخدمة محلية تدعم كل مشروع.',

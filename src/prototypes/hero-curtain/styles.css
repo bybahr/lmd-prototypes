@@ -1,50 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Mona+Sans:wght@300..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Mona+Sans:wght@300..800&display=swap');
 
 /* Scoped to the hero-curtain prototype. */
 .hc {
   --hc-red: #af272f;
-  --hc-red-hot: #e0414a;
   --hc-navy: #112228;
-  --hc-teal: #104142;
   --hc-grey: #c9d1d1;
-  --hc-ink: #070a0c;
-  --hc-line: rgba(214, 236, 240, 0.86);
-  --hc-cons: rgba(120, 205, 220, 0.42);
+  --hc-paper: #f5f5f2;
   font-family: 'Mona Sans', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-.hc[dir='rtl'] .hc-ar,
 .hc .hc-ar {
   font-family: 'IBM Plex Sans Arabic', 'Mona Sans', system-ui, sans-serif;
 }
 .hc-display {
   font-family: 'Archivo', system-ui, sans-serif;
-  font-stretch: 122%;
-  font-variation-settings: 'wdth' 122;
-  letter-spacing: -0.01em;
-}
-.hc-mono {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-variation-settings: 'wdth' 118;
+  letter-spacing: -0.02em;
 }
 
-/* Blueprint grid */
-.hc-grid {
-  background-color: var(--hc-navy);
-  background-image:
-    linear-gradient(rgba(120, 205, 220, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120, 205, 220, 0.09) 1px, transparent 1px),
-    linear-gradient(rgba(120, 205, 220, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120, 205, 220, 0.035) 1px, transparent 1px);
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-  background-position: -1px -1px;
-}
-
-/* Sketch draws itself in on load */
+/* The sketch draws itself in on load */
 .hc-sk path,
 .hc-sk rect,
 .hc-sk line,
-.hc-sk circle,
-.hc-sk polyline {
+.hc-sk circle {
   vector-effect: non-scaling-stroke;
 }
 .hc-draw {
@@ -69,35 +47,11 @@
   }
 }
 
-/* LED pixel texture over the video */
-.hc-pixels {
-  background-image: radial-gradient(rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.55) 75%);
-  background-size: 3px 3px;
-  mix-blend-mode: multiply;
-}
-
-.hc-rise {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.hc-rise.is-in {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hc-draw,
   .hc-fade {
     animation: none;
     stroke-dashoffset: 0;
     opacity: 1;
-  }
-  .hc-rise {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 }
