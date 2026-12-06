@@ -131,17 +131,18 @@ function Cta({ sk, className = '', style }: { sk: boolean; className?: string; s
 
 /** The paragraph sits under ARABIA, starting at the left margin and running on under the A. */
 function DesktopCopy({ layout, sk }: { layout: ChromeLayout; sk: boolean }) {
-  const { x0, p, top, W, cols, gapRatio } = layout
+  const { x0, p, W, cols, gapRatio } = layout
   const gap = p * gapRatio
   const left = Math.max(24, W * 0.05)
-  const start = top + 17 * p + 16 // just under ARABIA
   const dotRight = x0 + (cols - 1) * p - gap
+  // The paragraph sits low, just above where the red line rests
+  // (14px + step drop, see geometry() in Hero.tsx).
   return (
     <>
       <p
         aria-hidden={sk}
         className={`absolute text-[clamp(18px,min(1.85vw,3.1svh),34px)] leading-[1.28] ${sk ? 'hc-dim' : ''}`}
-        style={{ left, top: start, width: Math.min(W * 0.52, 760) }}
+        style={{ left, bottom: 'calc(14px + clamp(60px, 10svh, 120px) + 26px)', width: Math.min(W * 0.52, 760) }}
       >
         <Txt sk={sk} text={copy.lede} seed={1} />
       </p>

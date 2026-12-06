@@ -119,6 +119,16 @@ function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Lay
       if (dt === 1 && dl < 5) return h < 0.75
       return h > 0.03
     }
+    // desktop: the screen also runs down the right side, past the end of ARABIA
+    if (!mobile && r > media.r1 && r <= media.r1 + 10 && c >= 43) {
+      const dl = c - 43
+      const db = media.r1 + 10 - r // distance from the bottom edge
+      if (dl === 0) return h < 0.4
+      if (dl === 1) return h < 0.75
+      if (db === 0) return h < 0.45
+      if (db === 1) return h < 0.75
+      return h > 0.03
+    }
     // the screen spills a little into the gap row under SAUDI ...
     if (r === media.r1 + 1 && c >= media.c0 + 2 && c <= media.c1) return h < (c > media.c0 + 7 ? 0.55 : 0.3)
     // ... and leaves a few strays just left of it
