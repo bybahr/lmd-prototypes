@@ -9,7 +9,7 @@ import { copy } from './copy'
  * rises, modules switch on: the ones inside the letters light up, the rest fall
  * away, and the wall reads SAUDI / ARABIA, with one red module as the full stop.
  *
- * Layers: paper, flat grey below the curtain, the module drawing (each module
+ * Layers: paper (it stays paper), the module drawing (each module
  * fades as it turns), the lit letter modules (clipped to the modules that are on).
  */
 
@@ -46,7 +46,6 @@ const GAP_RATIO = 0.14
 const TILE_MS = 300
 const NAVY = '#112228'
 const RED = '#af272f'
-const OFF = '#ffffff' // an unlit module
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) * 0.7 + t * 0.3
@@ -124,7 +123,7 @@ function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Lay
       const x = x0 + c * p
       const y = top + r * p
       if (!l && besideText(x, r)) continue
-      // Modules with nothing to show stay as plain, unlit modules after the curtain,
+      // Modules with nothing to show stay drawn (hollow) after the curtain,
       // except the few covering "IN", which fall away to reveal it.
       const overText = !!text && x + s > text.left && x < text.right && y + s > text.top && y < text.bottom
       cells.push({ x, y, s, r, c, lit: l || (overText ? '' : 'off') })
@@ -156,7 +155,6 @@ export default function Hero() {
 
   const sectionRef = useRef<HTMLElement>(null)
   const stickyRef = useRef<HTMLDivElement>(null)
-  const greyRef = useRef<HTMLDivElement>(null)
   const litRef = useRef<SVGSVGElement>(null)
   const drawRef = useRef<SVGSVGElement>(null)
   const lineRef = useRef<SVGPathElement>(null)
@@ -188,13 +186,12 @@ export default function Hero() {
 
   useLayoutEffect(() => {
     const section = sectionRef.current
-    const grey = greyRef.current
     const lit = litRef.current
     const draw = drawRef.current
     const solid = solidRef.current
     const sketch = sketchRef.current
     const media = mediaRef.current
-    if (!section || !grey || !lit || !draw || !solid || !sketch || !media || !layout) return
+    if (!section || !lit || !draw || !solid || !sketch || !media || !layout) return
     const { cells, W, H } = layout
     const rects = Array.from(draw.querySelectorAll<SVGRectElement>('rect[data-i]'))
     const rev = new Float32Array(cells.length).fill(reduced ? 1 : 0)
@@ -217,7 +214,6 @@ export default function Hero() {
       const k = sw / 2
       const edge = `M -4 ${yL} L ${xs} ${yL} C ${xs + k} ${yL} ${xs + sw - k} ${yR} ${xs + sw} ${yR} L ${W + 4} ${yR}`
       const below = p >= 0.995 ? 'none' : `path('${edge} L ${W + 4} ${H + 4} L -4 ${H + 4} Z')`
-      grey.style.clipPath = below
       solid.style.clipPath = below
       // the drawn chrome only shows above the line
       sketch.style.clipPath =
@@ -245,13 +241,14 @@ export default function Hero() {
           moving = true
         }
         const on = easeOut(rev[i])
-        // the drawn module falls away as it turns
-        const o = Math.round((1 - on) * 100) / 100
+        // modules with content lose their drawing as they light up; empty ones stay
+        // drawn (hollow), just lighter, so the letters read clearly
+        const o = Math.round((cell.lit === 'off' ? 1 - 0.6 * on : 1 - on) * 100) / 100
         if (shown[i] !== o) {
           rects[i]?.style.setProperty('opacity', String(o))
           shown[i] = o
         }
-        if (cell.lit && on > 0.001) {
+        if (cell.lit && cell.lit !== 'off' && on > 0.001) {
           const y0 = cell.y + cell.s * (1 - on)
           const sq = `M ${cell.x} ${y0} H ${cell.x + cell.s} V ${cell.y + cell.s} H ${cell.x} Z `
           if (cell.lit === 'media') dm += sq
@@ -301,9 +298,9 @@ export default function Hero() {
       layout && (
         <svg ref={litRef} className="pointer-events-none absolute inset-0 z-[7] h-full w-full" style={{ clipPath: 'inset(100% 0 0 0)' }} aria-hidden>
           {layout.cells
-            .filter((c) => c.lit === 'on' || c.lit === 'red' || c.lit === 'off')
+            .filter((c) => c.lit === 'on' || c.lit === 'red')
             .map((c) => (
-              <rect key={`${c.r}-${c.c}`} x={c.x} y={c.y} width={c.s} height={c.s} fill={c.lit === 'red' ? RED : c.lit === 'off' ? OFF : NAVY} />
+              <rect key={`${c.r}-${c.c}`} x={c.x} y={c.y} width={c.s} height={c.s} fill={c.lit === 'red' ? RED : NAVY} />
             ))}
         </svg>
       ),
@@ -319,7 +316,6 @@ export default function Hero() {
       aria-label="Made in Saudi Arabia"
     >
       <div ref={stickyRef} className="sticky top-0 h-[100svh] min-h-[620px] overflow-hidden bg-[var(--hc-paper)] text-[var(--hc-navy)]">
-        <div ref={greyRef} className="absolute inset-0 bg-[var(--hc-grey)]" style={{ clipPath: 'inset(100% 0 0 0)' }} />
         {drawing}
         {litCells}
         {/* the screen block: the client's intro video, shown module by module */}
