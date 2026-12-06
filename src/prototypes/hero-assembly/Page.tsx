@@ -3,10 +3,9 @@ import './assembly.css'
 import { COPY, type Lang } from './copy'
 import AssemblyHero from './hero/AssemblyHero'
 import Header from './sections/Header'
-import Sections from './sections/Sections'
 
 const FONTS =
-  'https://fonts.googleapis.com/css2?family=Michroma&family=Mona+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap'
+  'https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap'
 
 function useFonts() {
   useEffect(() => {
@@ -35,7 +34,6 @@ export default function Page() {
       <Header copy={copy} onLang={() => setLang(rtl ? 'en' : 'ar')} />
       <main>
         <AssemblyHero copy={copy} rtl={rtl} />
-        <Sections />
       </main>
     </div>
   )

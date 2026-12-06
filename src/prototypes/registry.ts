@@ -18,7 +18,7 @@ export const prototypes: Prototype[] = [
   {
     slug: 'hero-assembly',
     title: 'Exploded to installed',
-    summary: 'An exploded drawing of one DirectLight Pro cabinet assembles on scroll, then pulls back to a lit wall in a venue.',
+    summary: 'Hero only. A line drawing of one DirectLight Pro cabinet assembles on scroll, turns to light up, then pulls back to an installed wall.',
     component: lazy(() => import('./hero-assembly/Page')),
   },
 ]

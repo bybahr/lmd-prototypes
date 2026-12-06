@@ -123,21 +123,19 @@ export const BackPlateLine = memo(function BackPlateLine({ hidden }: { hidden?: 
 export const BackPlateFill = memo(function BackPlateFill() {
   return (
     <g>
-      <path d={outline} fill="url(#ha-metal)" />
-      <path d={outline} fill="url(#ha-sheen)" />
+      <path d={outline} fill="#a7aeb2" />
       {ribs.map(([x1, y1, x2, y2], i) => (
         <g key={i}>
-          <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#15191b" strokeWidth={3.2} strokeLinecap="round" />
-          <line x1={x1 + 1.4} y1={y1 + 1.4} x2={x2 + 1.4} y2={y2 + 1.4} stroke="#9aa5ab" strokeOpacity={0.55} strokeWidth={1.2} strokeLinecap="round" />
+          <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#5f696f" strokeWidth={2.6} strokeLinecap="round" />
         </g>
       ))}
-      <rect x={286} y={0} width={28} height={112} fill="#000" opacity={0.18} />
-      <rect x={286} y={H - 112} width={28} height={112} fill="#000" opacity={0.18} />
-      <path d={recess} fill="#14181a" />
-      <path d={recessInner} fill="url(#ha-recess)" />
+      <rect x={286} y={0} width={28} height={112} fill="#959da2" />
+      <rect x={286} y={H - 112} width={28} height={112} fill="#959da2" />
+      <path d={recess} fill="#4b5459" />
+      <path d={recessInner} fill="#2c3336" />
       {corners.map(([sx, sy], i) => (
         <g key={i}>
-          <path d={bracketPath(sx, sy)} fill="#d5dadc" />
+          <path d={bracketPath(sx, sy)} fill="#e4e7e8" />
           {holes(sx, sy).map(([x, y], j) => (
             <circle key={j} cx={x} cy={y} r={3} fill="#22282b" />
           ))}
@@ -145,12 +143,11 @@ export const BackPlateFill = memo(function BackPlateFill() {
       ))}
       {diamonds.map(([x, y], i) => (
         <g key={i}>
-          <path d={diamond(x, y, 9)} fill="#6f7a80" />
+          <path d={diamond(x, y, 9)} fill="#7f898e" />
           <path d={diamond(x, y, 5)} fill="#2a3033" />
         </g>
       ))}
-      <path d={outline} fill="none" stroke="#a3adb2" strokeOpacity={0.5} strokeWidth={1} {...NS} />
-    </g>
+          </g>
   )
 })
 
@@ -180,10 +177,9 @@ export const HubBackFill = memo(function HubBackFill() {
   const { x, y, w, h } = HUB_RECT
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} rx={16} fill="url(#ha-hub)" />
-      <rect x={x + 12} y={y + 10} width={w - 24} height={h - 20} rx={10} fill="#0f1214" opacity={0.55} />
+      <rect x={x} y={y} width={w} height={h} rx={16} fill="#3b4347" />
+      <rect x={x + 12} y={y + 10} width={w - 24} height={h - 20} rx={10} fill="#2a3134" />
       <rect x={x + 18} y={y + 16} width={9} height={h - 32} rx={3} fill="#AF272F" />
-      <rect x={x + 19.5} y={y + 18} width={3} height={h - 36} rx={1.5} fill="#ff6d73" opacity={0.7} />
       <ellipse cx={x + w - 32} cy={CY} rx={8} ry={5} fill="#cfd5d8" />
       <ellipse cx={x + w - 32} cy={CY} rx={3.5} ry={2} fill="#22282b" />
     </g>
@@ -223,9 +219,9 @@ export const TopLine = memo(function TopLine({ hidden }: { hidden?: boolean }) {
 export const TopFill = memo(function TopFill({ dark }: { dark?: boolean }) {
   return (
     <g>
-      <rect x={0} y={0} width={W} height={CAB_D} fill={dark ? '#262c2f' : 'url(#ha-top)'} />
-      {!dark && <rect x={386} y={10} width={44} height={22} fill="#1b2023" />}
-      <rect x={0} y={CAB_D - 3} width={W} height={3} fill="#0b0d0e" />
+      <rect x={0} y={0} width={W} height={CAB_D} fill={dark ? '#4b5459' : '#c3c9cc'} />
+      {!dark && <rect x={386} y={10} width={44} height={22} fill="#3b4347" />}
+      <rect x={0} y={CAB_D - 3} width={W} height={3} fill="#1a1f22" />
     </g>
   )
 })
@@ -248,11 +244,11 @@ export const SideLine = memo(function SideLine({ hidden }: { hidden?: boolean })
 export const SideFill = memo(function SideFill() {
   return (
     <g>
-      <rect x={0} y={0} width={CAB_D} height={H} fill="url(#ha-side)" />
-      <rect x={16} y={52} width={10} height={26} fill="#0d1011" />
-      <rect x={16} y={H - 78} width={10} height={26} fill="#0d1011" />
-      <rect x={12} y={CY - 34} width={18} height={68} rx={6} fill="#14181a" />
-      <rect x={CAB_D - 3} y={0} width={3} height={H} fill="#060708" />
+      <rect x={0} y={0} width={CAB_D} height={H} fill="#7c868b" />
+      <rect x={16} y={52} width={10} height={26} fill="#2c3336" />
+      <rect x={16} y={H - 78} width={10} height={26} fill="#2c3336" />
+      <rect x={12} y={CY - 34} width={18} height={68} rx={6} fill="#3b4347" />
+      <rect x={CAB_D - 3} y={0} width={3} height={H} fill="#1a1f22" />
     </g>
   )
 })
@@ -273,8 +269,7 @@ export const HandleLine = memo(function HandleLine() {
 export const HandleFill = memo(function HandleFill() {
   return (
     <g>
-      <path d={handlePath} fill="#1c2124" />
-      <rect x={232} y={-26} width={136} height={3} fill="#5f696f" />
+      <path d={handlePath} fill="#2c3336" />
     </g>
   )
 })
@@ -299,12 +294,6 @@ export const PinsFill = memo(function PinsFill() {
 
 // ---------- LED face ----------
 
-const faceGrid = (() => {
-  const out: string[] = []
-  for (let x = 30; x < W; x += 30) out.push(`M${x},0 L${x},${H}`)
-  for (let y = 30; y < H; y += 30) out.push(`M0,${y} L${W},${y}`)
-  return out.join(' ')
-})()
 
 export const FaceLine = memo(function FaceLine({ hidden }: { hidden?: boolean }) {
   return (
@@ -312,7 +301,6 @@ export const FaceLine = memo(function FaceLine({ hidden }: { hidden?: boolean })
       <rect x={0} y={0} width={W} height={H} {...NS} />
       {!hidden && (
         <>
-          <path d={faceGrid} className="ha-ln--grid" {...NS} />
           <rect x={4} y={4} width={W - 8} height={H - 8} className="ha-ln--fine" {...NS} />
         </>
       )}
@@ -320,24 +308,21 @@ export const FaceLine = memo(function FaceLine({ hidden }: { hidden?: boolean })
   )
 })
 
-/** Unlit LED face: near-black with the pixel matrix. */
+/** Unlit LED face. */
 export const FaceDark = memo(function FaceDark() {
   return (
     <g>
-      <rect x={0} y={0} width={W} height={H} fill="#07090a" />
-      <rect x={0} y={0} width={W} height={H} fill="url(#ha-pixels-dark)" />
-      <rect x={0} y={0} width={W} height={H} fill="url(#ha-face-sheen)" />
+      <rect x={0} y={0} width={W} height={H} fill="#16191b" />
     </g>
   )
 })
 
-/** Lit LED face: Leyard red field with the white logo, seen through the pixel matrix. */
+/** Lit LED face: flat Leyard red with the white logo. */
 export const FaceLit = memo(function FaceLit() {
   return (
     <g>
-      <rect x={0} y={0} width={W} height={H} fill="url(#ha-lit)" />
+      <rect x={0} y={0} width={W} height={H} fill="#AF272F" />
       <image href="/shared/leyardme/logo-white.png" x={W * 0.2} y={H / 2 - (W * 0.6 * 113) / 763 / 2} width={W * 0.6} height={(W * 0.6 * 113) / 763} />
-      <rect x={0} y={0} width={W} height={H} fill="url(#ha-pixels-lit)" />
     </g>
   )
 })
