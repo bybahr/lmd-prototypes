@@ -2,7 +2,6 @@
 export const COPY = {
   en: {
     nav: ['Products', 'Markets', 'Projects', 'About', 'Support', 'Contact'],
-    sales: 'Talk to sales',
     stages: [
       {
         title: 'Engineered to the pixel.',

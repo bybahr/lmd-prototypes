@@ -19,10 +19,7 @@ export default function Header({ copy }: { copy: Copy }) {
             </a>
           ))}
         </nav>
-        <div className="ms-auto flex items-center gap-3 lg:ms-9">
-          <a href="#contact" className="ha-btn ha-btn--red hidden !h-9 !px-4 !text-[13px] sm:inline-flex">
-            {copy.sales}
-          </a>
+        <div className="ms-auto flex items-center lg:hidden">
           <button
             className="flex h-9 w-9 items-center justify-center rounded-[2px] border border-[#112228]/25 lg:hidden"
             onClick={() => setOpen((o) => !o)}
@@ -43,9 +40,6 @@ export default function Header({ copy }: { copy: Copy }) {
               {n}
             </a>
           ))}
-          <a href="#contact" onClick={() => setOpen(false)} className="ha-btn ha-btn--red mt-5 w-full justify-center">
-            {copy.sales}
-          </a>
         </nav>
       )}
     </header>
