@@ -2,13 +2,15 @@
 
 Four takes on one idea for the homepage hero: **as you scroll, a technical drawing becomes the real, lit LED wall.** It tells Leyard Middle East's story in one move: designed and made in Saudi Arabia, delivered as a working product.
 
-One thread per approach. Each one builds the hero first, then the rest of the homepage from `docs/HOMEPAGE-PLAN.md`.
+One thread per approach. **Current scope: the hero section only.** Ignore the rest of the page for now.
 
 ## Shared rules for all four
 
+- **Style: minimal, no AI look** (see the design rules in `CLAUDE.md`). No background grids, no glows, no HUD/terminal details. The blueprint effect stays, but it comes from clean line drawing, layout and shape, not from texture or effects.
+
 - **The drawing is code, not an image.** A video wall is a grid of cabinets, so draw it as SVG: cabinet grid, dimension lines, pixel-pitch callouts, a title block like an engineering sheet ("LEYARD ME / LED VIDEO WALL / P1.2 / 4.8 x 2.7 m / DWG 001"). Crisp at any size.
-- **The "real" wall plays the client's video.** Put `/shared/leyardme/intro-video.mp4` inside the wall's screen area, with a soft LED glow and a light pixel-grid texture on top. That gets past the small source images.
-- **Blueprint look:** deep navy `#112228` or teal `#104142` background, fine cyan or white lines, faint grid. **Product look:** dark room, glowing screen, Leyard red `#AF272F` for accents and the line or edge doing the reveal.
+- **The "real" wall plays the client's video.** Put `/shared/leyardme/intro-video.mp4` inside the wall's screen area. No glow or texture overlays. That gets past the small source images.
+- **Blueprint look:** deep navy `#112228` or teal `#104142` background, fine white lines, no background grid. A light paper-white sheet with navy lines is also fine. **Product look:** the real product, cleanly lit, Leyard red `#AF272F` for accents and the line or edge doing the reveal.
 - **Mechanics:** the hero is pinned (sticky) for about 150–250% of the viewport height, and scroll progress (0 to 1) drives everything. Use GSAP ScrollTrigger or Motion `useScroll`, installed for the prototype. No WebGL needed.
 - **Copy changes with progress.** Example: "Engineered in Riyadh" at 0, "Made in the Kingdom" at the midpoint, "Lit up for the world's biggest stages" at the end. CTA "Plan your video wall" and secondary "Explore products" show at the end. Copy is a draft; no invented stats.
 - **Phone:** shorter pin, drawing simplified (fewer callouts), headline stacks above the visual.
@@ -30,11 +32,11 @@ One thread per approach. Each one builds the hero first, then the rest of the ho
 **The idea:** a curved red line sweeps across the screen. Behind it the blueprint, ahead of it the real wall.
 
 **Scroll story**
-1. 0%: full blueprint of a curved LED wall in a lobby. Faint grid, dimension lines, title block. Headline on the left.
-2. 10–80%: a smooth S-curve line in Leyard red, with a soft glow, moves from left to right. Everything it has passed shows the real scene: lit wall playing the video, room lighting, reflections on the floor. Everything ahead stays line drawing. The curve gently changes shape as it moves, so it feels drawn by hand rather than a flat wipe.
+1. 0%: full blueprint of a curved LED wall in a lobby. Clean lines, a few dimension lines, a small title block. Headline on the left.
+2. 10–80%: a smooth S-curve line in Leyard red moves from left to right. Everything it has passed shows the real scene: lit wall playing the video, room lighting, reflections on the floor. Everything ahead stays line drawing. The curve gently changes shape as it moves, so it feels drawn by hand rather than a flat wipe.
 3. 80–100%: line leaves the screen, the full product is visible, headline settles, CTAs appear. Small spec tags fade in on the wall ("P1.2 fine pitch", "Made in KSA").
 
-**How:** two stacked layers the same size (drawing SVG and product scene). The product layer uses an SVG `clipPath` whose edge is a cubic Bézier path; scroll moves the path's control points. A second path with the same shape draws the red glowing line on the edge.
+**How:** two stacked layers the same size (drawing SVG and product scene). The product layer uses an SVG `clipPath` whose edge is a cubic Bézier path; scroll moves the path's control points. A second path with the same shape draws the thin red line on the edge.
 
 **Why it works:** the most direct version of the reference. One gesture, easy to read, very presentable.
 **Risk:** if the product layer is weak the reveal falls flat. The video inside the wall carries it.
@@ -50,7 +52,7 @@ One thread per approach. Each one builds the hero first, then the rest of the ho
 **Scroll story**
 1. 0–35%: empty navy sheet. Lines draw in: outer frame, then the cabinet grid, then dimension lines and callouts, then the title block (SVG stroke animation). Headline: "Every wall starts as a drawing."
 2. 35–75%: cabinets light up one by one in a wave from the bottom left. Each lit cabinet shows its slice of the video, so the picture builds up like tiles. Unlit ones stay as outlines. A small counter in the title block counts cabinets ("48 / 48 cabinets"). Headline: "Built in Saudi Arabia."
-3. 75–100%: the blueprint lines fade, camera pulls back slightly, and the wall sits in a dark space with glow on the floor. CTAs appear.
+3. 75–100%: the blueprint lines fade, camera pulls back slightly, and the wall sits in a calm, clean space. CTAs appear.
 
 **How:** SVG `stroke-dasharray` / `stroke-dashoffset` driven by scroll for the drawing. Cabinets are a CSS grid of tiles, each showing the same video with an offset (or one video with a per-tile mask), with opacity and brightness driven by scroll and a delay per tile.
 
@@ -83,7 +85,7 @@ One thread per approach. Each one builds the hero first, then the rest of the ho
 
 **The idea:** hero text sits on the left; the product sketch fills the right. A single line runs across the bottom of the hero and acts as a curtain: as you scroll it rises, and below it the sketch is replaced by the real product.
 
-**The line's shape:** starts at the left edge, runs flat to a bit past the middle of the screen (about 55–60%), rounds down in a smooth curve, then rounds again to run flat to the right edge. So it is a flat line with a soft step down in it, like a stretched S lying on its side. Thin, Leyard red, with a slight glow.
+**The line's shape:** starts at the left edge, runs flat to a bit past the middle of the screen (about 55–60%), rounds down in a smooth curve, then rounds again to run flat to the right edge. So it is a flat line with a soft step down in it, like a stretched S lying on its side. Thin, flat Leyard red.
 
 **Scroll story**
 1. 0%: layout shifted left: headline, short text and CTAs on the left; the initial sketch of the product (line drawing traced from the real product photo) on the right. The line sits near the bottom of the hero.
