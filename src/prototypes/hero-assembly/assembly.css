@@ -224,35 +224,32 @@
     color: rgba(242, 241, 236, 0.72);
   }
 
-  .ha-index__label {
+  .ha-elev__dim {
+    font-size: 22px;
+    fill: var(--ha-navy);
+    font-variant-numeric: tabular-nums;
+  }
+  .ha-elev__cap {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+    color: var(--ha-ink-soft);
+  }
+  .ha-elev__cap strong {
+    font-weight: 600;
+    color: var(--ha-navy);
+  }
+  .ha-cat__link {
     font-size: 13px;
     font-weight: 600;
-    color: var(--ha-red);
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--ha-navy);
+    color: #f2f1ec;
+    border-bottom: 1px solid rgba(242, 241, 236, 0.5);
   }
-  .ha-index li a {
-    display: block;
-    padding: 9px 0;
-    border-bottom: 1px solid rgba(17, 34, 40, 0.15);
-    font-size: 17px;
-    font-weight: 500;
-    color: var(--ha-navy);
-    transition: color 0.2s, padding 0.2s;
+  .ha-cat__link:hover {
+    border-color: #f2f1ec;
   }
-  .ha-index li a:hover {
-    color: var(--ha-red);
-    padding-inline-start: 6px;
-  }
-  .ha-index__more {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 22px;
-    margin-top: 14px;
-    font-size: 14px;
-    font-weight: 600;
-  }
-  .ha-index__more a:hover,
   .ha-textlink:hover {
     color: var(--ha-red);
   }

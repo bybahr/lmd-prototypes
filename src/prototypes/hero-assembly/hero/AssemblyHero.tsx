@@ -506,8 +506,8 @@ export default function AssemblyHero({ copy, rtl }: { copy: Copy; rtl: boolean }
 // ---------- final frame ----------
 // Once the wall is installed: one composition instead of "headline, subhead, two buttons".
 // The headline crosses the edge of the red block and changes colour where it overlaps it;
-// the product gets a catalogue caption with the one primary action under it; a small market
-// index sits in the empty paper above the headline.
+// the product gets a catalogue caption with the one primary action; the cabinet drawing stays
+// on in the open paper above the headline, as a small rear elevation.
 
 type Layout = ReturnType<typeof makeLayout>
 type Timeline = ReturnType<typeof timeline>
@@ -569,32 +569,23 @@ function FinalFrame({
           {!L.phone && <p className="ha-cat__shown">{copy.product.shown}</p>}
         </div>
         {!L.phone && (
-          <a href="#contact" className="ha-btn ha-btn--paper shrink-0" style={{ pointerEvents: on ? 'auto' : 'none' }}>
-            {copy.ctaPrimary} <span aria-hidden>{rtl ? '←' : '→'}</span>
-          </a>
+          <div className="flex shrink-0 flex-col items-end gap-3" style={{ pointerEvents: on ? 'auto' : 'none' }}>
+            <a href="#contact" className="ha-btn ha-btn--paper">
+              {copy.ctaPrimary} <span aria-hidden>{rtl ? '←' : '→'}</span>
+            </a>
+            <a href="#products" className="ha-cat__link">
+              {copy.ctaSecondary} {rtl ? '←' : '→'}
+            </a>
+          </div>
         )}
       </div>
 
-      {/* market index in the open paper, top corner */}
+      {/* the drawing stays on as a reference: rear elevation of one cabinet, one of the 64 in the wall */}
       {L.showIndex && (
-        <nav
-          className="ha-index absolute"
-          style={{ [side]: 'max(5vw, 32px)', top: HEADER + 52, width: L.block.x - Math.max(L.w * 0.05, 32) - 56, ...rise(t.facts), pointerEvents: on ? 'auto' : 'none' }}
-          aria-label={copy.marketsLabel}
-        >
-          <p className="ha-index__label">{copy.marketsLabel}</p>
-          <ul>
-            {copy.markets.map((m) => (
-              <li key={m}>
-                <a href="#markets">{m}</a>
-              </li>
-            ))}
-          </ul>
-          <div className="ha-index__more">
-            <a href="#markets">{copy.allMarkets} {rtl ? '←' : '→'}</a>
-            <a href="#products">{copy.ctaSecondary} {rtl ? '←' : '→'}</a>
-          </div>
-        </nav>
+        <ElevationNote
+          copy={copy}
+          style={{ [side]: 'max(5vw, 32px)', top: HEADER + 56, width: Math.min(360, L.block.x - Math.max(L.w * 0.05, 32) - 72), ...rise(t.facts) }}
+        />
       )}
 
       {/* phone: one action, one quiet link */}
@@ -609,5 +600,48 @@ function FinalFrame({
         </div>
       )}
     </div>
+  )
+}
+
+// Rear elevation of one cabinet, drawn with the same line art as the exploded view.
+function ElevationNote({ copy, style }: { copy: Copy; style: React.CSSProperties }) {
+  const pad = 34
+  const vbW = CAB_W + pad * 2
+  const vbH = CAB_H + pad * 2
+  return (
+    <figure className="ha-elev absolute" style={style} aria-label={copy.elevation.title}>
+      <svg viewBox={`${-pad} ${-pad} ${vbW} ${vbH}`} className="block w-full" aria-hidden>
+        <defs>
+          <marker id="ha-arrow-s" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,1 L10,5 L0,9 z" fill={NAVY} />
+          </marker>
+        </defs>
+        <BackPlateLine />
+        <HubBackLine />
+        {/* dimensions */}
+        <g className="ha-ln ha-ln--fine">
+          <line x1={0} y1={-8} x2={0} y2={-26} vectorEffect="non-scaling-stroke" />
+          <line x1={CAB_W} y1={-8} x2={CAB_W} y2={-26} vectorEffect="non-scaling-stroke" />
+          <line x1={0} y1={-18} x2={CAB_W} y2={-18} markerStart="url(#ha-arrow-s)" markerEnd="url(#ha-arrow-s)" vectorEffect="non-scaling-stroke" />
+          <line x1={CAB_W + 8} y1={0} x2={CAB_W + 26} y2={0} vectorEffect="non-scaling-stroke" />
+          <line x1={CAB_W + 8} y1={CAB_H} x2={CAB_W + 26} y2={CAB_H} vectorEffect="non-scaling-stroke" />
+          <line x1={CAB_W + 18} y1={0} x2={CAB_W + 18} y2={CAB_H} markerStart="url(#ha-arrow-s)" markerEnd="url(#ha-arrow-s)" vectorEffect="non-scaling-stroke" />
+        </g>
+        <rect x={CAB_W / 2 - 26} y={-29} width={52} height={20} fill="#f2f1ec" />
+        <text x={CAB_W / 2} y={-13} textAnchor="middle" className="ha-elev__dim">
+          600
+        </text>
+        <g transform={`translate(${CAB_W + 18} ${CAB_H / 2}) rotate(-90)`}>
+          <rect x={-32} y={-11} width={64} height={20} fill="#f2f1ec" />
+          <text y={5} textAnchor="middle" className="ha-elev__dim">
+            337.5
+          </text>
+        </g>
+      </svg>
+      <figcaption className="ha-elev__cap">
+        <strong>{copy.elevation.title}</strong>
+        <span>{copy.elevation.note}</span>
+      </figcaption>
+    </figure>
   )
 }
