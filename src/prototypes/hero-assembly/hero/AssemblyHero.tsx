@@ -68,7 +68,7 @@ function makeLayout(w: number, h: number, rtl: boolean) {
     const blockTop = Math.round(Math.max(200, h * 0.25))
     const Wf = w * 0.88
     const Hf = (Wf * 9) / 16
-    const blockBottom = Math.round(blockTop + 40 + Hf + 96)
+    const blockBottom = Math.round(Math.max(blockTop + 40 + Hf + 110, h - 132))
     return {
       phone,
       w,
@@ -80,17 +80,17 @@ function makeLayout(w: number, h: number, rtl: boolean) {
       cFace: [w / 2, h * 0.68] as Vec2,
       Wf,
       Hf,
-      Cw: [w / 2, blockTop + 40 + Hf / 2] as Vec2,
+      Cw: [w / 2, (blockTop + blockBottom - 70) / 2] as Vec2,
       block: { x: 0, y: blockTop, bottom: blockBottom, chamfer: 48 },
       factsTop: blockBottom,
       showIndex: false,
     }
   }
   const cabFace = Math.min(w * 0.4, (h - HEADER) * 0.58 * (16 / 9), 700)
-  // final frame: navy block top-right, a ruled row of facts along the bottom
-  const factsTop = h - Math.min(132, Math.max(108, h * 0.14))
+  // final frame: navy block from the top-right corner down to the bottom edge
+  const factsTop = h
   const blockX = w * 0.36
-  const Wf = Math.min(w * 0.44, (factsTop - HEADER - 220) * (16 / 9), 900)
+  const Wf = Math.min(w * 0.46, (h - HEADER - 300) * (16 / 9), 920)
   const Hf = (Wf * 9) / 16
   const wallRight = w - Math.max(w * 0.05, 32)
   return {
@@ -505,8 +505,8 @@ export default function AssemblyHero({ copy, rtl }: { copy: Copy; rtl: boolean }
 // ---------- final frame ----------
 // Once the wall is installed: one composition instead of "headline, subhead, two buttons".
 // The headline crosses the edge of the navy block and changes colour where it overlaps it;
-// the product gets a catalogue caption; real facts form a ruled row along the bottom that
-// ends in the one primary action; a small market index sits in the empty paper above.
+// the product gets a catalogue caption with the one primary action under it; a small market
+// index sits in the empty paper above the headline.
 
 type Layout = ReturnType<typeof makeLayout>
 type Timeline = ReturnType<typeof timeline>
@@ -542,7 +542,7 @@ function FinalFrame({
   const side = rtl ? 'right' : 'left'
   const headPos: React.CSSProperties = L.phone
     ? { top: 84, left: 20, right: 20 }
-    : { [side]: 'max(5vw, 32px)', bottom: L.h - L.factsTop + 40 }
+    : { [side]: 'max(5vw, 32px)', bottom: Math.max(48, L.h * 0.08) }
   const rise = (v: number) => ({ opacity: v, transform: `translateY(${(1 - v) * 14}px)` })
 
   return (
@@ -560,10 +560,18 @@ function FinalFrame({
       </div>
 
       {/* catalogue caption, set to the width of the wall */}
+      {/* catalogue caption, with the one primary action at its end (desktop) */}
       <div className="ha-cat absolute" style={{ left: wall.x, top: wall.y + wall.h + 16, width: wall.w, ...rise(t.caption) }}>
-        <p className="ha-cat__name">{copy.product.name}</p>
-        <p className="ha-cat__spec">{copy.product.spec}</p>
-        {!L.phone && <p className="ha-cat__shown">{copy.product.shown}</p>}
+        <div>
+          <p className="ha-cat__name">{copy.product.name}</p>
+          <p className="ha-cat__spec">{copy.product.spec}</p>
+          {!L.phone && <p className="ha-cat__shown">{copy.product.shown}</p>}
+        </div>
+        {!L.phone && (
+          <a href="#contact" className="ha-btn ha-btn--red shrink-0" style={{ pointerEvents: on ? 'auto' : 'none' }}>
+            {copy.ctaPrimary} <span aria-hidden>{rtl ? '←' : '→'}</span>
+          </a>
+        )}
       </div>
 
       {/* market index in the open paper, top corner */}
@@ -588,45 +596,15 @@ function FinalFrame({
         </nav>
       )}
 
-      {/* facts row with the primary action at its end (desktop) */}
-      {!L.phone && (
-        <div className="ha-facts absolute inset-x-0 bottom-0" style={{ top: L.factsTop, ...rise(t.facts), pointerEvents: on ? 'auto' : 'none' }}>
-          <ul className="ha-facts__list">
-            {copy.facts.map((f) => (
-              <li key={f.k}>
-                <strong>{f.k}</strong>
-                <span>{f.v}</span>
-              </li>
-            ))}
-          </ul>
-          <a href="#contact" className="ha-facts__cta">
-            <strong>{copy.ctaPrimary}</strong>
-            <span>
-              {copy.ctaSub} <i aria-hidden>{rtl ? '←' : '→'}</i>
-            </span>
-          </a>
-        </div>
-      )}
-
       {/* phone: one action, one quiet link */}
       {L.phone && (
-        <div className="absolute inset-x-5" style={{ top: L.factsTop + 18, ...rise(t.facts), pointerEvents: on ? 'auto' : 'none' }}>
+        <div className="absolute inset-x-5" style={{ top: L.factsTop + 20, ...rise(t.facts), pointerEvents: on ? 'auto' : 'none' }}>
           <a href="#contact" className="ha-btn ha-btn--red w-full justify-between">
             {copy.ctaPrimary} <span aria-hidden>{rtl ? '←' : '→'}</span>
           </a>
           <a href="#products" className="ha-textlink mt-3 inline-block">
             {copy.ctaSecondary} {rtl ? '←' : '→'}
           </a>
-          {L.h >= 760 && (
-            <ul className="ha-facts-m mt-5">
-              {copy.facts.slice(0, 4).map((f) => (
-                <li key={f.k}>
-                  <strong>{f.k}</strong>
-                  <span>{f.v}</span>
-                </li>
-              ))}
-            </ul>
-          )}
         </div>
       )}
     </div>
