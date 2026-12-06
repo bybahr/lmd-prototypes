@@ -8,6 +8,8 @@ The plan to follow is at https://octopus.do/43jj7gcask4, but it could not be rea
 
 ## Provisional homepage sections
 
+> **Use this as a content inventory, not a structure.** The user considers the section structure of the reference sites (leyardme.sa, leyardhk.com, planar.com) bad; that is why the site is being redesigned. The order and shape of sections is being designed fresh in the `homepage-structure` prototype (see `docs/HOMEPAGE-STRUCTURE.md` once it exists).
+
 Built from the current leyardme.sa homepage, the parent site and Planar. Threads may reorder, merge or restyle, but should cover the same content so the prototypes can be compared.
 
 1. **Header and navigation**: logo, Products, Markets, Projects, About, Support, Contact. Language switch (EN / عربي). "Talk to sales" or "Request a quote" button.
