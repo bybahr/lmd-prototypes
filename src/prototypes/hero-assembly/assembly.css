@@ -171,6 +171,192 @@
     color: var(--ha-ink-soft);
   }
 
+  /* ---------- final frame ---------- */
+  .ha-final-h {
+    font-family: 'Mona Sans', system-ui, sans-serif;
+    font-weight: 800;
+    font-variation-settings: 'wdth' 125;
+    font-size: clamp(46px, 6vw, 104px);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .ha-final-h--ar {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-weight: 700;
+    font-variation-settings: normal;
+    font-size: clamp(40px, 5vw, 88px);
+    line-height: 1.12;
+    letter-spacing: 0;
+  }
+  @media (max-width: 767px) {
+    .ha-final-h {
+      font-size: 38px;
+      white-space: normal;
+    }
+  }
+
+  .ha-cat {
+    border-top: 1px solid rgba(242, 241, 236, 0.35);
+    padding-top: 12px;
+    color: #f2f1ec;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 20px;
+    row-gap: 2px;
+    align-items: baseline;
+  }
+  .ha-cat__name {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .ha-cat__spec {
+    font-size: 13px;
+    color: rgba(242, 241, 236, 0.75);
+    justify-self: end;
+    text-align: end;
+  }
+  .ha-cat__shown {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    color: rgba(242, 241, 236, 0.5);
+  }
+  @media (max-width: 767px) {
+    .ha-cat {
+      grid-template-columns: 1fr;
+    }
+    .ha-cat__spec {
+      justify-self: start;
+      text-align: start;
+    }
+  }
+
+  .ha-index__label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ha-red);
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--ha-navy);
+  }
+  .ha-index li a {
+    display: block;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(17, 34, 40, 0.15);
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ha-navy);
+    transition: color 0.2s, padding 0.2s;
+  }
+  .ha-index li a:hover {
+    color: var(--ha-red);
+    padding-inline-start: 6px;
+  }
+  .ha-index__more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin-top: 14px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .ha-index__more a:hover,
+  .ha-textlink:hover {
+    color: var(--ha-red);
+  }
+  .ha-textlink {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ha-navy);
+  }
+
+  .ha-facts-m {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 2px solid var(--ha-navy);
+  }
+  .ha-facts-m li {
+    padding: 10px 0 10px;
+    border-bottom: 1px solid rgba(17, 34, 40, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ha-facts-m li:nth-child(even) {
+    padding-inline-start: 14px;
+    border-inline-start: 1px solid rgba(17, 34, 40, 0.18);
+  }
+  .ha-facts-m strong {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .ha-facts-m span {
+    font-size: 12px;
+    color: var(--ha-ink-soft);
+  }
+
+  .ha-facts {
+    display: flex;
+    border-top: 2px solid var(--ha-navy);
+    background: var(--ha-paper);
+  }
+  .ha-facts__list {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr));
+  }
+  .ha-facts__list li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 20px;
+    border-inline-start: 1px solid rgba(17, 34, 40, 0.18);
+  }
+  .ha-facts__list li:first-child {
+    border-inline-start: 0;
+    padding-inline-start: max(5vw, 32px);
+  }
+  .ha-facts__list strong {
+    font-size: clamp(14px, 1.1vw, 17px);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .ha-facts__list span {
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--ha-ink-soft);
+  }
+  .ha-facts__cta {
+    width: min(24vw, 340px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 max(3vw, 28px);
+    background: var(--ha-red);
+    color: #fff;
+    transition: background 0.2s;
+  }
+  .ha-facts__cta:hover {
+    background: var(--ha-red-dark);
+  }
+  .ha-facts__cta strong {
+    font-size: clamp(17px, 1.4vw, 21px);
+    font-weight: 700;
+  }
+  .ha-facts__cta span {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .ha-facts__cta i {
+    font-style: normal;
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+  .ha-facts__cta:hover i {
+    transform: translateX(4px);
+  }
+
   /* ---------- header ---------- */
   .ha-header {
     background: var(--ha-paper);

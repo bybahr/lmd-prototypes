@@ -65,8 +65,10 @@ function makeLayout(w: number, h: number, rtl: boolean) {
   const mx = (x: number) => (rtl ? w - x : x)
   if (phone) {
     const cabFace = Math.min(w * 0.84, 520)
-    const blockTop = h * 0.5
-    const Wf = w * 0.86
+    const blockTop = Math.round(Math.max(200, h * 0.25))
+    const Wf = w * 0.88
+    const Hf = (Wf * 9) / 16
+    const blockBottom = Math.round(blockTop + 40 + Hf + 96)
     return {
       phone,
       w,
@@ -77,14 +79,20 @@ function makeLayout(w: number, h: number, rtl: boolean) {
       cExplode: [w / 2, h * 0.66] as Vec2,
       cFace: [w / 2, h * 0.68] as Vec2,
       Wf,
-      Hf: (Wf * 9) / 16,
-      Cw: [w / 2, blockTop + (h - blockTop) * 0.42] as Vec2,
-      block: { x: 0, y: blockTop, chamfer: 56 },
+      Hf,
+      Cw: [w / 2, blockTop + 40 + Hf / 2] as Vec2,
+      block: { x: 0, y: blockTop, bottom: blockBottom, chamfer: 48 },
+      factsTop: blockBottom,
+      showIndex: false,
     }
   }
   const cabFace = Math.min(w * 0.4, (h - HEADER) * 0.58 * (16 / 9), 700)
-  const blockX = w * 0.43
-  const Wf = Math.min((w - blockX) * 0.72, (h - HEADER) * 0.5 * (16 / 9), 900)
+  // final frame: navy block top-right, a ruled row of facts along the bottom
+  const factsTop = h - Math.min(132, Math.max(108, h * 0.14))
+  const blockX = w * 0.36
+  const Wf = Math.min(w * 0.44, (factsTop - HEADER - 220) * (16 / 9), 900)
+  const Hf = (Wf * 9) / 16
+  const wallRight = w - Math.max(w * 0.05, 32)
   return {
     phone,
     w,
@@ -95,9 +103,11 @@ function makeLayout(w: number, h: number, rtl: boolean) {
     cExplode: [mx(w * 0.64), HEADER + (h - HEADER) * 0.44] as Vec2,
     cFace: [mx(w * 0.64), HEADER + (h - HEADER) * 0.44] as Vec2,
     Wf,
-    Hf: (Wf * 9) / 16,
-    Cw: [mx(blockX + (w - blockX) / 2), HEADER + (h - HEADER) * 0.42] as Vec2,
-    block: { x: rtl ? 0 : blockX, y: HEADER, chamfer: Math.min(120, w * 0.07) },
+    Hf,
+    Cw: [mx(wallRight - Wf / 2), HEADER + 56 + Hf / 2] as Vec2,
+    block: { x: blockX, y: HEADER, bottom: factsTop, chamfer: Math.min(120, w * 0.07) },
+    factsTop,
+    showIndex: h >= 800,
   }
 }
 
@@ -113,8 +123,9 @@ function timeline(p: number) {
     labels: 1 - range(p, 0.2, 0.3),
     block: easeOut(range(p, 0.82, 0.95)),
     sheet: 1 - range(p, 0.72, 0.8),
-    stage: [1 - range(p, 0.2, 0.27), range(p, 0.3, 0.36) * (1 - range(p, 0.62, 0.68)), range(p, 0.74, 0.82)],
-    ctas: smooth(range(p, 0.86, 0.95)),
+    stage: [1 - range(p, 0.2, 0.27), range(p, 0.3, 0.36) * (1 - range(p, 0.62, 0.68))],
+    final: smooth(range(p, 0.84, 0.93)),
+    facts: smooth(range(p, 0.88, 0.97)),
     caption: smooth(range(p, 0.92, 1)),
   }
 }
@@ -188,10 +199,6 @@ function callouts(e: number): Callout[] {
   ]
 }
 
-// Person silhouette, height 1, feet at y = 1, centred on x = 0.
-const PERSON =
-  'M-0.034,0.128 L-0.04,0.158 C-0.1,0.168 -0.128,0.186 -0.134,0.23 L-0.152,0.47 L-0.122,0.478 L-0.104,0.3 L-0.098,0.52 L-0.086,0.995 L-0.022,0.995 L0,0.6 L0.022,0.995 L0.086,0.995 L0.098,0.52 L0.104,0.3 L0.122,0.478 L0.152,0.47 L0.134,0.23 C0.128,0.186 0.1,0.168 0.04,0.158 L0.034,0.128 Z'
-
 // ---------- component ----------
 
 export default function AssemblyHero({ copy, rtl }: { copy: Copy; rtl: boolean }) {
@@ -238,26 +245,21 @@ export default function AssemblyHero({ copy, rtl }: { copy: Copy; rtl: boolean }
   const worldSvg = `translate(${Cw[0] + T[0]} ${Cw[1] + T[1]}) scale(${ws}) translate(${-Cw[0]} ${-Cw[1]})`
   const worldCss = { transformOrigin: `${Cw[0]}px ${Cw[1]}px`, transform: `translate(${T[0]}px, ${T[1]}px) scale(${ws})` }
 
-  // installed scene (final screen space, 1 m = k px)
-  const k = Wf / 4.8
-  const floorY = Math.min(wy + Hf + 0.85 * k, L.h - 24)
-  const people = L.phone
-    ? [{ x: Cw[0] + 1.25 * k, h: 1.74 * k }]
-    : [
-        { x: Cw[0] + 1.55 * k, h: 1.76 * k },
-        { x: Cw[0] + 1.97 * k, h: 1.64 * k },
-      ]
-
-  // the flat navy wall shape slides in from the far edge, chamfered corner echoes the cabinet's
+  // the flat navy block slides in behind the wall; its chamfered corner echoes the cabinet's
   const blk = L.block
   const blockShift = (1 - t.block) * (L.phone ? L.h - blk.y : L.w - blk.x + 40)
   const c = blk.chamfer
-  const blockPath = L.phone
-    ? `M0,${blk.y + c} L${c},${blk.y} L${L.w},${blk.y} L${L.w},${L.h} L0,${L.h} Z`
+  const bx = rtl && !L.phone ? L.w - blk.x : blk.x
+  const blockPts: Vec2[] = L.phone
+    ? [[0, blk.y + c], [c, blk.y], [L.w, blk.y], [L.w, blk.bottom], [0, blk.bottom]]
     : rtl
-      ? `M0,${blk.y} L${L.w * 0.57 - c},${blk.y} L${L.w * 0.57},${blk.y + c} L${L.w * 0.57},${L.h} L0,${L.h} Z`
-      : `M${blk.x},${blk.y + c} L${blk.x + c},${blk.y} L${L.w},${blk.y} L${L.w},${L.h} L${blk.x},${L.h} Z`
-  const blockTransform = L.phone ? `translate(0 ${blockShift})` : `translate(${rtl ? -blockShift : blockShift} 0)`
+      ? [[bx, blk.y + c], [bx - c, blk.y], [0, blk.y], [0, blk.bottom], [bx, blk.bottom]]
+      : [[bx, blk.y + c], [bx + c, blk.y], [L.w, blk.y], [L.w, blk.bottom], [bx, blk.bottom]]
+  const shiftV: Vec2 = L.phone ? [0, blockShift] : [rtl ? -blockShift : blockShift, 0]
+  const blockPath = 'M' + blockPts.map(([x, y]) => `${x},${y}`).join(' L') + ' Z'
+  const blockTransform = `translate(${shiftV[0]} ${shiftV[1]})`
+  // the same shape in screen space, used to clip the light half of the headline
+  const blockClip = `polygon(${blockPts.map(([x, y]) => `${x + shiftV[0]}px ${y + shiftV[1]}px`).join(', ')})`
 
   const cells = useMemo(() => {
     const out: { r: number; c: number; dn: number }[] = []
@@ -328,7 +330,6 @@ export default function AssemblyHero({ copy, rtl }: { copy: Copy; rtl: boolean }
         <svg className="absolute inset-0 h-full w-full" aria-hidden>
           <g transform={blockTransform} style={{ opacity: t.block > 0 ? 1 : 0 }}>
             <path d={blockPath} fill={NAVY} />
-            <rect x={L.phone ? 0 : rtl ? 0 : blk.x} y={floorY} width={L.phone ? L.w : rtl ? L.w * 0.57 : L.w - blk.x} height={L.h - floorY} fill="#0c191e" />
           </g>
         </svg>
 
@@ -395,16 +396,6 @@ export default function AssemblyHero({ copy, rtl }: { copy: Copy; rtl: boolean }
                 />
               )
             })}
-          </g>
-
-          {/* people for scale, standing on the floor of the installed scene */}
-          <g transform={blockTransform} opacity={t.block}>
-            {people.map((pp, i) => (
-              <g key={i} transform={`translate(${pp.x} ${floorY + 0.12 * k - pp.h}) scale(${pp.h})`}>
-                <circle cx={0} cy={0.068} r={0.064} fill="#060d10" />
-                <path d={PERSON} fill="#060d10" />
-              </g>
-            ))}
           </g>
 
           {/* the cabinet */}
@@ -481,7 +472,7 @@ export default function AssemblyHero({ copy, rtl }: { copy: Copy; rtl: boolean }
           style={L.phone ? undefined : { [rtl ? 'right' : 'left']: 'max(5vw, 32px)', width: 'min(34vw, 540px)' }}
         >
           <div className="grid">
-            {copy.stages.map((s, i) => {
+            {copy.stages.slice(0, 2).map((s, i) => {
               const o = t.stage[i]
               return (
                 <div
@@ -496,23 +487,10 @@ export default function AssemblyHero({ copy, rtl }: { copy: Copy; rtl: boolean }
               )
             })}
           </div>
-          <div className="mt-8 flex flex-wrap gap-3" style={{ opacity: t.ctas, pointerEvents: t.ctas > 0.5 ? 'auto' : 'none' }}>
-            <a href="#contact" className="ha-btn ha-btn--red">
-              {copy.ctaPrimary}
-            </a>
-            <a href="#products" className="ha-btn ha-btn--line">
-              {copy.ctaSecondary}
-            </a>
-          </div>
         </div>
 
-        {/* caption under the installed wall */}
-        <div className="pointer-events-none absolute" style={{ left: wx, top: wy + Hf + 14, width: Wf, opacity: t.caption }} aria-hidden={t.caption < 0.5}>
-          <p className="ha-caption">Planar DirectLight Pro · 8 × 8 cabinets, 4.8 × 2.7 m</p>
-        </div>
-        <p className="ha-note absolute bottom-4" style={{ [rtl ? 'left' : 'right']: 24, opacity: t.caption }}>
-          Venue and people illustrative · video from leyardme.sa
-        </p>
+        {/* ---------- final frame ---------- */}
+        <FinalFrame copy={copy} rtl={rtl} L={L} t={t} wall={{ x: wx, y: wy, w: Wf, h: Hf }} blockClip={blockClip} />
 
         {!reduced && !L.phone && (
           <p className="ha-scrollhint absolute" style={{ opacity: 1 - range(p, 0, 0.04), [rtl ? 'left' : 'right']: 32, top: HEADER + 24 }}>
@@ -521,5 +499,136 @@ export default function AssemblyHero({ copy, rtl }: { copy: Copy; rtl: boolean }
         )}
       </div>
     </section>
+  )
+}
+
+// ---------- final frame ----------
+// Once the wall is installed: one composition instead of "headline, subhead, two buttons".
+// The headline crosses the edge of the navy block and changes colour where it overlaps it;
+// the product gets a catalogue caption; real facts form a ruled row along the bottom that
+// ends in the one primary action; a small market index sits in the empty paper above.
+
+type Layout = ReturnType<typeof makeLayout>
+type Timeline = ReturnType<typeof timeline>
+
+function FinalHeadline({ lines, rtl, phone, tone }: { lines: readonly string[]; rtl: boolean; phone: boolean; tone: 'ink' | 'light' }) {
+  return (
+    <h2 className={`ha-final-h ${rtl ? 'ha-final-h--ar' : ''} ${tone === 'light' ? 'text-[#f2f1ec]' : 'text-[#112228]'}`} aria-hidden={tone === 'light'}>
+      {lines.map((l, i) => (
+        <span key={i} className="block" style={phone ? undefined : { paddingInlineStart: `${i * (rtl ? 1.1 : 0.62)}em` }}>
+          {l}
+        </span>
+      ))}
+    </h2>
+  )
+}
+
+function FinalFrame({
+  copy,
+  rtl,
+  L,
+  t,
+  wall,
+  blockClip,
+}: {
+  copy: Copy
+  rtl: boolean
+  L: Layout
+  t: Timeline
+  wall: { x: number; y: number; w: number; h: number }
+  blockClip: string
+}) {
+  const on = t.final > 0.5
+  const side = rtl ? 'right' : 'left'
+  const headPos: React.CSSProperties = L.phone
+    ? { top: 84, left: 20, right: 20 }
+    : { [side]: 'max(5vw, 32px)', bottom: L.h - L.factsTop + 40 }
+  const rise = (v: number) => ({ opacity: v, transform: `translateY(${(1 - v) * 14}px)` })
+
+  return (
+    <div dir={rtl ? 'rtl' : 'ltr'} className="pointer-events-none absolute inset-0 z-10">
+      {/* headline, twice: ink on paper, light where it runs over the navy block */}
+      <div className="absolute inset-0" style={{ opacity: t.final }}>
+        <div className="absolute" style={headPos}>
+          <FinalHeadline lines={copy.finalTitle} rtl={rtl} phone={L.phone} tone="ink" />
+        </div>
+      </div>
+      <div className="absolute inset-0" style={{ opacity: t.final, clipPath: blockClip }}>
+        <div className="absolute" style={headPos}>
+          <FinalHeadline lines={copy.finalTitle} rtl={rtl} phone={L.phone} tone="light" />
+        </div>
+      </div>
+
+      {/* catalogue caption, set to the width of the wall */}
+      <div className="ha-cat absolute" style={{ left: wall.x, top: wall.y + wall.h + 16, width: wall.w, ...rise(t.caption) }}>
+        <p className="ha-cat__name">{copy.product.name}</p>
+        <p className="ha-cat__spec">{copy.product.spec}</p>
+        {!L.phone && <p className="ha-cat__shown">{copy.product.shown}</p>}
+      </div>
+
+      {/* market index in the open paper, top corner */}
+      {L.showIndex && (
+        <nav
+          className="ha-index absolute"
+          style={{ [side]: 'max(5vw, 32px)', top: HEADER + 52, width: L.block.x - Math.max(L.w * 0.05, 32) - 56, ...rise(t.facts), pointerEvents: on ? 'auto' : 'none' }}
+          aria-label={copy.marketsLabel}
+        >
+          <p className="ha-index__label">{copy.marketsLabel}</p>
+          <ul>
+            {copy.markets.map((m) => (
+              <li key={m}>
+                <a href="#markets">{m}</a>
+              </li>
+            ))}
+          </ul>
+          <div className="ha-index__more">
+            <a href="#markets">{copy.allMarkets} {rtl ? '←' : '→'}</a>
+            <a href="#products">{copy.ctaSecondary} {rtl ? '←' : '→'}</a>
+          </div>
+        </nav>
+      )}
+
+      {/* facts row with the primary action at its end (desktop) */}
+      {!L.phone && (
+        <div className="ha-facts absolute inset-x-0 bottom-0" style={{ top: L.factsTop, ...rise(t.facts), pointerEvents: on ? 'auto' : 'none' }}>
+          <ul className="ha-facts__list">
+            {copy.facts.map((f) => (
+              <li key={f.k}>
+                <strong>{f.k}</strong>
+                <span>{f.v}</span>
+              </li>
+            ))}
+          </ul>
+          <a href="#contact" className="ha-facts__cta">
+            <strong>{copy.ctaPrimary}</strong>
+            <span>
+              {copy.ctaSub} <i aria-hidden>{rtl ? '←' : '→'}</i>
+            </span>
+          </a>
+        </div>
+      )}
+
+      {/* phone: one action, one quiet link */}
+      {L.phone && (
+        <div className="absolute inset-x-5" style={{ top: L.factsTop + 18, ...rise(t.facts), pointerEvents: on ? 'auto' : 'none' }}>
+          <a href="#contact" className="ha-btn ha-btn--red w-full justify-between">
+            {copy.ctaPrimary} <span aria-hidden>{rtl ? '←' : '→'}</span>
+          </a>
+          <a href="#products" className="ha-textlink mt-3 inline-block">
+            {copy.ctaSecondary} {rtl ? '←' : '→'}
+          </a>
+          {L.h >= 760 && (
+            <ul className="ha-facts-m mt-5">
+              {copy.facts.slice(0, 4).map((f) => (
+                <li key={f.k}>
+                  <strong>{f.k}</strong>
+                  <span>{f.v}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
   )
 }
