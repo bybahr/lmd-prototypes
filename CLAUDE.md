@@ -18,7 +18,7 @@ Shared context every thread uses:
 - Vite, React 19, TypeScript, Tailwind CSS v4, React Router
 - Package manager: Bun (`~/.bun/bin/bun`)
 - Dev server: `bun dev` on port 5180 in the main checkout. Never use port 5173.
-- Each prototype thread works in its own worktree and runs its own dev server on its own port so they don't clash: `bun dev --port <port>`. Ports: hero-sweep 5181, hero-drawn 5182, hero-assembly 5183, hero-curtain 5184. New threads take the next free port from 5185 up and note it here.
+- Each prototype thread works in its own worktree and runs its own dev server on its own port so they don't clash: `bun dev --port <port>`. Ports: hero-sweep 5181, hero-drawn 5182, hero-assembly 5183, hero-curtain 5184, homepage-structure 5185, homepage-assembly 5186, homepage-curtain 5187, homepage-curtain-v2 5188, homepage-assembly-v2 5189, homepage-drawn 5190. New threads take the next free port from 5188 up and note it here.
 - Check before handing back: `bun run build`
 
 ## How prototypes are organized
