@@ -30,7 +30,7 @@ export default function Page() {
   const copy = COPY[lang]
 
   return (
-    <div className="ha-root min-h-screen" dir={rtl ? 'rtl' : 'ltr'} lang={lang}>
+    <div id="top" className="ha-root min-h-screen" dir={rtl ? 'rtl' : 'ltr'} lang={lang}>
       <Header copy={copy} onLang={() => setLang(rtl ? 'en' : 'ar')} />
       <main>
         <AssemblyHero copy={copy} rtl={rtl} />
