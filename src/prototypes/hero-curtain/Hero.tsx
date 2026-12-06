@@ -2,49 +2,56 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { copy } from './copy'
 
 /*
- * Approach D, "The Curtain", as a staircase of LED cabinets.
- * 16:9 cabinets start at the top-right corner and step down unevenly toward
- * the middle, with some missing, like an unfinished staircase. Layers:
- *   1. paper
- *   2. flat grey, clipped below the stepped curtain line
- *   3. the line drawing of every cabinet
- *   4. the lit cabinets: flat brand colours, clipped to the cabinets that are on
- * A cabinet turns on once the line has passed most of it: its colour rises
- * into it from the bottom and the drawing slips away.
+ * Approach D, "The Curtain": the wall spells the place.
+ * "Made in" is set in type. Beside it, a large wall of LED modules is drawn,
+ * with ragged, stepped edges and nothing on it yet. As the stepped curtain line
+ * rises, modules switch on: the ones inside the letters light up, the rest fall
+ * away, and the wall reads SAUDI / ARABIA, with one red module as the full stop.
+ *
+ * Layers: paper, flat grey below the curtain, the module drawing (each module
+ * fades as it turns), the lit letter modules (clipped to the modules that are on).
  */
 
-// Rows top to bottom, written left to right; the last column touches the right edge.
-const PATTERN = [
-  '##########',
-  '#.########',
-  '..########',
-  '..##.#####',
-  '....######',
-  '.....#####',
-  '....#..###',
-  '......####',
-  '........##',
-  '.......#.#',
-  '.........#',
-]
-const COLS = PATTERN[0].length
-const ROWS = PATTERN.length
-const GAP = 4
-const TILE_MS = 320
+// 5x7 module lettering (I is 3 wide)
+const GLYPHS: Record<string, string[]> = {
+  S: ['.###.', '#...#', '#....', '.###.', '....#', '#...#', '.###.'],
+  A: ['..#..', '.#.#.', '#...#', '#...#', '#####', '#...#', '#...#'],
+  U: ['#...#', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+  D: ['####.', '#...#', '#...#', '#...#', '#...#', '#...#', '####.'],
+  I: ['###', '.#.', '.#.', '.#.', '.#.', '.#.', '###'],
+  R: ['####.', '#...#', '#...#', '####.', '#.#..', '#..#.', '#...#'],
+  B: ['####.', '#...#', '#...#', '####.', '#...#', '#...#', '####.'],
+  '.': ['.', '.', '.', '.', '.', '.', '#'],
+}
 
-// Lit colours: mostly navy, some teal, Leyard red on three cabinets only.
+/** Module coordinates lit by a word set at (col, row). */
+function word(text: string, col: number, row: number, out: Map<string, 'on' | 'red'>) {
+  let x = col
+  for (const ch of text) {
+    const g = GLYPHS[ch]
+    g.forEach((line, r) => line.split('').forEach((m, c) => m === '#' && out.set(`${row + r}-${x + c}`, ch === '.' ? 'red' : 'on')))
+    x += g[0].length + 1
+  }
+  return x - 1
+}
+
+const hash = (r: number, c: number) => {
+  let h = (r * 374761393 + c * 668265263) | 0
+  h = (h ^ (h >>> 13)) * 1274126177
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967295
+}
+
+const GAP_RATIO = 0.14
+const TILE_MS = 300
 const NAVY = '#112228'
-const TEAL = '#104142'
 const RED = '#af272f'
-const RED_CELLS = new Set(['0-9', '3-5', '7-7'])
-const fillFor = (r: number, c: number) => (RED_CELLS.has(`${r}-${c}`) ? RED : (r * 7 + c * 13) % 10 > 6 ? TEAL : NAVY)
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) * 0.7 + t * 0.3
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
 
-type Cell = { x: number; y: number; w: number; h: number; r: number; c: number }
-type Layout = { cells: Cell[]; top: number; W: number; H: number }
+type Cell = { x: number; y: number; s: number; r: number; c: number; lit: '' | 'on' | 'red' }
+type Layout = { cells: Cell[]; top: number; W: number; H: number; x0: number; p: number; cols: number; rows: number; lowerStart: number }
 
 function useMedia(q: string) {
   const [m, setM] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches)
@@ -66,22 +73,37 @@ function geometry(W: number, H: number, mobile: boolean) {
 }
 
 function layoutFor(W: number, H: number, mobile: boolean): Layout {
-  // Desktop: from the right edge to about the middle, starting under the header.
-  // Phone: in the lower part of the screen, under the text.
-  const top = mobile ? Math.max(450, H * 0.53) : 84
-  const spanW = mobile ? W * 0.94 : W * 0.56
-  const spanH = mobile ? H - top - 28 : H * 0.72 - top
-  const cw = Math.min((spanW - GAP * (COLS - 1)) / COLS, ((spanH - GAP * (ROWS - 1)) / ROWS) * (16 / 9))
-  const chh = (cw * 9) / 16
+  // Grid in modules. SAUDI on top; ARABIA below, stepped in to the right.
+  const COLS = mobile ? 38 : 43
+  const ROWS = 18
+  const lit = new Map<string, 'on' | 'red'>()
+  word('SAUDI', mobile ? 1 : 3, 2, lit)
+  word('ARABIA.', mobile ? 2 : 7, 10, lit)
+  // Lower half of the wall starts further right: an unfinished staircase.
+  const lowerStart = mobile ? 2 : 7
+
+  const p = mobile ? (W * 1.0) / COLS : Math.min((W * 0.74) / COLS, (H * 0.52) / ROWS)
+  const x0 = W - COLS * p + p * GAP_RATIO
+  const top = mobile ? Math.max(200, H * 0.25) : Math.max(270, H * 0.31)
+  const s = p * (1 - GAP_RATIO)
+
   const cells: Cell[] = []
-  PATTERN.forEach((row, r) =>
-    row.split('').forEach((mark, c) => {
-      if (mark !== '#') return
-      const fromRight = COLS - 1 - c
-      cells.push({ x: W - (fromRight + 1) * cw - fromRight * GAP, y: top + r * (chh + GAP), w: cw, h: chh, r, c })
-    }),
-  )
-  return { cells, top, W, H }
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const key = `${r}-${c}`
+      const l = lit.get(key) ?? ''
+      if (!l) {
+        if (r >= 9 && c < lowerStart) continue
+        // ragged, stepped edges and a few gaps
+        const edge = Math.min(r, r >= 9 ? c - lowerStart : c)
+        if (r <= 1 && c < 6 - r * 3) continue
+        if (hash(r, c) < (edge < 2 ? 0.35 : 0.05)) continue
+        if (r === ROWS - 1 && hash(c, r) < 0.5) continue
+      }
+      cells.push({ x: x0 + c * p, y: top + r * p, s, r, c, lit: l })
+    }
+  }
+  return { cells, top, W, H, x0, p, cols: COLS, rows: ROWS, lowerStart }
 }
 
 export default function Hero() {
@@ -92,6 +114,7 @@ export default function Hero() {
   const stickyRef = useRef<HTMLDivElement>(null)
   const greyRef = useRef<HTMLDivElement>(null)
   const litRef = useRef<SVGSVGElement>(null)
+  const drawRef = useRef<SVGSVGElement>(null)
   const lineRef = useRef<SVGPathElement>(null)
   const lineSvgRef = useRef<SVGSVGElement>(null)
   const [layout, setLayout] = useState<Layout | null>(null)
@@ -110,9 +133,12 @@ export default function Hero() {
     const section = sectionRef.current
     const grey = greyRef.current
     const lit = litRef.current
-    if (!section || !grey || !lit || !layout) return
+    const draw = drawRef.current
+    if (!section || !grey || !lit || !draw || !layout) return
     const { cells, W, H } = layout
+    const rects = Array.from(draw.querySelectorAll<SVGRectElement>('rect[data-i]'))
     const rev = new Float32Array(cells.length).fill(reduced ? 1 : 0)
+    const shown = new Float32Array(cells.length).fill(-1)
     let raf = 0
     let prev = 0
 
@@ -137,23 +163,29 @@ export default function Hero() {
       const yAt = (x: number) => {
         if (x <= xs) return yL
         if (x >= xs + sw) return yR
-        const s = (x - xs) / sw
-        return yL + D * s * s * (3 - 2 * s)
+        const t = (x - xs) / sw
+        return yL + D * t * t * (3 - 2 * t)
       }
 
       let d = ''
       let moving = false
       cells.forEach((cell, i) => {
-        const target = yAt(cell.x + cell.w / 2) < cell.y + cell.h * 0.3 ? 1 : 0
+        const target = yAt(cell.x + cell.s / 2) < cell.y + cell.s * 0.3 ? 1 : 0
         if (rev[i] !== target) {
           const a = dt / TILE_MS
           rev[i] = target > rev[i] ? Math.min(1, rev[i] + a) : Math.max(0, rev[i] - a)
           moving = true
         }
         const on = easeOut(rev[i])
-        if (on > 0.001) {
-          const y0 = cell.y + cell.h * (1 - on)
-          d += `M ${cell.x} ${y0} H ${cell.x + cell.w} V ${cell.y + cell.h} H ${cell.x} Z `
+        // the drawn module falls away as it turns
+        const o = Math.round((1 - on) * 100) / 100
+        if (shown[i] !== o) {
+          rects[i]?.style.setProperty('opacity', String(o))
+          shown[i] = o
+        }
+        if (cell.lit && on > 0.001) {
+          const y0 = cell.y + cell.s * (1 - on)
+          d += `M ${cell.x} ${y0} H ${cell.x + cell.s} V ${cell.y + cell.s} H ${cell.x} Z `
         }
       })
       lit.style.clipPath = d ? `path('${d}')` : 'inset(100% 0 0 0)'
@@ -172,23 +204,38 @@ export default function Hero() {
 
   const drawing = useMemo(() => {
     if (!layout) return null
-    // draw in from the top-right corner outward
-    const far = (c: Cell) => (COLS - 1 - c.c + c.r) * 0.045
+    const maxC = Math.max(...layout.cells.map((c) => c.c))
+    // the wall draws itself in from the top-right corner
     return (
-      <svg className="hc-sk pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
-        {layout.cells.map((c) => (
-          <g key={`${c.r}-${c.c}`}>
-            <rect x={c.x + 0.5} y={c.y + 0.5} width={c.w - 1} height={c.h - 1} pathLength={1} className="hc-draw hc-cab" style={{ ['--d' as string]: `${far(c)}s` }} />
-            <rect
-              x={c.x + c.w * 0.07}
-              y={c.y + c.h * 0.12}
-              width={c.w * 0.86}
-              height={c.h * 0.76}
-              pathLength={1}
-              className="hc-draw hc-cab-in"
-              style={{ ['--d' as string]: `${far(c) + 0.25}s` }}
-            />
-          </g>
+      <svg ref={drawRef} className="hc-sk pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
+        {/* overall dimension, drawing style */}
+        {(() => {
+          const { x0, p, cols, rows, top, W, lowerStart } = layout
+          const y = top + rows * p + 10
+          const a = Math.max(x0 + lowerStart * p, 0)
+          const b = Math.min(x0 + cols * p - p * 0.14, W - 2)
+          return (
+            <g className="hc-fade" style={{ ['--d' as string]: '1.2s' }}>
+              <line x1={a} y1={y} x2={b} y2={y} className="hc-cab-in" />
+              <line x1={a} y1={y - 5} x2={a} y2={y + 5} className="hc-cab-in" />
+              <text x={a + 8} y={y + 18} className="hc-cab-t">
+                {cols - lowerStart} modules
+              </text>
+            </g>
+          )
+        })()}
+        {layout.cells.map((c, i) => (
+          <rect
+            key={`${c.r}-${c.c}`}
+            data-i={i}
+            x={c.x + 0.5}
+            y={c.y + 0.5}
+            width={c.s - 1}
+            height={c.s - 1}
+            pathLength={1}
+            className="hc-draw hc-cab"
+            style={{ ['--d' as string]: `${(maxC - c.c + c.r) * 0.018}s` }}
+          />
         ))}
       </svg>
     )
@@ -198,9 +245,11 @@ export default function Hero() {
     () =>
       layout && (
         <svg ref={litRef} className="pointer-events-none absolute inset-0 h-full w-full" style={{ clipPath: 'inset(100% 0 0 0)' }} aria-hidden>
-          {layout.cells.map((c) => (
-            <rect key={`${c.r}-${c.c}`} x={c.x} y={c.y} width={c.w} height={c.h} fill={fillFor(c.r, c.c)} />
-          ))}
+          {layout.cells
+            .filter((c) => c.lit)
+            .map((c) => (
+              <rect key={`${c.r}-${c.c}`} x={c.x} y={c.y} width={c.s} height={c.s} fill={c.lit === 'red' ? RED : NAVY} />
+            ))}
         </svg>
       ),
     [layout],
@@ -212,7 +261,7 @@ export default function Hero() {
       id="hc-hero"
       className="relative"
       style={{ height: reduced ? '100svh' : mobile ? '230svh' : '280svh' }}
-      aria-label="LED video walls made in Saudi Arabia"
+      aria-label="Made in Saudi Arabia"
     >
       <div ref={stickyRef} className="sticky top-0 h-[100svh] min-h-[620px] overflow-hidden bg-[var(--hc-paper)] text-[var(--hc-navy)]">
         <div ref={greyRef} className="absolute inset-0 bg-[var(--hc-grey)]" style={{ clipPath: 'inset(100% 0 0 0)' }} />
@@ -223,17 +272,25 @@ export default function Hero() {
           <path ref={lineRef} fill="none" stroke="var(--hc-red)" strokeWidth="2" />
         </svg>
 
-        <div
-          className={`absolute z-10 ${
-            mobile ? 'inset-x-5 top-[92px]' : 'left-[max(24px,5vw)] top-[max(240px,30svh)] w-[min(52vw,760px)]'
+        {/* "Made in" in type; the wall says the rest. The full phrase stays readable for screen readers. */}
+        <h1 className="sr-only">Made in Saudi Arabia</h1>
+        <p
+          aria-hidden
+          className={`hc-display absolute z-10 font-bold leading-[0.85] ${
+            mobile ? 'left-5 top-[92px] text-[64px]' : 'left-[max(24px,5vw)] top-[max(96px,11svh)] text-[clamp(88px,11.5vw,200px)]'
           }`}
         >
-          <h1 className={`hc-display font-bold ${mobile ? 'text-[44px] leading-[0.95]' : 'text-[clamp(56px,6vw,112px)] leading-[0.92]'}`}>
-            <span className="block">{copy.h1[0]}</span>
-            <span className="block">{copy.h1[1]}</span>
-          </h1>
-          <p className={`max-w-[42ch] opacity-80 ${mobile ? 'mt-4 text-[14px] leading-relaxed' : 'mt-8 text-[18px] leading-[1.55]'}`}>{copy.lede}</p>
-          <div className={`flex flex-wrap items-center gap-x-7 gap-y-3 ${mobile ? 'mt-5' : 'mt-9'}`}>
+          Made in
+        </p>
+
+        <div
+          className={`absolute z-10 ${
+            mobile ? 'inset-x-5' : 'left-[max(24px,5vw)] bottom-[calc(28px+clamp(60px,10svh,120px)+28px)] w-[min(27vw,380px)]'
+          }`}
+          style={mobile && layout ? { top: layout.top + layout.rows * layout.p + 44 } : undefined}
+        >
+          <p className={`opacity-80 ${mobile ? 'text-[14px] leading-relaxed' : 'text-[16px] leading-[1.6]'}`}>{copy.lede}</p>
+          <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${mobile ? 'mt-4' : 'mt-7'}`}>
             <a
               href="#contact"
               className="inline-flex items-center gap-2 rounded-[2px] bg-[var(--hc-red)] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#93212a]"
