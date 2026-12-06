@@ -1,4 +1,13 @@
-/* Helvetica Neue ships with macOS and iOS; Arial is the fallback elsewhere. */
+/* Venus Rising: the heading face on leyardme.sa (Typodermic Fonts), file taken from
+   the client's site for this prototype. Licence to confirm before any public use.
+   Body: Helvetica Neue (macOS/iOS), Arial elsewhere. */
+@font-face {
+  font-family: 'Venus Rising';
+  src: url('/hero-curtain/fonts/Venus-Rising-Rg.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* Scoped to the hero-curtain prototype. */
 .hc {
@@ -10,9 +19,9 @@
   -webkit-font-smoothing: antialiased;
 }
 .hc-display {
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  font-family: 'Venus Rising', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 /* The sketch draws itself in on load */

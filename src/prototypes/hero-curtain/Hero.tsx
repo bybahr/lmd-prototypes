@@ -261,7 +261,7 @@ export default function Hero() {
         <p
           aria-hidden
           className={`hc-display absolute z-10 leading-[0.8] ${
-            mobile ? 'left-5 top-[90px] text-[72px]' : 'left-[max(24px,5vw)] top-[max(92px,10svh)] text-[clamp(96px,min(11vw,19svh),190px)]'
+            mobile ? 'left-5 top-[96px] text-[40px]' : 'left-[max(24px,5vw)] top-[max(104px,12svh)] text-[clamp(56px,min(6.4vw,11svh),116px)]'
           }`}
         >
           Made in
