@@ -51,8 +51,8 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) * 0.7 + t * 0.3
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
 
-type Cell = { x: number; y: number; s: number; r: number; c: number; lit: '' | 'on' | 'red' }
-type Layout = { cells: Cell[]; top: number; W: number; H: number; x0: number; p: number; cols: number; rows: number; lowerStart: number; gapRatio: number }
+type Cell = { x: number; y: number; s: number; r: number; c: number; lit: '' | 'on' | 'red' | 'media' }
+type Layout = { cells: Cell[]; top: number; W: number; H: number; x0: number; p: number; cols: number; rows: number; lowerStart: number; gapRatio: number; mediaBox: { x: number; y: number; w: number; h: number } }
 
 function useMedia(q: string) {
   const [m, setM] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches)
@@ -84,6 +84,9 @@ function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Lay
   word('ARABIA.', mobile ? 2 : 7, 10, lit)
   // Lower half of the wall starts further right: an unfinished staircase.
   const lowerStart = mobile ? 2 : 7
+  // A block of modules beside SAUDI, as tall as the letters, that becomes a screen.
+  const media = mobile ? { c0: 29, c1: 37, r0: 2, r1: 8 } : { c0: 31, c1: 42, r0: 2, r1: 8 }
+  const isMedia = (r: number, c: number) => r >= media.r0 && r <= media.r1 && c >= media.c0 && c <= media.c1
 
   const p = mobile ? (W * 1.0) / COLS : Math.min((W * 0.74) / COLS, (H * 0.5) / ROWS)
   const x0 = W - COLS * p + p * GAP_RATIO
@@ -100,7 +103,7 @@ function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Lay
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
       const key = `${r}-${c}`
-      const l = lit.get(key) ?? ''
+      const l = isMedia(r, c) ? 'media' : (lit.get(key) ?? '')
       if (!l) {
         if (r >= 9 && c < lowerStart) continue
         // ragged, stepped edges and a few gaps
@@ -115,7 +118,24 @@ function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Lay
       cells.push({ x, y, s, r, c, lit: l })
     }
   }
-  return { cells, top, W, H, x0, p, cols: COLS, rows: ROWS, lowerStart, gapRatio: GAP_RATIO }
+  const mediaBox = {
+    x: x0 + media.c0 * p,
+    y: top + media.r0 * p,
+    w: (media.c1 - media.c0 + 1) * p - p * GAP_RATIO,
+    h: (media.r1 - media.r0 + 1) * p - p * GAP_RATIO,
+  }
+  return { cells, top, W, H, x0, p, cols: COLS, rows: ROWS, lowerStart, gapRatio: GAP_RATIO, mediaBox }
+}
+
+/**
+ * The intro video is 16:9 with black letterbox bands baked in (picture is about
+ * 70% of its height, less in some scenes). Size it so the picture covers the box.
+ */
+function videoBox(b: { x: number; y: number; w: number; h: number }) {
+  const PICTURE = 0.58
+  const h = Math.max(b.h / PICTURE, (b.w * 9) / 16 / PICTURE)
+  const w = (h * 16) / 9
+  return { left: b.x + (b.w - w) / 2, top: b.y + (b.h - h) / 2, width: w, height: h }
 }
 
 export default function Hero() {
@@ -131,6 +151,7 @@ export default function Hero() {
   const lineSvgRef = useRef<SVGSVGElement>(null)
   const solidRef = useRef<HTMLDivElement>(null)
   const sketchRef = useRef<HTMLDivElement>(null)
+  const mediaRef = useRef<HTMLDivElement>(null)
   const madeRef = useRef<HTMLParagraphElement>(null)
   const [layout, setLayout] = useState<Layout | null>(null)
   const [menu, setMenu] = useState(false)
@@ -160,7 +181,8 @@ export default function Hero() {
     const draw = drawRef.current
     const solid = solidRef.current
     const sketch = sketchRef.current
-    if (!section || !grey || !lit || !draw || !solid || !sketch || !layout) return
+    const media = mediaRef.current
+    if (!section || !grey || !lit || !draw || !solid || !sketch || !media || !layout) return
     const { cells, W, H } = layout
     const rects = Array.from(draw.querySelectorAll<SVGRectElement>('rect[data-i]'))
     const rev = new Float32Array(cells.length).fill(reduced ? 1 : 0)
@@ -201,6 +223,7 @@ export default function Hero() {
       }
 
       let d = ''
+      let dm = ''
       let moving = false
       cells.forEach((cell, i) => {
         const target = yAt(cell.x + cell.s / 2) < cell.y + cell.s * 0.3 ? 1 : 0
@@ -218,10 +241,13 @@ export default function Hero() {
         }
         if (cell.lit && on > 0.001) {
           const y0 = cell.y + cell.s * (1 - on)
-          d += `M ${cell.x} ${y0} H ${cell.x + cell.s} V ${cell.y + cell.s} H ${cell.x} Z `
+          const sq = `M ${cell.x} ${y0} H ${cell.x + cell.s} V ${cell.y + cell.s} H ${cell.x} Z `
+          if (cell.lit === 'media') dm += sq
+          else d += sq
         }
       })
       lit.style.clipPath = d ? `path('${d}')` : 'inset(100% 0 0 0)'
+      media.style.clipPath = dm ? `path('${dm}')` : 'inset(100% 0 0 0)'
       if (moving) req()
     }
     const req = () => {
@@ -263,7 +289,7 @@ export default function Hero() {
       layout && (
         <svg ref={litRef} className="pointer-events-none absolute inset-0 z-[7] h-full w-full" style={{ clipPath: 'inset(100% 0 0 0)' }} aria-hidden>
           {layout.cells
-            .filter((c) => c.lit)
+            .filter((c) => c.lit === 'on' || c.lit === 'red')
             .map((c) => (
               <rect key={`${c.r}-${c.c}`} x={c.x} y={c.y} width={c.s} height={c.s} fill={c.lit === 'red' ? RED : NAVY} />
             ))}
@@ -284,6 +310,21 @@ export default function Hero() {
         <div ref={greyRef} className="absolute inset-0 bg-[var(--hc-grey)]" style={{ clipPath: 'inset(100% 0 0 0)' }} />
         {drawing}
         {litCells}
+        {/* the screen block: the client's intro video, shown module by module */}
+        <div ref={mediaRef} className="pointer-events-none absolute inset-0 z-[7]" style={{ clipPath: 'inset(100% 0 0 0)' }} aria-hidden>
+          {layout && (
+            <video
+              className="absolute max-w-none object-cover"
+              style={videoBox(layout.mediaBox)}
+              src="/shared/leyardme/intro-video.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+            />
+          )}
+        </div>
 
         <svg ref={lineSvgRef} className="pointer-events-none absolute inset-0 z-[8] h-full w-full overflow-visible" aria-hidden>
           <path ref={lineRef} fill="none" stroke="var(--hc-red)" strokeWidth="2" />

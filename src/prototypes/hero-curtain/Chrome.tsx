@@ -21,6 +21,46 @@ export type ChromeLayout = {
 
 type Variant = 'sketch' | 'solid'
 
+const hash = (a: number, b: number) => {
+  let h = (a * 374761393 + b * 668265263) | 0
+  h = (h ^ (h >>> 13)) * 1274126177
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967295
+}
+
+/**
+ * Text as it is before the curtain: dim, with some letters and the odd word
+ * missing. Hidden characters keep their width, so the layout matches the
+ * real text exactly.
+ */
+function Partial({ text, seed, words = true }: { text: string; seed: number; words?: boolean }) {
+  let i = 0
+  return (
+    <>
+      {text.split(/(\s+)/).map((w, wi) => {
+        if (/^\s+$/.test(w)) return w
+        const dropWord = words && hash(wi, seed + 7) < 0.1
+        return (
+          <span key={wi}>
+            {w.split('').map((ch, ci) => {
+              const k = i++
+              // the first letter of a word always stays, so words stay recognisable
+              const gone = dropWord || (ci > 0 && hash(k, seed) < 0.26)
+              return (
+                <span key={k} style={gone ? { visibility: 'hidden' } : undefined}>
+                  {ch}
+                </span>
+              )
+            })}
+          </span>
+        )
+      })}
+    </>
+  )
+}
+
+const Txt = ({ sk, text, seed, words }: { sk: boolean; text: string; seed: number; words?: boolean }) =>
+  sk ? <Partial text={text} seed={seed} words={words} /> : <>{text}</>
+
 const ids = ['products', 'markets', 'projects', 'about', 'support', 'contact']
 
 export default function Chrome({
@@ -37,7 +77,7 @@ export default function Chrome({
   menuOpen: boolean
 }) {
   const sk = variant === 'sketch'
-  const ink = sk ? 'hc-outline' : ''
+  const ink = sk ? 'hc-dim' : ''
 
   return (
     <>
@@ -49,7 +89,7 @@ export default function Chrome({
         <nav className="ms-auto hidden items-center gap-8 lg:flex" aria-hidden={sk}>
           {copy.nav.map((n, i) => (
             <a key={n} href={`#${ids[i]}`} className={`text-[15px] font-medium transition-colors hover:text-[var(--hc-red)] ${ink}`}>
-              {n}
+              <Txt sk={sk} text={n} seed={i + 11} words={false} />
             </a>
           ))}
         </nav>
@@ -80,11 +120,11 @@ function Cta({ sk, className = '', style }: { sk: boolean; className?: string; s
       tabIndex={sk ? -1 : 0}
       aria-hidden={sk}
       className={`inline-flex items-center gap-2 rounded-[2px] px-6 py-3.5 text-[16px] font-semibold transition-colors ${
-        sk ? 'hc-outline border border-[var(--hc-navy)]/70' : 'border border-transparent bg-[var(--hc-red)] text-white hover:bg-[#93212a]'
+        sk ? 'hc-dim border border-dashed border-[var(--hc-navy)]' : 'border border-transparent bg-[var(--hc-red)] text-white hover:bg-[#93212a]'
       } ${className}`}
       style={style}
     >
-      {copy.cta}
+      <Txt sk={sk} text={copy.cta} seed={3} words={false} />
       <span aria-hidden>→</span>
     </a>
   )
@@ -109,11 +149,11 @@ function DesktopCopy({ layout, sk }: { layout: ChromeLayout; sk: boolean }) {
     <>
       <p
         aria-hidden={sk}
-        className={`absolute text-[clamp(20px,min(1.95vw,3.4svh),36px)] leading-[1.28] ${sk ? 'hc-outline hc-outline-lg' : ''}`}
+        className={`absolute text-[clamp(20px,min(1.95vw,3.4svh),36px)] leading-[1.28] ${sk ? 'hc-dim' : ''}`}
         style={{ left, top: start - 6, width }}
       >
         <span aria-hidden className="float-right" style={{ width: floatW, height: aBottom - start + 18 }} />
-        {copy.lede}
+        <Txt sk={sk} text={copy.lede} seed={1} />
       </p>
       <Cta sk={sk} className="absolute" style={{ right: W - dotRight, bottom: 'max(40px, 6svh)' }} />
     </>
@@ -123,7 +163,9 @@ function DesktopCopy({ layout, sk }: { layout: ChromeLayout; sk: boolean }) {
 function MobileCopy({ layout, sk }: { layout: ChromeLayout; sk: boolean }) {
   return (
     <div className="absolute inset-x-5" style={{ top: layout.top + layout.rows * layout.p + 24 }} aria-hidden={sk}>
-      <p className={`text-[20px] leading-[1.35] ${sk ? 'hc-outline hc-outline-lg' : ''}`}>{copy.lede}</p>
+      <p className={`text-[20px] leading-[1.35] ${sk ? 'hc-dim' : ''}`}>
+        <Txt sk={sk} text={copy.lede} seed={1} />
+      </p>
       <Cta sk={sk} className="mt-6" />
     </div>
   )

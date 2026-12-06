@@ -68,11 +68,7 @@
 .hc-sk .hc-cab-in { fill: none; stroke: var(--hc-navy); stroke-width: 0.6; opacity: 0.45; }
 .hc-sk .hc-cab-t { fill: var(--hc-navy); font: 500 11px 'Helvetica Neue', Helvetica, Arial, sans-serif; }
 
-/* Drawn (not yet real) text: outlined letters */
-.hc-outline {
-  color: transparent;
-  -webkit-text-stroke: 0.6px var(--hc-navy);
-}
-.hc-outline-lg {
-  -webkit-text-stroke-width: 0.8px;
+/* Text before the curtain: dim, with letters missing (see Partial in Chrome.tsx) */
+.hc-dim {
+  opacity: 0.38;
 }
