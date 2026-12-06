@@ -1,5 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Michroma&family=Mona+Sans:wght@400;500;600;700&display=swap');
 
+@layer components {
+
 /* Scoped to the hero-drawn prototype. Everything hangs off .hd */
 .hd {
   --hd-red: #af272f;
@@ -145,6 +147,10 @@
   font-size: calc(var(--u, 6) * 10.5px);
   letter-spacing: 0.06em;
   opacity: 0;
+  paint-order: stroke;
+  stroke: var(--hd-sheet);
+  stroke-width: calc(var(--u, 6) * 5px);
+  stroke-linejoin: round;
 }
 .hd-svg .lbl-lg {
   font-size: calc(var(--u, 6) * 13px);
@@ -159,19 +165,22 @@
 /* The wall: one video, 64 masks on top */
 .hd-wall {
   position: absolute;
-  left: 21.4286%;
-  top: 14.2857%;
-  width: 68.5714%;
-  height: 59.3407%;
   background: #000;
   -webkit-box-reflect: below 2px linear-gradient(transparent 62%, rgba(255, 255, 255, 0.16));
 }
+/* intro-video.mp4 is 832x464 with black bars baked in: picture runs rows 71-394.
+   Scale so the picture itself fills the 16:9 wall (crops the sides a little). */
 .hd-wall video {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  top: -21.91%;
+  left: 50%;
+  height: 143.21%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+}
+.hd-wall {
+  overflow: hidden;
 }
 .hd-wall .px {
   position: absolute;
@@ -213,8 +222,8 @@
   right: 2%;
   top: 8%;
   bottom: 14%;
-  background: radial-gradient(ellipse at 50% 50%, rgba(120, 170, 255, 0.35), rgba(175, 39, 47, 0.15) 45%, transparent 70%);
-  filter: blur(40px);
+  background: radial-gradient(ellipse at 50% 50%, rgba(120, 170, 255, 0.42), rgba(175, 39, 47, 0.2) 45%, transparent 72%);
+  filter: blur(48px);
   opacity: 0;
   pointer-events: none;
 }
@@ -224,7 +233,7 @@
   right: -4%;
   top: 74%;
   height: 26%;
-  background: radial-gradient(ellipse 50% 40% at 56% 0%, rgba(150, 190, 255, 0.22), transparent 70%);
+  background: radial-gradient(ellipse 48% 42% at 56% 0%, rgba(150, 190, 255, 0.3), transparent 72%);
   opacity: 0;
   pointer-events: none;
 }
@@ -341,4 +350,6 @@
   .hd-scrollhint span {
     animation: none;
   }
+}
+
 }

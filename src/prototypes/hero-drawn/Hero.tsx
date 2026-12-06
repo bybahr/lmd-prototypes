@@ -20,10 +20,11 @@ const ROWS = 8
 const CW = W / COLS
 const CH = H / ROWS
 const FLOOR = 3600 // wall bottom is 900 mm above finished floor
-const VB_X = -1500
-const VB_Y = -650
-const VB_W = 7000
-const VB_H = 4550
+// Full sheet (desktop) and a tighter crop for phones (person and side callouts hidden)
+const VB_FULL = { x: -1500, y: -650, w: 7000, h: 4550 }
+const VB_COMPACT = { x: -260, y: -600, w: 5860, h: 4320 }
+const VB_X = VB_FULL.x
+const VB_W = VB_FULL.w
 
 // Phase boundaries on the 0..1 scroll progress
 const LIGHT_START = 0.36
@@ -152,7 +153,13 @@ function Drawing() {
       {/* Person for scale */}
       <g className="hd-bp hd-minor">
         <Ln d={person} s={0.05} e={0.16} className="ln-thin" />
-        <Lbl x={px} y={FLOOR + 200} f={0.15} anchor="middle">
+        <Ln
+          d={`M${px - 420},${FLOOR} L${px - 420},${FLOOR - 1750} M${px - 500},${FLOOR - 1750} L${px - 120},${FLOOR - 1750} ${arrow(px - 420, FLOOR - 1750, 0, -1, 55)} ${arrow(px - 420, FLOOR, 0, 1, 55)}`}
+          s={0.14}
+          e={0.19}
+          className="ln-thin"
+        />
+        <Lbl x={px - 480} y={FLOOR - 875} f={0.18} anchor="middle" rotate={-90}>
           1750
         </Lbl>
       </g>
@@ -234,12 +241,14 @@ function Drawing() {
       {/* Cabinet callout, top-left cabinet */}
       <g className="hd-bp">
         <Ln d={`M0,0 L${CW},0 L${CW},${CH} L0,${CH} Z`} s={0.24} e={0.29} className="ln-strong ln-red" />
-        <Ln d={`M${CW / 2},${CH / 2} L-420,-150 L-1380,-150`} s={0.26} e={0.3} className="ln-thin ln-red" />
+      </g>
+      <g className="hd-bp hd-minor">
+        <Ln d={`M${CW / 2},${CH / 2} L-260,760 L-1400,760`} s={0.26} e={0.3} className="ln-thin ln-red" />
         <circle cx={CW / 2} cy={CH / 2} r={22} className="dot" data-f={0.27} style={{ opacity: 0, fill: '#ff6b73' }} />
-        <Lbl x={-1380} y={-200} f={0.29} className="lbl-red lbl-lg">
+        <Lbl x={-1400} y={700} f={0.29} className="lbl-red lbl-lg">
           CABINET 600 × 337.5
         </Lbl>
-        <Lbl x={-1380} y={-40} f={0.3} className="lbl-red hd-minor">
+        <Lbl x={-1400} y={880} f={0.3} className="lbl-red hd-minor">
           27″ · 16:9 · 8 × 8 = 64
         </Lbl>
       </g>
@@ -288,11 +297,22 @@ export default function Hero({ lang }: { lang: Lang }) {
   const rtl = lang === 'ar'
   const rtlRef = useRef(rtl)
   rtlRef.current = rtl
+  const copy = heroCopy[lang]
+  const [compact, setCompact] = useState(false)
+  const vbRef = useRef(VB_FULL)
+  const vb = compact ? VB_COMPACT : VB_FULL
+  vbRef.current = vb
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)')
+    const on = () => setCompact(mq.matches)
+    on()
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
   const rerenderRef = useRef<(() => void) | null>(null)
   useEffect(() => {
     rerenderRef.current?.()
-  }, [rtl])
-  const copy = heroCopy[lang]
+  }, [rtl, compact])
 
   useEffect(() => {
     const root = rootRef.current
@@ -337,7 +357,7 @@ export default function Hero({ lang }: { lang: Lang }) {
     // Keep strokes and labels a constant on-screen size
     const sizeUnits = () => {
       const w = stageEl.getBoundingClientRect().width / (Number(stageEl.dataset.scale) || 1)
-      if (w > 0) svg.style.setProperty('--u', String(VB_W / w))
+      if (w > 0) svg.style.setProperty('--u', String(vbRef.current.w / w))
     }
     sizeUnits()
     const ro = new ResizeObserver(sizeUnits)
@@ -437,7 +457,10 @@ export default function Hero({ lang }: { lang: Lang }) {
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     // Re-render when language flips (wave direction)
-    rerenderRef.current = () => render(current)
+    rerenderRef.current = () => {
+      sizeUnits()
+      render(current)
+    }
     return () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
@@ -492,15 +515,27 @@ export default function Hero({ lang }: { lang: Lang }) {
         </div>
 
         {/* Stage: drawing + wall */}
-        <div className="absolute inset-x-3 top-[47%] bottom-[96px] flex items-center justify-center sm:top-[44%] lg:inset-x-auto lg:start-[40vw] lg:end-[2.5vw] lg:top-[76px] lg:bottom-[150px]">
+        <div className="absolute inset-x-3 top-[34%] bottom-[70px] flex items-center justify-center sm:top-[40%] lg:inset-x-auto lg:start-[40vw] lg:end-[2.5vw] lg:top-[76px] lg:bottom-[150px]">
           <div
             ref={stageRef}
             className="hd-stage relative"
-            style={{ width: 'min(100%, calc((100svh - 240px) * 1.5385))', position: 'relative' }}
+            style={{
+              width: `min(100%, calc((100svh - 240px) * ${(vb.w / vb.h).toFixed(4)}))`,
+              aspectRatio: `${vb.w} / ${vb.h}`,
+              position: 'relative',
+            }}
           >
             <div className="hd-glow" />
             <div className="hd-floor" />
-            <div className="hd-wall">
+            <div
+              className="hd-wall"
+              style={{
+                left: `${(-vb.x / vb.w) * 100}%`,
+                top: `${(-vb.y / vb.h) * 100}%`,
+                width: `${(W / vb.w) * 100}%`,
+                height: `${(H / vb.h) * 100}%`,
+              }}
+            >
               <video
                 src="/shared/leyardme/intro-video.mp4"
                 autoPlay
@@ -538,7 +573,7 @@ export default function Hero({ lang }: { lang: Lang }) {
             <svg
               ref={svgRef}
               className="hd-svg"
-              viewBox={`${VB_X} ${VB_Y} ${VB_W} ${VB_H}`}
+              viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}
               preserveAspectRatio="xMidYMid meet"
               aria-hidden
             >
