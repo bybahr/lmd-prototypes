@@ -46,12 +46,13 @@ const GAP_RATIO = 0.14
 const TILE_MS = 300
 const NAVY = '#112228'
 const RED = '#af272f'
+const OFF = '#ffffff' // an unlit module
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) * 0.7 + t * 0.3
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
 
-type Cell = { x: number; y: number; s: number; r: number; c: number; lit: '' | 'on' | 'red' | 'media' }
+type Cell = { x: number; y: number; s: number; r: number; c: number; lit: '' | 'on' | 'red' | 'media' | 'off' }
 type Layout = { cells: Cell[]; top: number; W: number; H: number; x0: number; p: number; cols: number; rows: number; lowerStart: number; gapRatio: number; mediaBox: { x: number; y: number; w: number; h: number } }
 
 function useMedia(q: string) {
@@ -123,7 +124,10 @@ function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Lay
       const x = x0 + c * p
       const y = top + r * p
       if (!l && besideText(x, r)) continue
-      cells.push({ x, y, s, r, c, lit: l })
+      // Modules with nothing to show stay as plain, unlit modules after the curtain,
+      // except the few covering "IN", which fall away to reveal it.
+      const overText = !!text && x + s > text.left && x < text.right && y + s > text.top && y < text.bottom
+      cells.push({ x, y, s, r, c, lit: l || (overText ? '' : 'off') })
     }
   }
   const mediaBox = {
@@ -297,9 +301,9 @@ export default function Hero() {
       layout && (
         <svg ref={litRef} className="pointer-events-none absolute inset-0 z-[7] h-full w-full" style={{ clipPath: 'inset(100% 0 0 0)' }} aria-hidden>
           {layout.cells
-            .filter((c) => c.lit === 'on' || c.lit === 'red')
+            .filter((c) => c.lit === 'on' || c.lit === 'red' || c.lit === 'off')
             .map((c) => (
-              <rect key={`${c.r}-${c.c}`} x={c.x} y={c.y} width={c.s} height={c.s} fill={c.lit === 'red' ? RED : NAVY} />
+              <rect key={`${c.r}-${c.c}`} x={c.x} y={c.y} width={c.s} height={c.s} fill={c.lit === 'red' ? RED : c.lit === 'off' ? OFF : NAVY} />
             ))}
         </svg>
       ),
