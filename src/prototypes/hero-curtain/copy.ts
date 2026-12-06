@@ -15,8 +15,8 @@ export const copy = {
       ['Control rooms', '#markets'],
       ['All products', '#products'],
     ],
-    product: { name: 'Leyard M135', spec: 'All-in-one 135″ LED wall · Full HD 1920 × 1080' },
-    stages: ['The drawing, traced from the product.', 'Built up tile by tile.', 'Supplied, installed and serviced in Saudi Arabia.'],
+    product: { name: 'Leyard TVF Series', spec: 'Fine-pitch LED cabinets · 0.9 to 1.8 mm · Stackable, front access' },
+    stages: ['Every cabinet, drawn first.', 'Each cabinet turns on as the line passes.', 'One picture across every cabinet.'],
     view: 'View product',
     facts: [
       ['Made in KSA', 'Produced in the Kingdom'],
@@ -38,8 +38,8 @@ export const copy = {
       ['غرف التحكّم', '#markets'],
       ['جميع المنتجات', '#products'],
     ],
-    product: { name: 'Leyard M135', spec: 'شاشة LED متكاملة ١٣٥ بوصة · Full HD 1920 × 1080' },
-    stages: ['الرسم، مأخوذ من المنتج نفسه.', 'يكتمل وحدةً بعد وحدة.', 'توريد وتركيب وخدمة داخل المملكة.'],
+    product: { name: 'Leyard TVF Series', spec: 'وحدات LED دقيقة · من 0.9 إلى 1.8 مم · قابلة للتركيب فوق بعضها وصيانة أمامية' },
+    stages: ['كل وحدة مرسومة أولاً.', 'كل وحدة تضيء حين يمرّ الخط.', 'صورة واحدة عبر جميع الوحدات.'],
     view: 'عرض المنتج',
     facts: [
       ['صُنع في المملكة', 'جدران LED تُنتج داخل المملكة'],
