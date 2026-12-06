@@ -77,18 +77,17 @@ type Box = { left: number; top: number; right: number; bottom: number }
 
 function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Layout {
   // Grid in modules. SAUDI on top; ARABIA below, stepped in to the right.
-  const COLS = mobile ? 38 : 43
+  // On desktop the wall is wider, so the words sit further left and leave room
+  // for the screen block in the top-right corner.
+  const COLS = mobile ? 38 : 48
   const ROWS = 18
   const lit = new Map<string, 'on' | 'red'>()
   word('SAUDI', mobile ? 1 : 3, 2, lit)
   word('ARABIA.', mobile ? 2 : 7, 10, lit)
   // Lower half of the wall starts further right: an unfinished staircase.
   const lowerStart = mobile ? 2 : 7
-  // A block of modules beside SAUDI, as tall as the letters, that becomes a screen.
-  const media = mobile ? { c0: 29, c1: 37, r0: 2, r1: 8 } : { c0: 31, c1: 42, r0: 2, r1: 8 }
-  const isMedia = (r: number, c: number) => r >= media.r0 && r <= media.r1 && c >= media.c0 && c <= media.c1
 
-  const p = mobile ? (W * 1.0) / COLS : Math.min((W * 0.74) / COLS, (H * 0.5) / ROWS)
+  const p = mobile ? (W * 1.0) / COLS : Math.min((W * 0.86) / COLS, (H * 0.5) / ROWS)
   const x0 = W - COLS * p + p * GAP_RATIO
   // "Made in" tucks under the top two rows of modules: its bottom sits just above
   // the letters (row 2), so part of "IN" is hidden behind modules until they fall away.
@@ -99,11 +98,20 @@ function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Lay
   const clearUntil = text ? text.left + (text.right - text.left) * 0.8 : -1
   const besideText = (x: number, r: number) => r <= 1 && x + s < clearUntil
 
+  // A block of modules that becomes a screen: beside SAUDI down to its baseline,
+  // and on desktop up to the header line, filling the top-right corner.
+  const HEADER = 80
+  const media = mobile
+    ? { c0: 29, c1: 37, r0: 2, r1: 8 }
+    : { c0: 31, c1: COLS - 1, r0: Math.min(2, Math.ceil((HEADER - top) / p)), r1: 8 }
+  const isMedia = (r: number, c: number) => r >= media.r0 && r <= media.r1 && c >= media.c0 && c <= media.c1
+
   const cells: Cell[] = []
-  for (let r = 0; r < ROWS; r++) {
+  for (let r = Math.min(0, media.r0); r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
       const key = `${r}-${c}`
       const l = isMedia(r, c) ? 'media' : (lit.get(key) ?? '')
+      if (r < 0 && !l) continue
       if (!l) {
         if (r >= 9 && c < lowerStart) continue
         // ragged, stepped edges and a few gaps
@@ -132,7 +140,7 @@ function layoutFor(W: number, H: number, mobile: boolean, text: Box | null): Lay
  * 70% of its height, less in some scenes). Size it so the picture covers the box.
  */
 function videoBox(b: { x: number; y: number; w: number; h: number }) {
-  const PICTURE = 0.58
+  const PICTURE = 0.64
   const h = Math.max(b.h / PICTURE, (b.w * 9) / 16 / PICTURE)
   const w = (h * 16) / 9
   return { left: b.x + (b.w - w) / 2, top: b.y + (b.h - h) / 2, width: w, height: h }

@@ -130,29 +130,20 @@ function Cta({ sk, className = '', style }: { sk: boolean; className?: string; s
   )
 }
 
-/**
- * The paragraph starts beside the first A of ARABIA and runs on under it:
- * a float the size of that letter makes the text wrap around it.
- */
+/** The paragraph sits under ARABIA, starting at the left margin and running on under the A. */
 function DesktopCopy({ layout, sk }: { layout: ChromeLayout; sk: boolean }) {
-  const { x0, p, top, W, lowerStart, cols, gapRatio } = layout
+  const { x0, p, top, W, cols, gapRatio } = layout
   const gap = p * gapRatio
   const left = Math.max(24, W * 0.05)
-  const aLeft = x0 + lowerStart * p
-  const aRight = x0 + (lowerStart + 5) * p - gap
-  const start = top + 14.6 * p // level with the lower part of the A
-  const aBottom = top + 17 * p - gap
-  const width = aRight + p * 4 - left
-  const floatW = left + width - (aLeft - 28)
+  const start = top + 17 * p + 16 // just under ARABIA
   const dotRight = x0 + (cols - 1) * p - gap
   return (
     <>
       <p
         aria-hidden={sk}
-        className={`absolute text-[clamp(20px,min(1.95vw,3.4svh),36px)] leading-[1.28] ${sk ? 'hc-dim' : ''}`}
-        style={{ left, top: start - 6, width }}
+        className={`absolute text-[clamp(18px,min(1.85vw,3.1svh),34px)] leading-[1.28] ${sk ? 'hc-dim' : ''}`}
+        style={{ left, top: start, width: Math.min(W * 0.52, 760) }}
       >
-        <span aria-hidden className="float-right" style={{ width: floatW, height: aBottom - start + 18 }} />
         <Txt sk={sk} text={copy.lede} seed={1} />
       </p>
       <Cta sk={sk} className="absolute" style={{ right: W - dotRight, bottom: 'max(40px, 6svh)' }} />
