@@ -25,7 +25,8 @@ function useFonts() {
 
 export default function Page() {
   useFonts()
-  const [lang, setLang] = useState<Lang>('en')
+  // ?lang=ar opens the Arabic (RTL) view directly, handy for the meeting.
+  const [lang, setLang] = useState<Lang>(() => (new URLSearchParams(window.location.search).get('lang') === 'ar' ? 'ar' : 'en'))
   const rtl = lang === 'ar'
   const copy = COPY[lang]
 

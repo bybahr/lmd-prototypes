@@ -404,7 +404,8 @@ export default function AssemblyHero({ copy, rtl }: { copy: Copy; rtl: boolean }
   }, [videoWanted])
 
   // ---------- callouts in screen space ----------
-  const sx = rtl ? -1 : 1
+  // Callouts keep their LTR placement: the drawing itself is never mirrored.
+  const sx = 1
   const co = callouts(t.explode)
     .filter((c) => !L.phone || c.phone)
     .map((c) => {
@@ -453,7 +454,7 @@ export default function AssemblyHero({ copy, rtl }: { copy: Copy; rtl: boolean }
       style={{ height: reduced ? '100svh' : L.phone ? '300svh' : '350vh' }}
       aria-label="Planar DirectLight Pro cabinet, from engineering drawing to installed video wall"
     >
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#050708]">
+      <div dir="ltr" className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#050708]">
         {/* 1. blueprint paper */}
         <div className="ha-blueprint absolute inset-0" style={{ opacity: t.blueprint }} />
 
@@ -734,7 +735,7 @@ export default function AssemblyHero({ copy, rtl }: { copy: Copy; rtl: boolean }
         />
 
         {/* 6. sheet frame + title block */}
-        <SheetFrame opacity={t.sheet} phone={L.phone} title={sheetTitle} spec={sheetSpec} stage={stage} />
+        <SheetFrame opacity={t.sheet} phone={L.phone} title={sheetTitle} spec={sheetSpec} stage={stage} rtl={rtl} />
 
         {/* 7. copy */}
         <div
@@ -805,7 +806,7 @@ export default function AssemblyHero({ copy, rtl }: { copy: Copy; rtl: boolean }
 
 function Steps({ p, labels, phone, rtl, hide }: { p: number; labels: readonly string[]; phone: boolean; rtl: boolean; hide: number }) {
   if (phone) return null
-  const marks = [0, 0.5, 0.9]
+  const marks = [0, 0.3, 0.68]
   return (
     <div
       dir={rtl ? 'rtl' : 'ltr'}
@@ -829,7 +830,7 @@ function Steps({ p, labels, phone, rtl, hide }: { p: number; labels: readonly st
   )
 }
 
-function SheetFrame({ opacity, phone, title, spec, stage }: { opacity: number; phone: boolean; title: string; spec: string; stage: number }) {
+function SheetFrame({ opacity, phone, title, spec, stage, rtl }: { opacity: number; phone: boolean; title: string; spec: string; stage: number; rtl: boolean }) {
   if (opacity <= 0.01) return null
   const zones = ['A', 'B', 'C', 'D']
   return (
@@ -850,7 +851,7 @@ function SheetFrame({ opacity, phone, title, spec, stage }: { opacity: number; p
           </>
         )}
       </div>
-      <div className={`ha-titleblock absolute ${phone ? 'hidden' : 'bottom-5 right-5'}`}>
+      <div className={`ha-titleblock absolute ${phone ? 'hidden' : rtl ? 'bottom-5 left-5' : 'bottom-5 right-5'}`}>
         <div className="ha-tb-row ha-tb-row--head">
           <span>LEYARD MIDDLE EAST</span>
           <span>DWG 00{stage + 1}</span>

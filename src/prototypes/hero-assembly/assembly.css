@@ -22,6 +22,15 @@
   --ha-sans: 'IBM Plex Sans Arabic', 'Mona Sans', sans-serif;
 }
 
+/* Arabic: no letter-spacing (it breaks joined letters), sans instead of mono */
+.ha-root[dir='rtl'] .ha-eyebrow,
+.ha-root[dir='rtl'] .ha-steps,
+.ha-root[dir='rtl'] .ha-scrollhint,
+.ha-root[dir='rtl'] .ha-kicker {
+  letter-spacing: 0;
+  font-family: var(--ha-sans);
+}
+
 /* ---------- blueprint paper ---------- */
 .ha-blueprint {
   background-color: #0f2128;
