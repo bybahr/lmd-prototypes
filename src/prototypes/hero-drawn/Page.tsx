@@ -147,8 +147,8 @@ function MadeInSaudi() {
             across the region. Producing locally means pricing stays steady and walls are delivered within weeks.
           </p>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#112228]/65">
-            Leyard Middle East is a joint venture between Saudi Engineer Holding Group (51%) and Leyard Hong Kong
-            (49%), set up for LED display and LED lighting production in support of Made in Saudi and Vision 2030.
+            In 2024 Saudi Engineer Holding Group (51%) and Leyard Hong Kong (49%) formed a joint venture for LED
+            display and LED lighting production in the Kingdom, in support of Made in Saudi and Vision 2030.
           </p>
           <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
             {steps.map((s, i) => (

@@ -135,6 +135,7 @@ Current site is **English only**. A Saudi client will almost certainly want **Ar
 - How do they want to relate to Planar: sell Planar products under the Leyard ME brand, or link out?
 - Who is the main buyer: integrators/resellers, or end clients directly?
 - The Octopus sitemap: share a working link or an export.
+- Leyard MGP Complete specs: the product image gives 108", 136", 163", 217" at 1080p. That matches 4x4, 5x5, 6x6 and 8x8 grids of 600 x 337.5 mm cabinets (2.4 x 1.35 m up to 4.8 x 2.7 m, P1.25 to P2.5). This is derived, not published by the client; confirm before showing as fact. (Used in `hero-drawn`.)
 
 ## Notes from calls
 

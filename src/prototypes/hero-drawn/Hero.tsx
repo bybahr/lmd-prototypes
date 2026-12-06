@@ -474,7 +474,7 @@ export default function Hero({ lang }: { lang: Lang }) {
 
   return (
     <section ref={rootRef} className="hd-hero" data-static={isStatic} aria-label="Leyard MGP Complete video wall">
-      <div className="hd-pin">
+      <div className="hd-pin" dir={rtl ? 'rtl' : 'ltr'}>
         <div className="hd-sheet" />
         <div className="hd-dark" />
         <div className="hd-frame">
@@ -490,7 +490,7 @@ export default function Hero({ lang }: { lang: Lang }) {
           lang={lang}
           className="absolute inset-x-5 top-[92px] z-10 sm:inset-x-10 lg:inset-x-auto lg:start-[6vw] lg:top-1/2 lg:w-[36vw] lg:max-w-[540px] lg:-translate-y-1/2"
         >
-          <p className="hd-mono text-[11px] tracking-[0.18em] text-[#8fdcea]/80 uppercase">{copy.eyebrow}</p>
+          <p className={`text-[#8fdcea]/80 ${rtl ? 'text-[13px]' : 'hd-mono text-[11px] tracking-[0.18em] uppercase'}`}>{copy.eyebrow}</p>
           <div className="hd-copy-stack mt-4 lg:mt-6">
             {copy.stages.map((s, i) => (
               <div key={i} data-on={stage === i}>
@@ -515,12 +515,12 @@ export default function Hero({ lang }: { lang: Lang }) {
         </div>
 
         {/* Stage: drawing + wall */}
-        <div className="absolute inset-x-3 top-[34%] bottom-[70px] flex items-center justify-center sm:top-[40%] lg:inset-x-auto lg:start-[40vw] lg:end-[2.5vw] lg:top-[76px] lg:bottom-[150px]">
+        <div className="absolute inset-x-3 top-[34%] bottom-[70px] flex items-center justify-center sm:top-[28%] lg:inset-x-auto lg:start-[40vw] lg:end-[2.5vw] lg:top-[76px] lg:bottom-[165px]">
           <div
             ref={stageRef}
             className="hd-stage relative"
             style={{
-              width: `min(100%, calc((100svh - 240px) * ${(vb.w / vb.h).toFixed(4)}))`,
+              width: `min(100%, calc((100svh - 250px) * ${(vb.w / vb.h).toFixed(4)}))`,
               aspectRatio: `${vb.w} / ${vb.h}`,
               position: 'relative',
             }}
@@ -573,6 +573,7 @@ export default function Hero({ lang }: { lang: Lang }) {
             <svg
               ref={svgRef}
               className="hd-svg"
+              direction="ltr"
               viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}
               preserveAspectRatio="xMidYMid meet"
               aria-hidden
@@ -591,7 +592,7 @@ export default function Hero({ lang }: { lang: Lang }) {
             {steps.map((label, i) => (
               <div
                 key={label}
-                className={`hd-step hd-mono text-[11px] tracking-[0.14em] uppercase ${stage >= i ? 'text-white' : 'text-white/35'}`}
+                className={`hd-step ${rtl ? 'text-[13px]' : 'hd-mono text-[11px] tracking-[0.14em] uppercase'} ${stage >= i ? 'text-white' : 'text-white/35'}`}
               >
                 <span className={stage >= i ? 'text-[#d23a43]' : ''}>0{i + 1}</span> {label}
               </div>
@@ -607,7 +608,7 @@ export default function Hero({ lang }: { lang: Lang }) {
         </div>
 
         {/* Title block (engineering sheet), desktop */}
-        <div className="hd-titleblock hd-mono absolute end-8 bottom-8 z-10 hidden w-[340px] text-[10.5px] tracking-[0.08em] text-[#8fdcea] uppercase lg:block">
+        <div dir="ltr" className={`hd-titleblock hd-mono absolute bottom-8 ${rtl ? 'left-8' : 'right-8'} z-10 hidden w-[340px] text-[10.5px] tracking-[0.08em] text-[#8fdcea] uppercase lg:block`}>
           <div className="relative">
             <span className="absolute inset-x-0 top-0 h-px origin-left bg-[#8fdcea]/60" data-bar="0.28,0.33" />
             <span className="absolute inset-x-0 bottom-0 h-px origin-right bg-[#8fdcea]/60" data-bar="0.28,0.33" />
@@ -616,9 +617,8 @@ export default function Hero({ lang }: { lang: Lang }) {
             <div className="grid grid-cols-[1fr_1fr]">
               <div className="col-span-2 flex items-center justify-between border-b border-[#8fdcea]/20 px-3 py-2.5" data-f={0.3} style={{ opacity: 0 }}>
                 <img src="/shared/leyardme/logo-white.png" alt="Leyard Middle East" className="h-[15px] w-auto opacity-90" />
-                <span className="text-white/60">DWG 001 · REV A</span>
+                <span className="text-white/60">MGP Complete · DWG 001</span>
               </div>
-              <Row label="Product" value="Leyard MGP Complete" f={0.31} span />
               <Row label="Size" value={'217″ · 4.8 × 2.7 m'} f={0.32} />
               <Row label="Pitch" value="P2.5 · 1080p" f={0.32} />
               <div className="border-e border-[#8fdcea]/20 px-3 py-2" data-f={0.33} style={{ opacity: 0 }}>
@@ -638,7 +638,7 @@ export default function Hero({ lang }: { lang: Lang }) {
         </div>
 
         {/* Compact title block, phone and tablet */}
-        <div className="hd-mono absolute inset-x-4 bottom-5 z-10 flex items-center justify-between border border-[#8fdcea]/30 px-3 py-2 text-[10px] tracking-[0.08em] text-[#8fdcea] uppercase lg:hidden">
+        <div dir="ltr" className="hd-mono absolute inset-x-4 bottom-5 z-10 flex items-center justify-between border border-[#8fdcea]/30 px-3 py-2 text-[10px] tracking-[0.08em] text-[#8fdcea] uppercase lg:hidden">
           <span>MGP Complete 217″</span>
           <span>
             Cabinets{' '}
@@ -652,7 +652,7 @@ export default function Hero({ lang }: { lang: Lang }) {
         {/* Scroll hint */}
         <div className="hd-scrollhint pointer-events-none absolute bottom-24 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex">
           <span />
-          <p className="hd-mono text-[10px] tracking-[0.2em] text-white/50 uppercase" lang={lang}>
+          <p className={`text-white/50 ${rtl ? 'text-[12px]' : 'hd-mono text-[10px] tracking-[0.2em] uppercase'}`} lang={lang}>
             {copy.scroll}
           </p>
         </div>
@@ -661,10 +661,10 @@ export default function Hero({ lang }: { lang: Lang }) {
   )
 }
 
-function Row({ label, value, f, span }: { label: string; value: string; f: number; span?: boolean }) {
+function Row({ label, value, f }: { label: string; value: string; f: number }) {
   return (
     <div
-      className={`border-b border-[#8fdcea]/20 px-3 py-2 ${span ? 'col-span-2' : 'odd:border-e'}`}
+      className="border-b border-[#8fdcea]/20 px-3 py-2 even:border-e"
       data-f={f}
       style={{ opacity: 0 }}
     >
