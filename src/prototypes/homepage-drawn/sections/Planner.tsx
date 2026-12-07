@@ -171,7 +171,7 @@ export default function Planner() {
     <section id="design-your-wall" className="wrap bg-white pb-24 lg:pb-36">
       <InView className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-6">
-          <h2 className="hd-display t-l rise">Design your wall</h2>
+          <h2 className="hd-display t-l rise">Choose your tiles</h2>
           <p className="t-lead mute rise mt-5 max-w-[46ch]" style={{ '--d': '0.08s' } as CSSProperties}>
             Every LED wall is built from cabinets. Drag across the sheet to set the width and height, and see your wall next to a
             person at the same scale.
