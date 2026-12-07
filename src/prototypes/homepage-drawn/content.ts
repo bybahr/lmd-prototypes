@@ -5,39 +5,35 @@ export const heroCopy = {
   en: {
     stages: [
       {
-        h: 'Every wall starts as a drawing.',
-        s: 'Sixty-four cabinets, 4.8 by 2.7 metres, planned to the millimetre before a single module is made.',
+        h: 'LED video walls, sized to your space.',
+        s: 'We plan every wall cabinet by cabinet, to your exact width and height, before production starts.',
       },
       {
         h: 'Built in Saudi Arabia.',
         s: 'We make LED video walls in the Kingdom, so pricing stays steady and your wall arrives within weeks.',
       },
       {
-        h: 'Then we switch it on.',
-        s: 'Installed, calibrated and backed by our local sales and service teams in Saudi Arabia.',
+        h: 'Installed and supported locally.',
+        s: 'Our own teams install and calibrate your wall, and our sales and service teams in Saudi Arabia look after it.',
       },
     ],
-    primary: 'Plan your video wall',
-    secondary: 'Explore products',
     steps: ['Drawing', 'Built', 'Lit'],
   },
   ar: {
     stages: [
       {
-        h: 'كل جدار عرض يبدأ بمخطط.',
-        s: 'أربع وستون وحدة، بعرض 4.8 متر وارتفاع 2.7 متر، مخططة بدقة المليمتر قبل تصنيع أي وحدة.',
+        h: 'جدران عرض LED بمقاس مساحتك.',
+        s: 'نخطط كل جدار وحدةً بوحدة، بالعرض والارتفاع المطلوبين تماماً، قبل بدء التصنيع.',
       },
       {
         h: 'صُنع في المملكة العربية السعودية.',
         s: 'نصنع جدران عرض LED داخل المملكة، فتبقى الأسعار مستقرة ويصلك الجدار خلال أسابيع.',
       },
       {
-        h: 'ثم نُضيئه.',
-        s: 'تركيب ومعايرة، بدعم من فرق المبيعات والخدمة المحلية لدينا في المملكة العربية السعودية.',
+        h: 'تركيب ودعم محلي.',
+        s: 'تتولى فرقنا تركيب جدارك ومعايرته، وترعاه فرق المبيعات والخدمة لدينا في المملكة العربية السعودية.',
       },
     ],
-    primary: 'خطّط لجدار العرض',
-    secondary: 'استكشف المنتجات',
     steps: ['الرسم', 'التصنيع', 'الإضاءة'],
   },
 } satisfies Record<Lang, unknown>

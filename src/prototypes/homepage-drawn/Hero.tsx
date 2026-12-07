@@ -216,10 +216,8 @@ export default function Hero({ lang }: { lang: Lang }) {
   const counterRef = useRef<HTMLSpanElement>(null)
   const counterRefM = useRef<HTMLSpanElement>(null)
   const [stage, setStage] = useState(0)
-  const [ctas, setCtas] = useState(false)
   const [isStatic, setIsStatic] = useState(false)
   const stageRefState = useRef(0)
-  const ctaRefState = useRef(false)
   const rtl = lang === 'ar'
   const rtlRef = useRef(rtl)
   rtlRef.current = rtl
@@ -333,11 +331,6 @@ export default function Hero({ lang }: { lang: Lang }) {
         stageRefState.current = s
         setStage(s)
       }
-      const c = p > 0.8
-      if (c !== ctaRefState.current) {
-        ctaRefState.current = c
-        setCtas(c)
-      }
     }
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -418,15 +411,6 @@ export default function Hero({ lang }: { lang: Lang }) {
                   {s.s}
                 </p>
               ))}
-            </div>
-            <div className="hd-ctas mt-8 flex flex-wrap gap-3" data-on={ctas || isStatic}>
-              <a href="#contact" className="hd-btn hd-btn-red">
-                {copy.primary}
-                <span aria-hidden>{rtl ? '←' : '→'}</span>
-              </a>
-              <a href="#products" className="hd-btn hd-btn-line">
-                {copy.secondary}
-              </a>
             </div>
           </div>
 
@@ -534,14 +518,6 @@ export default function Hero({ lang }: { lang: Lang }) {
                 {s.s}
               </p>
             ))}
-          </div>
-          <div className="hd-ctas mt-4 flex flex-wrap gap-2.5" data-on={ctas || isStatic}>
-            <a href="#contact" className="hd-btn hd-btn-red !px-4 !py-3 !text-[14px]">
-              {copy.primary}
-            </a>
-            <a href="#products" className="hd-btn hd-btn-line !px-4 !py-3 !text-[14px]">
-              {copy.secondary}
-            </a>
           </div>
         </div>
       </div>
