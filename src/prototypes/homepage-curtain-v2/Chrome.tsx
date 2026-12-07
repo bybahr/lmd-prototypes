@@ -61,8 +61,6 @@ function Partial({ text, seed, words = true }: { text: string; seed: number; wor
 const Txt = ({ sk, text, seed, words }: { sk: boolean; text: string; seed: number; words?: boolean }) =>
   sk ? <Partial text={text} seed={seed} words={words} /> : <>{text}</>
 
-const ids = ['products', 'industries', 'projects', 'about', 'support', 'contact']
-
 export default function Chrome({
   variant,
   layout,
@@ -86,15 +84,15 @@ export default function Chrome({
         <a href="#top" className="shrink-0" aria-label="Leyard Middle East, home" tabIndex={sk ? -1 : 0}>
           <img src="/shared/leyardme/logo-color.png" alt={sk ? '' : 'Leyard Middle East'} className="h-[22px] w-auto md:h-[26px]" />
         </a>
-        <nav className="ms-auto hidden items-center gap-8 lg:flex" aria-hidden={sk}>
-          {copy.nav.map((n, i) => (
-            <a key={n} href={`#${ids[i]}`} className={`text-[15px] font-medium transition-colors hover:text-[var(--hv-red)] ${ink}`}>
+        <nav className="ms-auto hidden items-center gap-6 xl:flex 2xl:gap-8" aria-hidden={sk}>
+          {copy.nav.map(([n, id], i) => (
+            <a key={n} href={`#${id}`} className={`whitespace-nowrap text-[15px] font-medium transition-colors hover:text-[var(--hv-red)] ${ink}`}>
               <Txt sk={sk} text={n} seed={i + 11} words={false} />
             </a>
           ))}
         </nav>
         <button
-          className={`ms-auto grid h-9 w-9 place-items-center rounded-[2px] border lg:hidden ${sk ? 'border-dashed border-[var(--hv-navy)]/60' : 'border-[var(--hv-navy)]/30'}`}
+          className={`ms-auto grid h-9 w-9 place-items-center rounded-[2px] border xl:hidden ${sk ? 'border-dashed border-[var(--hv-navy)]/60' : 'border-[var(--hv-navy)]/30'}`}
           aria-label="Menu"
           aria-expanded={menuOpen}
           onClick={onMenu}

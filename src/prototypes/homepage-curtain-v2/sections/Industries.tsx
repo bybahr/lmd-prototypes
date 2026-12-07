@@ -67,7 +67,7 @@ export default function Industries() {
           {/* text */}
           <div className="relative flex min-h-0 flex-col lg:col-span-5 lg:pl-4">
             <h2 id="ind-h" className="hv-small font-semibold text-[var(--hv-red)]">
-              Industries we serve
+              Solutions by sector
             </h2>
             <div className="relative mt-4 lg:mt-auto">
               <div key={cur.name} className="hv-ind-in">
@@ -109,7 +109,7 @@ function IndustriesStatic() {
   return (
     <section id="industries" className="hv-wrap bg-[var(--hv-paper)] py-28" aria-labelledby="ind-h">
       <h2 id="ind-h" className="hv-small font-semibold text-[var(--hv-red)]">
-        Industries we serve
+        Solutions by sector
       </h2>
       <div className="mt-10 space-y-16">
         {industries.map((ind) => (

@@ -127,11 +127,11 @@ export default function Planner() {
   const room = ROOMS.find((r) => r.c === c && r.r === rows)
 
   return (
-    <section id="planner" className="bg-[var(--hv-white)] py-28 md:py-36" aria-labelledby="planner-h">
+    <section id="design-your-wall" className="bg-[var(--hv-white)] py-28 md:py-36" aria-labelledby="design-your-wall-h">
       <div className="hv-wrap">
         <div className="max-w-[880px]">
-          <h2 id="planner-h" className="hv-display hv-t-l">
-            Choose your tiles
+          <h2 id="design-your-wall-h" className="hv-display hv-t-l">
+            Design your wall
           </h2>
           <p className="hv-lede mt-6 max-w-[40ch] text-[var(--hv-mute)]">
             An LED wall is built from cabinets. Drag across the grid to set how wide and how high, and see it to scale beside a person, with the products that fit.
@@ -259,7 +259,7 @@ export default function Planner() {
                   onPointerUp={() => setDown(false)}
                   onPointerLeave={() => setHover(null)}
                   role="application"
-                  aria-label={`Wall planner grid. ${c} cabinets wide, ${rows} high. Use the width and height controls to change it.`}
+                  aria-label={`Wall design grid. ${c} cabinets wide, ${rows} high. Use the width and height controls to change it.`}
                 >
                   {/* drawn, empty cabinets */}
                   <div className="absolute inset-0 grid" style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)`, gridTemplateRows: `repeat(${ROWS}, 1fr)`, gap: 3 }} aria-hidden>

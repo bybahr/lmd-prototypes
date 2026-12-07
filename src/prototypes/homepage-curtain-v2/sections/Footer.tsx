@@ -1,10 +1,17 @@
 import { Arrow, StepLine } from '../ui'
 
 const cols = [
-  { h: 'Products', l: ['LED walls made in Saudi Arabia', 'Complete™ video walls', 'MicroLED and fine pitch', 'LCD video walls', 'Controllers and software'] },
-  { h: 'Company', l: ['About Leyard Middle East', 'Projects', 'Industries', 'News and events', 'Careers'] },
+  { h: 'Products', l: ['LED walls made in Saudi Arabia', 'Complete™ video walls', 'MicroLED and fine pitch', 'LCD video walls', 'Controllers and software', 'Design your wall'] },
+  { h: 'Company', l: ['About Leyard Middle East', 'Projects', 'Solutions', 'News and events', 'Careers'] },
   { h: 'Support', l: ['Open a support case', 'Warranty and EverCare™', 'Training', 'Partner portal', 'Become a partner'] },
 ]
+
+const hrefs: Record<string, string> = {
+  'Design your wall': '#design-your-wall',
+  Projects: '#projects',
+  Solutions: '#industries',
+  'News and events': '#news',
+}
 
 export default function Footer() {
   return (
@@ -16,7 +23,7 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 id="foot-h" className="hv-display hv-t-l max-w-[16ch]">
-              Plan your wall with us
+              Design your wall with us
             </h2>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a href="mailto:sales@leyardme.sa" className="hv-btn hv-btn-red">
@@ -67,7 +74,7 @@ export default function Footer() {
               <ul className="mt-3 space-y-2">
                 {c.l.map((l) => (
                   <li key={l}>
-                    <a href="#top" className="hv-small text-[var(--hv-mute)] transition-colors hover:text-[var(--hv-navy)]">
+                    <a href={hrefs[l] ?? '#top'} className="hv-small text-[var(--hv-mute)] transition-colors hover:text-[var(--hv-navy)]">
                       {l}
                     </a>
                   </li>

@@ -434,9 +434,9 @@ export default function Hero() {
         </p>
 
         {menu && (
-          <nav className="absolute inset-x-0 top-[68px] z-30 border-t border-[var(--hv-navy)]/15 bg-[var(--hv-paper)] px-5 pb-6 pt-2 lg:hidden">
-            {copy.nav.map((n) => (
-              <a key={n} href={`#${['products', 'industries', 'projects', 'about', 'support', 'contact'][copy.nav.indexOf(n)]}`} onClick={() => setMenu(false)} className="block border-b border-[var(--hv-navy)]/15 py-3.5 text-[15px]">
+          <nav className="absolute inset-x-0 top-[68px] z-30 border-t border-[var(--hv-navy)]/15 bg-[var(--hv-paper)] px-5 pb-6 pt-2 xl:hidden">
+            {copy.nav.map(([n, id]) => (
+              <a key={n} href={`#${id}`} onClick={() => setMenu(false)} className="block border-b border-[var(--hv-navy)]/15 py-3.5 text-[15px]">
                 {n}
               </a>
             ))}
