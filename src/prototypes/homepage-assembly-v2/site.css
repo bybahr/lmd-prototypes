@@ -1,0 +1,377 @@
+/* Homepage v2 (hero C). Everything below the hero. Scoped under .hv2.
+   One font pairing: Venus Rising for display, Mona Sans for everything else. One type scale.
+   White page, paper (#f2f1ec) only where the drawing sheet continues from the hero, red for actions and one bold shape. */
+
+@font-face {
+  font-family: 'Venus Rising';
+  src: url('/homepage-assembly-v2/fonts/Venus-Rising-Rg.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@property --scoop {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@layer components {
+  .hv2 {
+    --ink: #15191c;
+    --ink-2: #575d61;
+    --ink-3: #8a8f92;
+    --line: rgba(21, 25, 28, 0.14);
+    --line-2: rgba(21, 25, 28, 0.28);
+    --red: #af272f;
+    --red-dark: #8f1f26;
+    --paper: #f2f1ec;
+    --gutter: max(5vw, 20px);
+    background: #fff;
+    color: var(--ink);
+    font-family: 'Mona Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hv2 .wrap {
+    padding-inline: var(--gutter);
+    max-width: 1600px;
+    margin-inline: auto;
+  }
+
+  /* ---------- type scale ---------- */
+  .v-d1,
+  .v-d2,
+  .v-d3,
+  .v-num {
+    font-family: 'Venus Rising', 'Mona Sans', system-ui, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+  .v-d1 {
+    font-size: clamp(26px, 3.1vw, 54px);
+    line-height: 1.08;
+  }
+  .v-d2 {
+    font-size: clamp(21px, 2vw, 34px);
+    line-height: 1.12;
+  }
+  .v-d3 {
+    font-size: clamp(15px, 1.15vw, 19px);
+    line-height: 1.25;
+  }
+  .v-num {
+    font-size: clamp(28px, 2.6vw, 46px);
+    line-height: 1;
+  }
+  .t-lead {
+    font-size: clamp(17px, 1.35vw, 21px);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .t-body {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .t-small {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .t-title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .t-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--red);
+  }
+  @media (max-width: 767px) {
+    .t-body {
+      font-size: 15px;
+    }
+    .t-title {
+      font-size: 17px;
+    }
+  }
+
+  /* a placeholder or unconfirmed fact */
+  .confirm {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink-2);
+    border: 1px dashed var(--line-2);
+    border-radius: 2px;
+    padding: 4px 7px;
+    white-space: nowrap;
+  }
+  .on-red .confirm {
+    color: rgba(255, 255, 255, 0.85);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* ---------- links and buttons ---------- */
+  .lnk {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    border-bottom: 1.5px solid currentColor;
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .lnk:hover {
+    color: var(--red);
+  }
+  .lnk--light {
+    color: #fff;
+  }
+  .lnk--light:hover {
+    color: var(--paper);
+    opacity: 0.85;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 2px;
+    font-size: 15px;
+    font-weight: 600;
+    transition:
+      background 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .btn--red {
+    background: var(--red);
+    color: #fff;
+  }
+  .btn--red:hover {
+    background: var(--red-dark);
+  }
+  .btn--paper {
+    background: var(--paper);
+    color: var(--red);
+  }
+  .btn--paper:hover {
+    background: #fff;
+  }
+  .btn--line {
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+  }
+  .btn--line:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+  .chip {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 2px;
+    border: 1px solid var(--line-2);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+    transition:
+      border-color 0.2s,
+      background 0.2s,
+      color 0.2s;
+  }
+  .chip:hover {
+    border-color: var(--ink);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .iconbtn {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    color: var(--ink);
+    transition:
+      background 0.2s,
+      color 0.2s,
+      opacity 0.2s;
+  }
+  .iconbtn:hover:not(:disabled) {
+    background: var(--ink);
+    color: #fff;
+  }
+  .iconbtn:disabled {
+    opacity: 0.25;
+  }
+
+  /* ---------- the scooped corner ----------
+     A rectangle whose one corner sinks inward as a concave quarter circle.
+     --scoop-to is the final radius; it grows from 0 when the element gets .is-in (the corner "morphs"). */
+  .scoop {
+    --scoop-to: 96px;
+    --scoop: var(--scoop-to);
+    border-radius: 3px;
+  }
+  .scoop.scoop--anim {
+    --scoop: 0px;
+    transition: --scoop 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .scoop.scoop--anim.is-in {
+    --scoop: var(--scoop-to);
+  }
+  .scoop--tr {
+    mask: radial-gradient(circle at 100% 0, #0000 var(--scoop), #000 calc(var(--scoop) + 0.6px));
+  }
+  .scoop--tl {
+    mask: radial-gradient(circle at 0 0, #0000 var(--scoop), #000 calc(var(--scoop) + 0.6px));
+  }
+  .scoop--br {
+    mask: radial-gradient(circle at 100% 100%, #0000 var(--scoop), #000 calc(var(--scoop) + 0.6px));
+  }
+  .scoop--bl {
+    mask: radial-gradient(circle at 0 100%, #0000 var(--scoop), #000 calc(var(--scoop) + 0.6px));
+  }
+
+  /* images */
+  .ph {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #e9e8e3;
+  }
+  .cap {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .cap strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* line drawing (same pen as the hero) */
+  .ln {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.15;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .ln--fine {
+    stroke-width: 0.8;
+    stroke-opacity: 0.65;
+  }
+  .ln--hidden {
+    stroke-dasharray: 4 4;
+    stroke-opacity: 0.35;
+  }
+  .ln--red {
+    stroke: var(--red);
+  }
+  .ln--paper {
+    stroke: #fff;
+  }
+  .dtext {
+    font-family: 'Mona Sans', system-ui, sans-serif;
+    font-size: 11px;
+    fill: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* assembly motion: parts slide in from their exploded offset (used in services and the planner) */
+  .asm .part {
+    transition:
+      transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.6s ease-out;
+    transition-delay: var(--d, 0s);
+  }
+  .asm:not(.is-in) .part {
+    transform: translate(var(--dx, 0px), var(--dy, 0px));
+    opacity: 0;
+  }
+
+  /* reveal */
+  .rise {
+    transition:
+      opacity 0.8s ease-out,
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0s);
+  }
+  .rise:not(.is-in) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .noscroll {
+    scrollbar-width: none;
+  }
+  .noscroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* title block, as on an engineering sheet (same as the hero's) */
+  .tblock {
+    border: 1px solid var(--ink);
+    font-size: 13px;
+    background: #fff;
+  }
+  .tblock > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 9px 12px;
+    border-top: 1px solid var(--line-2);
+  }
+  .tblock > div:first-child {
+    border-top: 0;
+  }
+  .tblock dt {
+    color: var(--ink-2);
+  }
+  .tblock dd {
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hv2 input[type='range'] {
+    accent-color: var(--red);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scoop.scoop--anim {
+      --scoop: var(--scoop-to);
+      transition: none;
+    }
+    .asm .part,
+    .rise {
+      transition: none;
+    }
+    .asm:not(.is-in) .part,
+    .rise:not(.is-in) {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
