@@ -168,7 +168,7 @@ export default function Planner() {
         {/* controls */}
         <div className="lg:col-span-4 lg:order-2">
           <h2 id="design-your-wall-h" className="v-d1">
-            Design your wall
+            Choose your tiles
           </h2>
           <p className="t-body mt-5 max-w-[30em]">
             Every LED wall is built from cabinets. Drag across the grid or type a size, and see your wall to scale next
