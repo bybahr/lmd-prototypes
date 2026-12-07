@@ -61,7 +61,7 @@
     line-height: 1.25;
   }
   .v-num {
-    font-size: clamp(28px, 2.6vw, 46px);
+    font-size: clamp(28px, 2.4vw, 42px);
     line-height: 1;
   }
   .t-lead {
@@ -178,7 +178,7 @@
     color: #fff;
   }
   .chip {
-    height: 36px;
+    height: 40px;
     padding: 0 14px;
     border-radius: 2px;
     border: 1px solid var(--line-2);
@@ -190,6 +190,11 @@
       border-color 0.2s,
       background 0.2s,
       color 0.2s;
+  }
+  @media (pointer: coarse) {
+    .chip {
+      height: 44px;
+    }
   }
   .chip:hover {
     border-color: var(--ink);

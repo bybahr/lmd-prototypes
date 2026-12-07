@@ -136,6 +136,12 @@ Current site is **English only**. A Saudi client will almost certainly want **Ar
 - Who is the main buyer: integrators/resellers, or end clients directly?
 - The Octopus sitemap: share a working link or an export.
 
+## From the reference Figma (another agency's design, 2026-12-07)
+
+- States the factory is in **Sudair Industrial City** and calls it "the first LED screen factory in the Kingdom". Not on the client's own sites: confirm before using as fact.
+- Presents local production as counting toward local content in government tenders (Vision 2030). Confirm.
+- Nav in that design: Products, Solutions, Projects, Services, About Us, Insights; utility links Careers, Downloads, Contact; Arabic switch.
+
 ## Notes from calls
 
 - (none yet)

@@ -76,7 +76,7 @@ export default function Services() {
             Here after the wall goes up
           </h2>
         </div>
-        <div className="mt-14 flex flex-col gap-24 lg:mt-20 lg:gap-32">
+        <div className="mt-14 flex flex-col gap-20 lg:mt-16 lg:gap-24">
           <Group title="After installation" intro="For everyone who runs a Leyard wall." items={after} />
           <Group title="For partners" intro="For integrators, resellers and consultants." items={partners} />
         </div>

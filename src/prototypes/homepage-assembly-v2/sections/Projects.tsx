@@ -50,7 +50,7 @@ export default function Projects() {
   const P = projects
 
   return (
-    <section id="projects" aria-labelledby="projects-h" className="pb-24 pt-20 lg:pb-36 lg:pt-28">
+    <section id="projects" aria-labelledby="projects-h" className="pb-20 pt-20 lg:pb-28 lg:pt-28">
       <div className="wrap">
         {/* lead: heading in the scooped corner */}
         <div className="relative">

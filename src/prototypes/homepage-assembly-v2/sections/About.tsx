@@ -94,7 +94,7 @@ export default function About() {
         >
           <div className="px-6 pb-36 pt-14 sm:px-10 lg:pb-[260px] lg:ps-[clamp(48px,6vw,110px)] lg:pe-[var(--gutter)] lg:pt-16">
             <h2 id="about-h" className="v-d1 max-w-[15em] text-white">
-              Made in the Kingdom. Backed by Leyard.
+              Built here. Backed by Leyard.
             </h2>
             <p className="mt-7 max-w-[34em] text-[17px] leading-[1.6] text-white/85">
               A Saudi joint venture with our own production here, local sales and service teams, and the engineering of
@@ -105,7 +105,7 @@ export default function About() {
       </div>
 
       {/* two columns at different speeds */}
-      <div ref={colsRef} className="wrap relative -mt-24 pb-20 lg:-mt-[180px] lg:pb-28">
+      <div ref={colsRef} className="wrap relative -mt-24 pb-16 lg:-mt-[180px] lg:pb-16">
         <div className="grid gap-16 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-12 lg:gap-x-6">
           <div className="flex flex-col gap-16 lg:col-span-5 lg:gap-28 lg:pt-[260px]" style={{ transform: `translateY(${slow}px)` }}>
             {aboutLeft.map((it) => (

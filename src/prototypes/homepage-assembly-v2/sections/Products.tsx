@@ -61,7 +61,7 @@ export default function Products() {
   const seen = new Set<string>()
 
   return (
-    <section id="products" aria-labelledby="products-h" className="overflow-hidden pb-24 pt-20 lg:pb-36 lg:pt-28">
+    <section id="products" aria-labelledby="products-h" className="overflow-hidden pb-24 pt-12 lg:pb-32 lg:pt-16">
       <div ref={headRef} className={`wrap rise ${headIn ? 'is-in' : ''}`}>
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
