@@ -36,7 +36,7 @@ function Dimension({ value, show, delay }: { value: string; show: boolean; delay
 export default function Facts() {
   const [ref, inView] = useInView<HTMLElement>({ threshold: 0.35 })
   return (
-    <section ref={ref} aria-label="Facts and certifications" className="wrap pb-24 pt-10 lg:pb-32">
+    <section ref={ref} aria-label="Facts and certifications" className="wrap pb-16 pt-20 lg:pb-20 lg:pt-28">
       <div className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-12">
         {facts.map((f, i) => (
           <div key={f.label}>

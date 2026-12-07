@@ -33,7 +33,7 @@ function Item({ item, delay = 0 }: { item: AboutItem; delay?: number }) {
 // EverCare has no photo: it is shown as the warranty's own title block, drawn like the hero's sheet.
 function WarrantyBlock() {
   return (
-    <div className="relative bg-white p-6 sm:p-8" style={{ aspectRatio: '3 / 2' }}>
+    <div className="relative bg-white p-6 sm:p-8" style={{ aspectRatio: '16 / 9' }}>
       <svg viewBox="0 0 300 200" className="absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden>
         <rect x="0.5" y="0.5" width="299" height="199" className="ln" />
       </svg>
@@ -70,11 +70,11 @@ export default function About() {
   const p = useScrollProgress(colsRef, 'pass', desktop && !reduced)
   const [blockRef, blockIn] = useInView<HTMLDivElement>({ threshold: 0.6 })
   // the right column travels faster than the left
-  const fast = desktop && !reduced ? (0.5 - p) * 260 : 0
-  const slow = desktop && !reduced ? (0.5 - p) * 60 : 0
+  const fast = desktop && !reduced ? (0.5 - p) * 200 : 0
+  const slow = desktop && !reduced ? (0.5 - p) * 40 : 0
 
   return (
-    <section id="about" data-paper aria-labelledby="about-h" className="relative" style={{ background: 'linear-gradient(var(--paper) calc(100% - 22vw), #fff calc(100% - 22vw))' }}>
+    <section id="about" data-paper aria-labelledby="about-h" className="relative" style={{ background: 'var(--paper)' }}>
       {/* the red block, carried on from the hero */}
       <div className="relative lg:grid lg:grid-cols-[36vw_1fr]">
         <div className="wrap pb-10 pt-14 lg:max-w-none lg:pb-0 lg:pe-12 lg:pt-16">
@@ -105,7 +105,7 @@ export default function About() {
       </div>
 
       {/* two columns at different speeds */}
-      <div ref={colsRef} className="wrap relative -mt-24 pb-24 lg:-mt-[180px] lg:pb-40">
+      <div ref={colsRef} className="wrap relative -mt-24 pb-20 lg:-mt-[180px] lg:pb-28">
         <div className="grid gap-16 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-12 lg:gap-x-6">
           <div className="flex flex-col gap-16 lg:col-span-5 lg:gap-28 lg:pt-[260px]" style={{ transform: `translateY(${slow}px)` }}>
             {aboutLeft.map((it) => (

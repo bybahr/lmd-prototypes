@@ -21,7 +21,7 @@ export const aboutLeft: AboutItem[] = [
       src: ph('leyard-manufacturing-base.jpg'),
       alt: 'A Leyard manufacturing base seen from the street',
       caption: 'Stand-in: a Leyard group manufacturing base. Photos of the Saudi facility to come.',
-      ratio: '4 / 5',
+      ratio: '1 / 1',
       standIn: true,
     },
   },
@@ -59,7 +59,7 @@ export const aboutRight: AboutItem[] = [
       src: ph('integrate-me-2024-meeting.jpg'),
       alt: 'Leyard team members meeting visitors at a trade show stand',
       caption: 'Our team at Integrate Middle East 2024, Dubai.',
-      ratio: '4 / 5',
+      ratio: '5 / 4',
     },
   },
   {
@@ -223,13 +223,13 @@ export const projects: Record<string, Project> = {
 // UN are Leyard group case studies. All to confirm with the client before use.
 export const logos: { name: string; src: string; h: number }[] = [
   { name: 'Saudi Aramco', src: logo('aramco.png'), h: 44 },
-  { name: 'FIFA', src: logo('fifa.svg'), h: 30 },
+  { name: 'FIFA', src: logo('fifa.svg'), h: 40 },
   { name: 'BMW', src: logo('bmw.svg'), h: 50 },
   { name: 'Microsoft', src: logo('microsoft.svg'), h: 30 },
   { name: 'NBC', src: logo('nbc.svg'), h: 40 },
-  { name: 'CNN', src: logo('cnn.svg'), h: 30 },
+  { name: 'CNN', src: logo('cnn.svg'), h: 36 },
   { name: 'United Nations', src: logo('unitednations.svg'), h: 50 },
-  { name: 'NASA', src: logo('nasa.svg'), h: 26 },
+  { name: 'NASA', src: logo('nasa.svg'), h: 44 },
   { name: 'Gucci', src: logo('gucci.svg'), h: 50 },
   { name: 'Sphere', src: logo('sphere.svg'), h: 32 },
 ]

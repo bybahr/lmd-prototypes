@@ -62,7 +62,7 @@ export default function Footer() {
               video walls and visualisation solutions.
             </p>
             <div className="mt-8 flex items-center gap-5">
-              <img src="/homepage-assembly-v2/saudi-made.svg" alt="Saudi Made" className="h-[64px] w-auto" />
+              <img src="/homepage-assembly-v2/saudi-made.svg" alt="Saudi Made" className="h-[64px] w-auto grayscale brightness-[0.35]" />
               <p className="t-small max-w-[16em]">
                 Made in Saudi Arabia. <span className="confirm mt-2">Programme membership to confirm</span>
               </p>

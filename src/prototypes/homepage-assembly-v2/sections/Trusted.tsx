@@ -12,12 +12,12 @@ export default function Trusted() {
     <section ref={ref} id="clients" aria-labelledby="clients-h" className="pb-24 pt-4 lg:pb-36">
       <div className="wrap">
         <ul className="grid grid-cols-2 border-l border-t border-[var(--line-2)] md:grid-cols-4">
-          <li className="col-span-2 flex flex-col justify-between gap-6 border-b border-r border-[var(--line-2)] p-6 md:col-span-2 xl:aspect-[32/9] lg:p-8">
+          <li className="col-span-2 flex flex-col justify-between gap-6 border-b border-r border-[var(--line-2)] p-6 md:col-span-2 lg:gap-3">
             <h2 id="clients-h" className="v-d1">
               Trusted by
             </h2>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              <p className="t-small">Government, broadcast, brands and live events, in the region and worldwide.</p>
+              <p className="t-small">Government, broadcast, brands and live events.</p>
               <span className="confirm">Client list to confirm</span>
             </div>
           </li>

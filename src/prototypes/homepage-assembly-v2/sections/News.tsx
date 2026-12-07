@@ -3,13 +3,23 @@ import { useInView, useMedia } from '../lib/hooks'
 
 /*
  * 9. News and events, as a dimensioned timeline. The years are dimension spans along one axis; each story
- * hangs from its date on a leader line, like the callouts on the hero's drawing, on one of two tiers so the
- * real event photos never collide. Phone: the same axis, turned vertical.
+ * hangs from its date on a leader line, like the callouts on the hero's drawing, alternately above and below
+ * the axis so no line ever crosses a photo. Phone: the same axis, turned vertical.
  */
 
 const T0 = 2024
 const T1 = 2026
-const TIER = [44, 330] // leader length per tier, px
+const ROW = 400 // height of the band above and below the axis
+
+// a leader line from the date on the axis to the story, like the hero's callouts
+function Leader({ up, show, i }: { up?: boolean; show: boolean; i: number }) {
+  return (
+    <span
+      className={`absolute left-0 h-[44px] w-px bg-[var(--ink)] ${up ? 'bottom-0 origin-bottom' : 'top-0 origin-top'}`}
+      style={{ transform: `scaleY(${show ? 1 : 0})`, transition: `transform .8s cubic-bezier(.22,1,.36,1) ${0.08 * i}s` }}
+    />
+  )
+}
 
 function Card({ n }: { n: NewsItem }) {
   return (
@@ -61,41 +71,47 @@ export default function News() {
         </div>
 
         {desktop ? (
-          <div ref={ref} className="relative mt-20" style={{ height: TIER[1] + 380 }}>
+          <div ref={ref} className="relative mt-16">
+            {/* stories above the axis */}
+            <div className="relative" style={{ height: ROW }}>
+              {news.map((n, i) =>
+                i % 2 === 0 ? (
+                  <div key={n.title} className="absolute bottom-0" style={{ left: `${x(n.t)}%` }}>
+                    <div className={`rise absolute bottom-[56px] left-0 w-[clamp(220px,18vw,280px)] ${inView ? 'is-in' : ''}`} style={{ ['--d' as string]: `${0.15 + 0.1 * i}s` }}>
+                      <Card n={n} />
+                    </div>
+                    <Leader up show={inView} i={i} />
+                  </div>
+                ) : null,
+              )}
+            </div>
             {/* the axis, with each year as a dimension span */}
-            <div className="absolute inset-x-0 top-0">
+            <div className="relative h-px">
               {[2024, 2025].map((y) => (
                 <div key={y} className="absolute top-0" style={{ left: `${x(y)}%`, width: `${x(y + 1) - x(y)}%` }}>
                   <span className="absolute left-0 top-[-14px] h-7 w-px bg-[var(--ink)]" />
                   <span className="absolute inset-x-0 top-0 h-px bg-[var(--ink)]" />
-                  <span className="absolute left-1/2 top-[-34px] -translate-x-1/2 bg-white px-3 text-[13px] font-semibold tabular-nums">{y}</span>
+                  <span className="absolute left-1/2 top-[-10px] -translate-x-1/2 bg-white px-3 text-[13px] font-semibold tabular-nums">{y}</span>
                 </div>
               ))}
               <span className="absolute right-0 top-[-14px] h-7 w-px bg-[var(--ink)]" />
-              <span className="absolute right-[-4px] top-[16px] text-[12px] text-[var(--ink-2)]">2026</span>
+              {news.map((n) => (
+                <span key={n.title} className="absolute top-[-4px] h-[9px] w-[9px] -translate-x-1/2 rotate-45 bg-[var(--red)]" style={{ left: `${x(n.t)}%` }} />
+              ))}
             </div>
-
-            {news.map((n, i) => {
-              const tier = TIER[i % 2]
-              const left = x(n.t)
-              const flip = left > 80 // keep the last cards inside the column
-              return (
-                <div key={n.title} className="absolute top-0" style={{ left: `${left}%` }}>
-                  {/* date point and leader */}
-                  <span className="absolute left-[-4px] top-[-4px] h-[9px] w-[9px] rotate-45 bg-[var(--red)]" />
-                  <span
-                    className="absolute left-0 top-0 w-px origin-top bg-[var(--ink)]"
-                    style={{ height: tier, transform: `scaleY(${inView ? 1 : 0})`, transition: `transform .9s cubic-bezier(.22,1,.36,1) ${0.1 * i}s` }}
-                  />
-                  <div
-                    className={`rise absolute w-[clamp(220px,19vw,300px)] ${inView ? 'is-in' : ''}`}
-                    style={{ top: tier + 18, [flip ? 'right' : 'left']: 0, ['--d' as string]: `${0.2 + 0.1 * i}s` }}
-                  >
-                    <Card n={n} />
+            {/* stories below the axis */}
+            <div className="relative" style={{ height: ROW }}>
+              {news.map((n, i) =>
+                i % 2 === 1 ? (
+                  <div key={n.title} className="absolute top-0" style={{ left: `${x(n.t)}%` }}>
+                    <Leader show={inView} i={i} />
+                    <div className={`rise absolute left-0 top-[56px] w-[clamp(220px,18vw,280px)] ${inView ? 'is-in' : ''}`} style={{ ['--d' as string]: `${0.15 + 0.1 * i}s` }}>
+                      <Card n={n} />
+                    </div>
                   </div>
-                </div>
-              )
-            })}
+                ) : null,
+              )}
+            </div>
           </div>
         ) : (
           <ol className="relative mt-12 border-l border-[var(--ink)] ps-7">

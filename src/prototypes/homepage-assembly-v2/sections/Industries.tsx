@@ -39,7 +39,7 @@ export default function Industries() {
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden pt-[72px]">
         <div className="wrap grid w-full grid-cols-12 items-center gap-x-6">
           {/* text */}
-          <div className="col-span-5 flex h-[min(72vh,700px)] flex-col justify-between pe-6">
+          <div className="col-span-5 flex h-[min(66vh,640px)] flex-col justify-between pe-6">
             <div>
               <h2 id="markets-h" className="t-label">
                 Industries we serve
@@ -51,7 +51,7 @@ export default function Industries() {
             </div>
 
             <div style={{ opacity: textOut, transform: `translateY(${(1 - textOut) * (w > 0.5 ? 16 : -16)}px)` }}>
-              <h3 className="v-d1 min-h-[2.2em]">{shown.name}</h3>
+              <h3 className="v-d1">{shown.name}</h3>
               <p className="t-lead mt-6 max-w-[26em] text-[var(--ink)]">{shown.need}</p>
               <p className="t-small mt-6">
                 Often specified: <span className="font-semibold text-[var(--ink)]">{shown.fit.join(', ')}</span>

@@ -46,7 +46,7 @@ export default function Projects() {
   const reduced = useReducedMotion()
   const gridRef = useRef<HTMLDivElement>(null)
   const p = useScrollProgress(gridRef, 'pass', desktop && !reduced)
-  const drift = desktop && !reduced ? (0.5 - p) * 140 : 0
+  const drift = desktop && !reduced ? (0.5 - p) * 120 : 0
   const P = projects
 
   return (
@@ -71,18 +71,18 @@ export default function Projects() {
           LEAP.
         </p>
 
-        <div ref={gridRef} className="mt-16 grid gap-x-6 gap-y-14 lg:mt-24 lg:grid-cols-12 lg:gap-y-24">
-          <Shot p={P.university} ratio="4 / 3.3" className="lg:col-span-7" />
-          <div className="flex flex-col gap-14 lg:col-span-4 lg:col-start-9 lg:pt-28" style={{ transform: `translateY(${drift}px)` }}>
-            <Shot p={P.conference} ratio="16 / 10" />
-            <Shot p={P.leap} ratio="4 / 5" />
+        <div ref={gridRef} className="mt-16 grid gap-x-6 gap-y-14 lg:mt-24 lg:grid-cols-12 lg:gap-y-20">
+          <Shot p={P.university} ratio="4 / 3" className="lg:col-span-7" />
+          <div className="flex flex-col gap-14 lg:col-span-5" style={{ transform: `translateY(${drift}px)` }}>
+            <Shot p={P.conference} ratio="16 / 9" />
+            <Shot p={P.leap} ratio="16 / 10" className="lg:w-[78%] lg:self-end" />
           </div>
 
           <Shot p={P.bahrain} ratio="2.4 / 1" className="lg:col-span-8" scoop={{ side: 'br', r: desktop ? '140px' : '72px' }} />
-          <Shot p={P.sitco} ratio="1 / 1" className="lg:col-span-4 lg:self-end" />
+          <Shot p={P.sitco} ratio="1 / 1" className="lg:col-span-4" />
 
-          <Shot p={P.adnoc} ratio="16 / 10" className="lg:col-span-5 lg:col-start-1" />
-          <Shot p={P.xpeng} ratio="16 / 8.5" className="lg:col-span-6 lg:col-start-7 lg:mt-24" />
+          <Shot p={P.adnoc} ratio="4 / 3" className="lg:col-span-5" />
+          <Shot p={P.xpeng} ratio="1.89 / 1" className="lg:col-span-7" />
         </div>
 
         <div className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-[var(--line)] pt-6">
