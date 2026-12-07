@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Copy } from '../copy'
 
-const HREFS = ['#products', '#markets', '#projects', '#about', '#services', '#contact']
+const HREFS = ['#products', '#solutions', '#projects', '#design-your-wall', '#services', '#about', '#news', '#contact']
 
 export default function Header({ copy }: { copy: Copy }) {
   const [open, setOpen] = useState(false)
@@ -28,7 +28,7 @@ export default function Header({ copy }: { copy: Copy }) {
         <a href="#top" className="shrink-0" aria-label="Leyard Middle East, home">
           <img src="/shared/leyardme/logo-color.png" alt="Leyard Middle East" className="h-[22px] w-auto md:h-[26px]" />
         </a>
-        <nav className="ms-auto hidden items-center gap-7 lg:flex" aria-label="Main">
+        <nav className="ms-auto hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-7" aria-label="Main">
           {copy.nav.map((n, i) => (
             <a key={n} href={HREFS[i]} className="hc-navlink">
               {n}

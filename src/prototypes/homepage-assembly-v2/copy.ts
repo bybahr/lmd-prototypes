@@ -1,7 +1,7 @@
 // Hero and header copy. Drafts for the client meeting; no invented stats.
 export const COPY = {
   en: {
-    nav: ['Products', 'Markets', 'Projects', 'About', 'Support', 'Contact'],
+    nav: ['Products', 'Solutions', 'Projects', 'Design Your Wall', 'Services', 'About', 'Insights', 'Contact'],
     stages: [
       {
         title: 'Engineered to the pixel.',

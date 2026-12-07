@@ -6,11 +6,13 @@ import { useInView } from '../lib/hooks'
  */
 
 const cols = [
-  { title: 'Products', links: ['LED walls made in Saudi Arabia', 'LED video walls', 'Complete™ video walls', 'LCD video walls', 'Large-format and touch', 'Controllers and software', 'Home cinema'] },
-  { title: 'Industries', links: ['Government', 'Control rooms', 'Corporate', 'Education', 'Museums', 'Retail', 'All 16 industries'] },
+  { title: 'Products', links: ['LED walls made in Saudi Arabia', 'Design your wall', 'LED video walls', 'Complete™ video walls', 'LCD video walls', 'Large-format and touch', 'Controllers and software', 'Home cinema'] },
+  { title: 'Solutions', links: ['Government', 'Control rooms', 'Corporate', 'Education', 'Museums', 'Retail', 'All 16 sectors'] },
   { title: 'Support', links: ['Open a support case', 'Warranty and EverCare™', 'Service plans', 'Training', 'Partner portal', 'Become a partner'] },
-  { title: 'Company', links: ['About Leyard Middle East', 'Projects', 'News and events', 'Careers', 'Downloads', 'Contact'] },
+  { title: 'Company', links: ['About Leyard Middle East', 'Projects', 'Insights', 'Careers', 'Downloads', 'Contact'] },
 ]
+
+const HREF: Record<string, string> = { 'Design your wall': '#design-your-wall', 'All 16 sectors': '#solutions', Projects: '#projects', Insights: '#news', Contact: '#contact', 'About Leyard Middle East': '#about' }
 
 export default function Footer() {
   const [ref, inView] = useInView<HTMLDivElement>({ threshold: 0.4 })
@@ -75,7 +77,7 @@ export default function Footer() {
                 <ul className="mt-4 flex flex-col gap-2.5">
                   {c.links.map((l) => (
                     <li key={l}>
-                      <a href="#top" className="text-[14px] text-[var(--ink-2)] hover:text-[var(--red)]">
+                      <a href={HREF[l] ?? '#top'} className="text-[14px] text-[var(--ink-2)] hover:text-[var(--red)]">
                         {l}
                       </a>
                     </li>

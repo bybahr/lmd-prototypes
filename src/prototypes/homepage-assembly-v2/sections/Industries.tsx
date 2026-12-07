@@ -3,7 +3,7 @@ import { industries } from '../data'
 import { useMedia, useReducedMotion, useScrollProgress } from '../lib/hooks'
 
 /*
- * 5. Industries we serve.
+ * 5. Solutions by sector.
  * Pinned: as you scroll, the photo changes and the industry name and what it needs change with it.
  * The incoming photo wipes up from the bottom over the last one. The photo frame carries the scooped corner;
  * a small scale on the left counts through the industries like a ruler.
@@ -35,14 +35,14 @@ export default function Industries() {
   const textOut = w > 0 ? Math.abs(w - 0.5) * 2 : 1 // fades out then in around the midpoint
 
   return (
-    <section id="markets" ref={ref} aria-labelledby="markets-h" style={{ height: `${N * 70 + 30}vh` }} className="relative">
+    <section id="solutions" ref={ref} aria-labelledby="solutions-h" style={{ height: `${N * 70 + 30}vh` }} className="relative">
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden pt-[72px]">
         <div className="wrap grid w-full grid-cols-12 items-center gap-x-6">
           {/* text */}
           <div className="col-span-5 flex h-[min(66vh,640px)] flex-col justify-between pe-6">
             <div>
-              <h2 id="markets-h" className="t-label">
-                Industries we serve
+              <h2 id="solutions-h" className="t-label">
+                Solutions by sector
               </h2>
               <div className="mt-10 flex items-baseline gap-4">
                 <span className="v-d3 tabular-nums">{String(showIdx + 1).padStart(2, '0')}</span>
@@ -85,8 +85,8 @@ export default function Industries() {
             </div>
             <figcaption className="cap flex justify-between gap-6">
               <span>{shown.caption}</span>
-              <a href="#markets" className="font-semibold text-[var(--ink)] hover:text-[var(--red)]">
-                All 16 industries
+              <a href="#solutions" className="font-semibold text-[var(--ink)] hover:text-[var(--red)]">
+                All 16 sectors
               </a>
             </figcaption>
           </figure>
@@ -104,10 +104,10 @@ export default function Industries() {
 
 function Stacked() {
   return (
-    <section id="markets" aria-labelledby="markets-h" className="pb-20 pt-20">
+    <section id="solutions" aria-labelledby="solutions-h" className="pb-20 pt-20">
       <div className="wrap">
-        <h2 id="markets-h" className="t-label">
-          Industries we serve
+        <h2 id="solutions-h" className="t-label">
+          Solutions by sector
         </h2>
         <div className="mt-10 flex flex-col gap-16">
           {industries.map((it, i) => (
@@ -127,8 +127,8 @@ function Stacked() {
             </article>
           ))}
         </div>
-        <a href="#markets" className="lnk mt-12">
-          All 16 industries
+        <a href="#solutions" className="lnk mt-12">
+          All 16 sectors
         </a>
       </div>
     </section>

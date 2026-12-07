@@ -3,7 +3,7 @@ import { sh } from '../data'
 import { useInView, useMedia } from '../lib/hooks'
 
 /*
- * 4. Choose your tiles.
+ * 4. Design your wall.
  * The wall is planned the way it is built: cabinet by cabinet. Drag across the grid (anchored at the floor),
  * type a size or pick a room. The drawing redraws its own dimension lines, the chosen cabinets light up with
  * the showreel, and a person stands at the same scale. The title block gives the numbers; the products that
@@ -163,12 +163,12 @@ export default function Planner() {
   const pct = (v: number, of: number) => `${(v / of) * 100}%`
 
   return (
-    <section id="planner" aria-labelledby="planner-h" className="border-t border-[var(--line)] pb-24 pt-20 lg:pb-32 lg:pt-28">
+    <section id="design-your-wall" aria-labelledby="design-your-wall-h" className="border-t border-[var(--line)] pb-24 pt-20 lg:pb-32 lg:pt-28">
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-x-10">
         {/* controls */}
         <div className="lg:col-span-4 lg:order-2">
-          <h2 id="planner-h" className="v-d1">
-            Choose your tiles
+          <h2 id="design-your-wall-h" className="v-d1">
+            Design your wall
           </h2>
           <p className="t-body mt-5 max-w-[30em]">
             Every LED wall is built from cabinets. Drag across the grid or type a size, and see your wall to scale next
