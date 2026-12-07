@@ -45,7 +45,7 @@ export default function Products() {
             <div className="absolute inset-y-[12%] -left-[var(--hv-gut)] right-[18%] bg-[var(--hv-grey)]" aria-hidden />
             <Scoop corner="br" size="clamp(60px, 9vw, 150px)" className="relative ms-[8%] bg-white">
               <a href="#products" className="group block">
-                <div className="aspect-[7/5] p-[6%]">
+                <div className="aspect-[7/5] p-[2%]">
                   <img src={img(lead.image)} alt={`${lead.brand} ${lead.name}`} className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]" />
                 </div>
               </a>

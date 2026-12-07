@@ -39,8 +39,8 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <a href="#contact" tabIndex={show ? 0 : -1} className="hv-btn hv-btn-red ms-auto !px-4 !py-2.5 !text-[14px] lg:ms-0">
-          Request a quote <Arrow />
+        <a href="#contact" tabIndex={show ? 0 : -1} className="hv-btn hv-btn-red ms-auto whitespace-nowrap !px-4 !py-2.5 !text-[14px] lg:ms-0">
+          Request a quote <Arrow className="hidden sm:block" />
         </a>
         <button className="grid h-9 w-9 place-items-center rounded-[2px] border border-[var(--hv-navy)]/30 lg:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} tabIndex={show ? 0 : -1}>
           <span className="relative block h-3 w-4">

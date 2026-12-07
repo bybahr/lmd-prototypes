@@ -88,7 +88,7 @@ export default function About({ heroDrop }: { heroDrop: number }) {
 
       <div ref={colsRef} className="hv-wrap mt-14 grid gap-12 pb-28 md:mt-20 lg:grid-cols-12 lg:gap-8 lg:pb-24">
         {/* facts */}
-        <div className="lg:col-span-5 lg:pt-10">
+        <div className="min-w-0 lg:col-span-5 lg:pt-10">
           <Rise>
             <p className="hv-lede max-w-[34ch] text-[var(--hv-mute)]">
               Leyard Middle East is a joint venture between Saudi Engineer Holding Group and Leyard, set up to produce LED displays in Saudi Arabia in support of Made in Saudi and Vision 2030.
@@ -111,7 +111,7 @@ export default function About({ heroDrop }: { heroDrop: number }) {
         </div>
 
         {/* people and places: moves faster on wide screens */}
-        <div className="lg:col-span-6 lg:col-start-7">
+        <div className="min-w-0 lg:col-span-6 lg:col-start-7">
           <div
             ref={rightRef}
             className="hv-noscroll -mx-[var(--hv-gut)] flex snap-x gap-4 overflow-x-auto px-[var(--hv-gut)] will-change-transform lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-x-5 lg:gap-y-14 lg:overflow-visible lg:px-0"

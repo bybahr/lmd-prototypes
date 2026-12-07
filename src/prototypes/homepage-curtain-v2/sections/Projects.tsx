@@ -129,12 +129,12 @@ export default function Projects() {
         </figure>
 
         {/* large crops, uneven sizes */}
-        <div className="mt-24 grid gap-x-6 gap-y-16 md:mt-32 md:grid-cols-12">
+        <div className="mt-20 grid gap-x-6 gap-y-12 md:mt-24 md:grid-cols-12">
           <Rise as="figure" className="md:col-span-8">
             <img src={photo(bahrain.photo)} alt={`${bahrain.name}, ${bahrain.place}`} className="aspect-[16/7] w-full object-cover" loading="lazy" />
             <Caption {...bahrain} />
           </Rise>
-          <Rise as="figure" className="md:col-span-4 md:mt-32" delay={0.1}>
+          <Rise as="figure" className="md:col-span-4 md:mt-16" delay={0.1}>
             <img src={photo(uni.photo)} alt={`${uni.name}, ${uni.place}`} className="aspect-[4/5] w-full object-cover" loading="lazy" />
             <Caption {...uni} />
           </Rise>
@@ -143,7 +143,7 @@ export default function Projects() {
             <img src={photo(conf.photo)} alt={`${conf.name}, ${conf.place}`} className="aspect-[5/4] w-full object-cover object-[60%_50%]" loading="lazy" />
             <Caption {...conf} />
           </Rise>
-          <Rise as="figure" className="md:col-span-6 md:mt-40" delay={0.1}>
+          <Rise as="figure" className="md:col-span-6 md:mt-20" delay={0.1}>
             <img src={photo(xpeng.photo)} alt={`${xpeng.name}, ${xpeng.place}`} className="aspect-[3/2] w-full object-cover" loading="lazy" />
             <Caption {...xpeng} />
           </Rise>
@@ -152,7 +152,7 @@ export default function Projects() {
             <img src={photo(sitco.photo)} alt={`${sitco.name}, ${sitco.place}`} className="aspect-square w-full object-cover" loading="lazy" />
             <Caption {...sitco} />
           </Rise>
-          <Rise as="figure" className="md:col-span-7 md:col-start-6 md:mt-20" delay={0.1}>
+          <Rise as="figure" className="md:col-span-7 md:col-start-6 md:mt-10" delay={0.1}>
             <img src={photo(adnoc.photo)} alt={`${adnoc.name}, ${adnoc.place}`} className="aspect-[16/9] w-full object-cover" loading="lazy" />
             <Caption {...adnoc} />
           </Rise>

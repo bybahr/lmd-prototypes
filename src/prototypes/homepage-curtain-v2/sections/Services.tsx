@@ -61,7 +61,7 @@ export default function Services() {
     <section id="support" className="bg-[var(--hv-paper)] pb-28 pt-28 md:pb-36 md:pt-40" aria-labelledby="svc-h">
       <div className="hv-wrap">
         <div className="grid gap-6 lg:grid-cols-12">
-          <h2 id="svc-h" className="hv-display hv-t-xl lg:col-span-9">
+          <h2 id="svc-h" className="hv-display hv-t-l lg:col-span-9">
             After the wall goes up
           </h2>
           <p className="hv-lede max-w-[36ch] text-[var(--hv-mute)] lg:col-span-6">

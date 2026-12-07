@@ -190,4 +190,7 @@ export const logos = [
 ]
 
 // Product name -> image, for the planner and industry links.
-export const productImage: Record<string, string> = Object.fromEntries(products.map((p) => [p.name, p.image]))
+export const productImage: Record<string, string> = {
+  ...Object.fromEntries(products.map((p) => [p.name, p.image])),
+  'Large-format LCD': 'Large-Format-LCD-Displays.webp',
+}

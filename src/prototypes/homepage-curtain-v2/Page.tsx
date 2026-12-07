@@ -42,7 +42,7 @@ export default function Page() {
   }, [])
 
   return (
-    <div className="hv min-h-screen bg-[var(--hv-paper)] text-[var(--hv-navy)]" id="top">
+    <div className="hv min-h-screen overflow-x-clip bg-[var(--hv-paper)] text-[var(--hv-navy)]" id="top">
       <Header />
       <main>
         <Hero />

@@ -130,7 +130,7 @@ export default function Planner() {
     <section id="planner" className="bg-[var(--hv-white)] py-28 md:py-36" aria-labelledby="planner-h">
       <div className="hv-wrap">
         <div className="max-w-[880px]">
-          <h2 id="planner-h" className="hv-display hv-t-xl">
+          <h2 id="planner-h" className="hv-display hv-t-l">
             Choose your tiles
           </h2>
           <p className="hv-lede mt-6 max-w-[40ch] text-[var(--hv-mute)]">
@@ -339,11 +339,11 @@ export default function Planner() {
               Get a layout and price for {fmt(W)} × {fmt(H)} m <Arrow />
             </a>
           </div>
-          <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {cards.map((p) => (
               <li key={p.name}>
                 <a href="#products" className="group flex items-center gap-4">
-                  <div className="grid aspect-square w-[38%] shrink-0 place-items-center bg-[var(--hv-paper)] p-2">
+                  <div className="grid aspect-square w-[96px] shrink-0 place-items-center bg-[var(--hv-paper)] p-2 lg:w-[38%]">
                     {p.image ? <img src={img(p.image)} alt="" className="h-full w-full object-contain" /> : <span className="hv-tiny text-center text-[var(--hv-mute)]">Image to come</span>}
                   </div>
                   <div className="min-w-0">
