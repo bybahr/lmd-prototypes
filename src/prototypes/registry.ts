@@ -21,4 +21,10 @@ export const prototypes: Prototype[] = [
     summary: 'A stepped red line rises on scroll: above it a sketch of the Leyard M135, below it the real, lit product.',
     component: lazy(() => import('./hero-curtain/Page')),
   },
+  {
+    slug: 'homepage-curtain-v2',
+    title: 'Homepage v2: hero D (curtain)',
+    summary: 'Full homepage under the Curtain hero: paper, LED modules and the stepped red line carried through every section.',
+    component: lazy(() => import('./homepage-curtain-v2/Page')),
+  },
 ]

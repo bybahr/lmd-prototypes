@@ -1,0 +1,202 @@
+/* Venus Rising: the heading face on leyardme.sa (Typodermic Fonts), file taken from
+   the client's site for this prototype. Licence to confirm before any public use.
+   Body: Mona Sans (Google Fonts, also used on leyardme.sa). */
+@import url('https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+@font-face {
+  font-family: 'Venus Rising';
+  src: url('/homepage-curtain-v2/fonts/Venus-Rising-Rg.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Scoped to the homepage-curtain-v2 prototype. */
+.hv {
+  --hv-red: #af272f;
+  --hv-red-dark: #8f1f26;
+  --hv-navy: #16181b; /* ink: a neutral near-black (no green cast) */
+  --hv-grey: #d6d8d9;
+  --hv-mute: #5f6366;
+  --hv-line: rgba(22, 24, 27, 0.14);
+  --hv-paper: #f6f6f4;
+  --hv-white: #ffffff;
+  --hv-gut: max(20px, 5vw);
+  font-family: 'Mona Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01';
+}
+.hv-display {
+  font-family: 'Venus Rising', 'Mona Sans', Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+/* One type scale */
+.hv-t-xl { font-size: clamp(34px, 5.2vw, 88px); }
+.hv-t-l { font-size: clamp(26px, 3.3vw, 56px); }
+.hv-t-m { font-size: clamp(19px, 1.7vw, 28px); }
+.hv-t-s { font-size: clamp(14px, 1.05vw, 17px); }
+.hv-lede { font-size: clamp(19px, 1.55vw, 26px); line-height: 1.38; font-weight: 400; }
+.hv-small { font-size: 14px; line-height: 1.5; }
+.hv-tiny { font-size: 12.5px; line-height: 1.4; }
+
+.hv-wrap { padding-inline: var(--hv-gut); }
+
+/* The sketch draws itself in on load */
+.hv-sk path,
+.hv-sk rect,
+.hv-sk line,
+.hv-sk circle {
+  vector-effect: non-scaling-stroke;
+}
+.hv-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hv-draw 1.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+.hv-fade {
+  opacity: 0;
+  animation: hv-fade 0.8s ease forwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes hv-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes hv-fade {
+  to { opacity: 1; }
+}
+
+/* Cabinet drawing (hero) */
+.hv-sk .hv-cab { fill: var(--hv-paper); stroke: var(--hv-navy); stroke-width: 1.1; }
+
+/* Text before the curtain: dim, with letters missing (see Partial in Chrome.tsx) */
+.hv-dim { opacity: 0.38; }
+
+/* ---------- Scooped corner ----------
+   A rectangle whose one corner sinks inward as a concave quarter circle.
+   --hv-scoop animates from 0 to its size when the element comes into view. */
+@property --hv-scoop {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+.hv-scoop {
+  --hv-scoop: 0px;
+  --hv-at: 100% 0; /* which corner: top right by default */
+  -webkit-mask: radial-gradient(circle var(--hv-scoop) at var(--hv-at), #0000 calc(100% - 0.5px), #000 100%);
+  mask: radial-gradient(circle var(--hv-scoop) at var(--hv-at), #0000 calc(100% - 0.5px), #000 100%);
+  transition: --hv-scoop 1.1s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.hv-scoop.is-in { --hv-scoop: var(--hv-scoop-size, clamp(48px, 7vw, 120px)); }
+.hv-scoop-tl { --hv-at: 0 0; }
+.hv-scoop-tr { --hv-at: 100% 0; }
+.hv-scoop-bl { --hv-at: 0 100%; }
+.hv-scoop-br { --hv-at: 100% 100%; }
+
+/* Reveal on scroll: slides up a little */
+.hv-rise {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0s);
+}
+.hv-rise.is-in { opacity: 1; transform: none; }
+
+/* Line drawings draw in when in view */
+.hv-ill path,
+.hv-ill rect,
+.hv-ill line,
+.hv-ill circle,
+.hv-ill polyline,
+.hv-ill ellipse {
+  vector-effect: non-scaling-stroke;
+}
+.hv-ill [pathLength] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: var(--d, 0s);
+}
+.is-in .hv-ill [pathLength],
+.hv-ill.is-in [pathLength] { stroke-dashoffset: 0; }
+.hv-ill .hv-fill-in { opacity: 0; transition: opacity 0.6s ease; transition-delay: var(--d, 1.2s); }
+.is-in .hv-ill .hv-fill-in { opacity: 1; }
+
+/* Buttons and links: small radii, no pills */
+.hv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 2px;
+  padding: 14px 22px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.1;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.hv-btn-red { background: var(--hv-red); color: #fff; }
+.hv-btn-red:hover { background: var(--hv-red-dark); }
+.hv-btn-line { border: 1px solid var(--hv-navy); }
+.hv-btn-line:hover { background: var(--hv-navy); color: #fff; }
+.hv-link {
+  font-weight: 600;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s ease;
+  padding-bottom: 2px;
+}
+.hv-link:hover { background-size: 100% 1px; }
+
+/* "To confirm" tag */
+.hv-confirm {
+  display: inline-block;
+  border: 1px dashed currentColor;
+  border-radius: 2px;
+  padding: 1px 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--hv-red);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.hv-noscroll { scrollbar-width: none; }
+.hv-noscroll::-webkit-scrollbar { display: none; }
+
+.hv input[type='range'] { accent-color: var(--hv-red); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-draw,
+  .hv-fade {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .hv-rise { opacity: 1; transform: none; transition: none; }
+  .hv-scoop { transition: none; }
+  .hv-ill [pathLength] { transition: none; stroke-dashoffset: 0; }
+  .hv-ill .hv-fill-in { opacity: 1; transition: none; }
+}
+
+/* Industries: text changes with a short rise */
+.hv-ind-in { animation: hv-ind-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes hv-ind-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv-ind-in { animation: none; }
+}
+
+/* "Become a partner": your half of the wall slides into place */
+.hv-ill .hv-slot { transform: translate(18px, 16px); transition: transform 1.1s cubic-bezier(0.7, 0, 0.2, 1) 1.3s; }
+.is-in .hv-ill .hv-slot { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hv-ill .hv-slot { transform: none; transition: none; }
+}
