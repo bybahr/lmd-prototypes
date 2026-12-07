@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { Arrow, InView, Photo, photo, useParallax } from '../ui'
+import { Arrow, InView, Photo, photo } from '../ui'
 
 const points = [
   {
@@ -42,10 +42,8 @@ function Point({ i }: { i: number }) {
 }
 
 export default function Intro() {
-  const slow = useParallax<HTMLDivElement>(-0.08)
-  const fast = useParallax<HTMLDivElement>(0.06)
   return (
-    <section id="about" className="wrap relative bg-white pb-24 pt-20 sm:pt-28 lg:pb-36 lg:pt-36">
+    <section id="about" className="wrap relative bg-white pb-24 pt-14 sm:pt-20 lg:pb-36 lg:pt-20">
       <InView className="grid gap-10 lg:grid-cols-12">
         <h2 className="hd-display t-xl rise lg:col-span-10">
           Made in the Kingdom.
@@ -76,7 +74,7 @@ export default function Intro() {
           <figcaption className="t-cap mute mt-3">Leyard and Engineer Holding Group at the joint venture signing.</figcaption>
         </figure>
         <div className="flex flex-col justify-end gap-10 lg:col-span-4">
-          <div ref={fast}>
+          <div>
             <Photo src={photo('leyard-manufacturing-base.jpg')} alt="A Leyard production base" ratio="4 / 3" corner="bl" size="s" />
             <p className="t-cap mute mt-3">
               A Leyard production base in China. <span className="text-[var(--hd-red)]">Stand-in until photos of the Saudi facility arrive.</span>
@@ -87,7 +85,7 @@ export default function Intro() {
       </div>
 
       <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-x-8">
-        <figure className="order-last lg:order-none lg:col-span-4" ref={slow}>
+        <figure className="order-last lg:order-none lg:col-span-4">
           <Photo src={photo('integrate-me-2024-meeting.jpg')} alt="Meeting customers on the Leyard stand" ratio="4 / 5" />
           <figcaption className="t-cap mute mt-3">Meeting customers on the Leyard stand, Integrate Middle East, Dubai, 2024.</figcaption>
         </figure>

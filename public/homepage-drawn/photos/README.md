@@ -1,4 +1,6 @@
-# Photos for homepage-curtain
+# Photos for homepage-drawn
+
+Copied from `proto/homepage-curtain` (`public/homepage-curtain/photos/`). Logos in `../logos/` come from `proto/homepage-assembly`. `../saudi-made-navy.svg` is the Saudi Made mark recoloured to the page navy (single-colour use; official colour file is on `proto/homepage-curtain`). Unused files were not copied.
 
 Downloaded on 2026-12-07 from Leyard's own sites, resized. Captions on the page say what each one shows.
 

@@ -137,6 +137,15 @@ Current site is **English only**. A Saudi client will almost certainly want **Ar
 - The Octopus sitemap: share a working link or an export.
 - Leyard MGP Complete specs: the product image gives 108", 136", 163", 217" at 1080p. That matches 4x4, 5x5, 6x6 and 8x8 grids of 600 x 337.5 mm cabinets (2.4 x 1.35 m up to 4.8 x 2.7 m, P1.25 to P2.5). This is derived, not published by the client; confirm before showing as fact. (Used in `hero-drawn`.)
 
+## Claims seen in the agency Figma (not confirmed, label "to confirm" if used)
+
+From the reference design by another agency (Figma "Leyard Middle East", viewed 2026-12-07). Source of these claims is unknown; check with the client.
+
+- Factory in **Sudair Industrial City**, described as "the first LED screen factory in the Kingdom".
+- Stats strip: "#1 global LED display market share, six years in a row (Futuresource)", "30+ years making LED displays", "1,900+ patents worldwide", "10 manufacturing bases, including Sudair, KSA".
+- Certifications shown: Saudi Standards (SASO), ISO 9001, ISO 14001, CE, FCC.
+- The design uses Venus Rising caps for headings and Mona Sans-like body, on white, which matches the client's current fonts.
+
 ## Notes from calls
 
 - (none yet)

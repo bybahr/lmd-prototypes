@@ -152,7 +152,7 @@ export default function Industries() {
                     type="button"
                     aria-label={it.name}
                     onClick={() => jump(i)}
-                    className="group h-5 flex-1 py-2"
+                    className="group h-11 flex-1 py-[19px]"
                   >
                     <span
                       className={`block h-full transition-colors duration-300 ${i === state.cur ? 'bg-[var(--hd-red)]' : i < state.cur ? 'bg-[var(--hd-navy)]' : 'bg-[var(--hd-line)] group-hover:bg-[var(--hd-navy)]/40'}`}
