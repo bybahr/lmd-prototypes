@@ -131,7 +131,7 @@ export default function Planner() {
       <div className="hv-wrap">
         <div className="max-w-[880px]">
           <h2 id="design-your-wall-h" className="hv-display hv-t-l">
-            Design your wall
+            Choose your tiles
           </h2>
           <p className="hv-lede mt-6 max-w-[40ch] text-[var(--hv-mute)]">
             An LED wall is built from cabinets. Drag across the grid to set how wide and how high, and see it to scale beside a person, with the products that fit.
