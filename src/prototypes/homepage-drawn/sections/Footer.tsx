@@ -1,8 +1,8 @@
 import { Arrow, InView, Photo, img } from '../ui'
 
 const cols = [
-  { h: 'Products', l: ['LED walls made in Saudi Arabia', 'Complete™ video walls', 'LED video walls', 'LCD video walls', 'Controllers and software'] },
-  { h: 'Company', l: ['About us', 'Industries', 'Projects', 'News and events', 'Careers'] },
+  { h: 'Products', l: ['LED walls made in Saudi Arabia', 'Complete™ video walls', 'LED video walls', 'LCD video walls', 'Controllers and software', 'Design your wall'] },
+  { h: 'Company', l: ['About us', 'Solutions', 'Projects', 'News and events', 'Careers'] },
   { h: 'Support', l: ['Open a support case', 'Warranty and EverCare™', 'Service plans', 'Training', 'Partner portal'] },
 ]
 
@@ -45,8 +45,8 @@ export default function Footer() {
                 </a>
               </div>
             </div>
-            <a href="#planner" className="hd-btn hd-btn-red rise mt-10" style={{ ['--d' as string]: '0.2s' }}>
-              Plan your video wall <Arrow />
+            <a href="#design-your-wall" className="hd-btn hd-btn-red rise mt-10" style={{ ['--d' as string]: '0.2s' }}>
+              Design your wall with us <Arrow />
             </a>
           </div>
           <nav className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-5 lg:pt-3" aria-label="Footer">
@@ -56,7 +56,7 @@ export default function Footer() {
                 <ul className="mt-4 grid gap-2.5">
                   {c.l.map((x) => (
                     <li key={x}>
-                      <a href="#top" className="t-small mute hover:text-[var(--hd-navy)]">
+                      <a href={x === 'Design your wall' ? '#design-your-wall' : '#top'} className="t-small mute hover:text-[var(--hd-navy)]">
                         {x}
                       </a>
                     </li>

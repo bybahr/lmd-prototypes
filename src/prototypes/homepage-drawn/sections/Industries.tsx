@@ -102,7 +102,7 @@ export default function Industries() {
   const ind = industries[state.cur]
 
   return (
-    <section id="industries" ref={root} className="relative bg-white" style={{ height: `${n * 65 + 100}vh` }} aria-label="Industries we serve">
+    <section id="industries" ref={root} className="relative bg-white" style={{ height: `${n * 65 + 100}vh` }} aria-label="Solutions by sector">
       <div className="sticky top-0 flex h-[100svh] flex-col pt-[68px]">
         <div className="wrap grid min-h-0 flex-1 grid-rows-[minmax(0,44fr)_minmax(0,56fr)] gap-6 py-6 lg:grid-cols-12 lg:grid-rows-1 lg:gap-8 lg:py-[6vh]">
           {/* Photo */}
@@ -117,7 +117,7 @@ export default function Industries() {
           {/* Text */}
           <div className="flex min-h-0 flex-col lg:order-1 lg:col-span-5">
             <div className="flex items-baseline justify-between gap-4">
-              <h2 className="text-[15px] font-semibold">Industries we serve</h2>
+              <h2 className="text-[15px] font-semibold">Solutions by sector</h2>
               <span className="t-small mute tabular-nums">
                 {String(state.cur + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
               </span>
@@ -161,7 +161,7 @@ export default function Industries() {
                 ))}
               </div>
               <a href="#industries" className="lnk t-small shrink-0" style={{ '--d': '0s' } as CSSProperties}>
-                All industries <Arrow />
+                All solutions <Arrow />
               </a>
             </div>
           </div>

@@ -39,7 +39,7 @@ export const heroCopy = {
 } satisfies Record<Lang, unknown>
 
 export const nav = {
-  en: ['Products', 'Markets', 'Projects', 'About', 'Support', 'Contact'],
-  ar: ['المنتجات', 'القطاعات', 'المشاريع', 'من نحن', 'الدعم', 'تواصل معنا'],
+  en: ['Products', 'Solutions', 'Projects', 'Design Your Wall', 'Services', 'About', 'Insights', 'Contact'],
+  ar: ['المنتجات', 'الحلول', 'المشاريع', 'صمّم شاشتك', 'الخدمات', 'من نحن', 'رؤى', 'تواصل معنا'],
 }
 export const navCta = { en: 'Talk to sales', ar: 'تحدّث مع المبيعات' }

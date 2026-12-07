@@ -13,7 +13,7 @@ import Trusted from './sections/Trusted'
 import News from './sections/News'
 import Footer from './sections/Footer'
 
-const anchors = ['#products', '#industries', '#projects', '#about', '#support', '#contact']
+const anchors = ['#products', '#industries', '#projects', '#design-your-wall', '#support', '#about', '#news', '#contact']
 
 function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   const [open, setOpen] = useState(false)
@@ -35,14 +35,14 @@ function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
         <a href="#top" className="shrink-0" aria-label="Leyard Middle East home">
           <img src="/shared/leyardme/logo-color.png" alt="Leyard Middle East" className="h-[21px] w-auto sm:h-[23px]" />
         </a>
-        <nav className="hidden flex-1 items-center gap-8 text-[14.5px] lg:flex">
+        <nav className="hidden flex-1 items-center gap-6 whitespace-nowrap text-[14.5px] xl:flex">
           {nav[lang].map((n, i) => (
             <a key={n} href={anchors[i]} className="text-[var(--hd-navy)]/75 hover:text-[var(--hd-navy)]">
               {n}
             </a>
           ))}
         </nav>
-        <div className="ms-auto flex items-center gap-5 lg:ms-0">
+        <div className="ms-auto flex items-center gap-5 xl:ms-0">
           <div className="flex items-center gap-3 text-[14px]">
             <button
               type="button"
@@ -65,7 +65,7 @@ function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
           </a>
           <button
             type="button"
-            className="p-2 lg:hidden"
+            className="p-2 xl:hidden"
             aria-label="Menu"
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
@@ -76,7 +76,7 @@ function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
         </div>
       </div>
       {open && (
-        <nav className="border-t border-[var(--hd-line)] bg-white px-5 pb-6 lg:hidden">
+        <nav className="border-t border-[var(--hd-line)] bg-white px-5 pb-6 xl:hidden">
           {nav[lang].map((n, i) => (
             <a key={n} href={anchors[i]} onClick={() => setOpen(false)} className="block border-b border-[var(--hd-line)] py-3.5 text-[16px]">
               {n}
