@@ -10,6 +10,7 @@ function Item({ p, corner }: { p: Project; corner?: 'tl' | 'tr' | 'bl' | 'br' })
           src={photo(p.photo)}
           alt={`${p.title}, ${p.place}`}
           ratio={p.ratio}
+          position={p.position}
           corner={corner}
           imgClassName="transition-transform duration-[900ms] ease-out group-hover:scale-[1.03]"
         />
@@ -35,7 +36,7 @@ export default function Projects() {
     <section id="projects" className="wrap bg-white pb-24 pt-24 lg:pb-40 lg:pt-36">
       <div className="grid gap-14 lg:grid-cols-12 lg:gap-x-8">
         {/* Left column: the heading, then every other project */}
-        <div className="grid content-start gap-14 lg:col-span-5 lg:gap-24">
+        <div className="grid content-start gap-14 lg:col-span-5 lg:gap-20">
           <InView>
             <h2 className="hd-display t-l rise">
               Built in
@@ -54,8 +55,8 @@ export default function Projects() {
           ))}
         </div>
         {/* Right column moves faster, so the two drift past each other */}
-        <div className="lg:col-span-6 lg:col-start-7 lg:pt-40">
-          <div ref={fast} className="grid gap-14 lg:gap-24">
+        <div className="lg:col-span-5 lg:col-start-8 lg:pt-40">
+          <div ref={fast} className="grid gap-14 lg:gap-20">
             {right.map((p, i) => (
               <Item key={p.title} p={p} corner={i === 0 ? 'tr' : i === 2 ? 'br' : undefined} />
             ))}

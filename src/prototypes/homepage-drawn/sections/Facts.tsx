@@ -4,7 +4,7 @@ import { Confirm, InView } from '../ui'
 const facts: { v: string; l: string; confirm?: boolean }[] = [
   { v: '1995', l: 'Leyard founded' },
   { v: '51%', l: 'Saudi-owned joint venture' },
-  { v: '0.9–3.9', l: 'mm pixel pitch, Full HD to 4K' },
+  { v: '4K', l: 'Full HD to 4K, 0.9 to 3.9 mm pitch' },
   { v: '2,000+', l: 'Patents across the group', confirm: true },
   { v: '5,000+', l: 'People across the group', confirm: true },
 ]

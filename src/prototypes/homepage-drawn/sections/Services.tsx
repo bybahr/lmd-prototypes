@@ -23,7 +23,7 @@ function P({ d, red, thin, delay = 0 }: { d: string; red?: boolean; thin?: boole
 
 function T({ x, y, children, red, anchor = 'start' }: { x: number; y: number; children: ReactNode; red?: boolean; anchor?: 'start' | 'middle' | 'end' }) {
   return (
-    <text x={x} y={y} textAnchor={anchor} className="fill-in" fontSize="8.5" fontWeight="600" fill={red ? RED : NAVY} style={{ fontFamily: 'Mona Sans, sans-serif' }}>
+    <text x={x} y={y} textAnchor={anchor} className="fill-in" fontSize="8.5" fontWeight="600" fill={red ? RED : NAVY} stroke="var(--hd-halo, #fff)" strokeWidth="4" strokeLinejoin="round" style={{ fontFamily: 'Mona Sans, sans-serif', paintOrder: 'stroke' }}>
       {children}
     </text>
   )
@@ -72,8 +72,8 @@ const IllSupport = () => (
     <P d={grid(40, 30, 4, 2, 40, 35)} thin delay={0.25} />
     <P d={rect(120, 30, 40, 35)} thin delay={0.5} />
     <P d={`${rect(132, 18, 40, 35)} M120,30 L132,18 M160,30 L172,18 M160,65 L172,53`} red delay={0.6} />
-    <P d="M172,35 L206,35 L214,22" thin delay={0.9} />
-    <T x={178} y={31}>Case 0142</T>
+    <P d="M172,40 L214,40" thin delay={0.9} />
+    <T x={176} y={35}>Case 0142</T>
     <P d={`M100,112 V100 M100,112 H58 ${arrow(100, 100, 0, -1)}`} thin delay={1} />
     <T x={58} y={124}>Front access, swap on site</T>
   </Svg>
@@ -106,7 +106,7 @@ const IllPlans = () => {
   ]
   return (
     <Svg label="A calendar with planned service visits">
-      <P d={rect(48, 30, 144, 104)} delay={0.05} />
+      <P d={rect(48, 28, 144, 104)} delay={0.05} />
       <P d="M48,50 H192 M72,22 V38 M168,22 V38" delay={0.25} />
       <P d={grid(48, 50, 7, 4, 144 / 7, 21)} thin delay={0.4} />
       {marks.map(([c, r], i) => {
@@ -114,7 +114,7 @@ const IllPlans = () => {
         const y = 50 + r * 21
         return <rect key={i} x={x + 3} y={y + 3} width={144 / 7 - 6} height={15} fill={RED} className="fill-in" style={{ '--d': `${1 + i * 0.15}s` } as CSSProperties} />
       })}
-      <T x={56} y={44}>Visits planned</T>
+      <T x={48} y={148}>Visits planned</T>
     </Svg>
   )
 }
@@ -141,8 +141,8 @@ const IllPortal = () => (
     <P d="M30,50 h28 M30,62 h22 M30,74 h26 M30,86 h18" thin delay={0.45} />
     <P d={`${rect(80, 48, 40, 34)} ${rect(128, 48, 40, 34)} ${rect(176, 48, 32, 34)} ${rect(80, 92, 40, 36)} ${rect(176, 92, 32, 36)}`} thin delay={0.55} />
     <P d={rect(128, 92, 40, 36)} red delay={0.9} />
-    <T x={132} y={114} red>
-      Datasheets
+    <T x={148} y={114} red anchor="middle">
+      Specs
     </T>
   </Svg>
 )
@@ -228,7 +228,7 @@ export default function Services() {
             Support, warranty, service plans and training from our team in Saudi Arabia, not a ticket desk abroad.
           </p>
         </InView>
-        <div className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+        <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 sm:gap-x-8 sm:gap-y-14 lg:mt-16 lg:grid-cols-4">
           {after.map((s, i) => (
             <Service key={s.t} s={s} i={i} />
           ))}
@@ -237,12 +237,12 @@ export default function Services() {
 
       {/* Partners on a grey plate with a scooped corner */}
       <div className="wrap mt-20 lg:mt-28">
-        <InView className="scoop bg-[var(--hd-fog)] px-6 py-12 sm:px-10 lg:px-14 lg:py-16" threshold={0.15}>
+        <InView className="scoop bg-[var(--hd-fog)] px-6 py-12 sm:px-10 lg:px-14 lg:py-16" threshold={0.15} style={{ '--hd-halo': '#f3f4f6' } as CSSProperties}>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-baseline lg:justify-between">
             <h2 className="hd-display t-m">For partners</h2>
             <p className="t-small mute max-w-[52ch]">Everything an integrator or reseller needs, on this site instead of a partner site abroad.</p>
           </div>
-          <div className="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-12 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-4">
             {partners.map((s, i) => (
               <Service key={s.t} s={s} i={i} />
             ))}

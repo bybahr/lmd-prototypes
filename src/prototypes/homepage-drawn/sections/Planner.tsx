@@ -70,7 +70,7 @@ function Stepper({ label, value, sub, onStep }: { label: string; value: string; 
           −
         </button>
         <div className="flex-1 border-x border-[var(--hd-navy)]/15 py-2 text-center">
-          <div className="hd-display text-[18px] leading-tight">{value}</div>
+          <div className="hd-display whitespace-nowrap text-[15px] leading-tight sm:text-[18px]">{value}</div>
           <div className="t-cap mute">{sub}</div>
         </div>
         <button type="button" aria-label={`More ${label.toLowerCase()}`} onClick={() => onStep(1)} className="w-11 text-[20px] hover:bg-[var(--hd-fog)]">
@@ -88,7 +88,7 @@ export default function Planner() {
   const GUT = wide ? 3.2 : 2.6 // metres-ish of room on the left for the person, in cabinet widths below
   const gutM = GUT * CW
   const topM = 0.62
-  const rightM = wide ? 0.7 : 0.55
+  const rightM = wide ? 0.75 : 0.45
   const floorM = 0.22
 
   const [cols, setCols] = useState(10)
@@ -169,7 +169,7 @@ export default function Planner() {
 
   return (
     <section id="planner" className="wrap bg-white pb-24 lg:pb-36">
-      <InView className="grid gap-8 lg:grid-cols-12 lg:items-end">
+      <InView className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-6">
           <h2 className="hd-display t-l rise">Choose your tiles</h2>
           <p className="t-lead mute rise mt-5 max-w-[46ch]" style={{ '--d': '0.08s' } as CSSProperties}>
@@ -212,33 +212,8 @@ export default function Planner() {
             <g transform={`translate(${-gutM / 2} 0) scale(0.001)`}>
               <path d={personPath(0, gh * 1000)} strokeOpacity="0.7" vectorEffect="non-scaling-stroke" />
             </g>
-            {/* width dimension */}
-            <g className="transition-opacity" stroke="var(--hd-navy)">
-              <path d={`M0,${wallTop - 0.05} L0,${dimY - 0.08} M${W},${wallTop - 0.05} L${W},${dimY - 0.08}`} strokeOpacity="0.5" vectorEffect="non-scaling-stroke" />
-              <path d={`M0,${dimY} L${W},${dimY} ${arrow(0, dimY, -1, 0, a)} ${arrow(W, dimY, 1, 0, a)}`} vectorEffect="non-scaling-stroke" />
-              {/* height dimension */}
-              <path d={`M${W + 0.05},${wallTop} L${dimX + 0.08},${wallTop}`} strokeOpacity="0.5" vectorEffect="non-scaling-stroke" />
-              <path d={`M${dimX},${wallTop} L${dimX},${gh} ${arrow(dimX, wallTop, 0, -1, a)} ${arrow(dimX, gh, 0, 1, a)}`} vectorEffect="non-scaling-stroke" />
-            </g>
           </g>
         </svg>
-
-        {/* dimension labels */}
-        <span
-          className="hd-display pointer-events-none absolute -translate-x-1/2 -translate-y-full bg-white px-1.5 pb-0.5 text-[clamp(11px,1vw,15px)]"
-          style={{ left: pctX(W / 2), top: pctY(dimY) }}
-        >
-          {fmt(W)} m
-        </span>
-        <span
-          className="hd-display pointer-events-none absolute -translate-y-1/2 bg-white px-1.5 text-[clamp(11px,1vw,15px)]"
-          style={{ left: pctX(dimX + 0.04), top: pctY(wallTop + H / 2) }}
-        >
-          {fmt(H)} m
-        </span>
-        <span className="t-cap mute pointer-events-none absolute -translate-x-1/2 pt-1.5" style={{ left: pctX(-gutM / 2), top: pctY(gh) }}>
-          1.75 m
-        </span>
 
         {/* Cabinet grid */}
         <div
@@ -299,6 +274,36 @@ export default function Planner() {
             />
           )}
         </div>
+        {/* Dimension lines drawn over the cabinets, like the hero sheet */}
+        <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`} aria-hidden>
+          <g fill="none" stroke="var(--hd-navy)" strokeWidth="1">
+            {/* width dimension */}
+            <g className="transition-opacity" stroke="var(--hd-navy)">
+              <path d={`M0,${wallTop - 0.05} L0,${dimY - 0.08} M${W},${wallTop - 0.05} L${W},${dimY - 0.08}`} strokeOpacity="0.5" vectorEffect="non-scaling-stroke" />
+              <path d={`M0,${dimY} L${W},${dimY} ${arrow(0, dimY, -1, 0, a)} ${arrow(W, dimY, 1, 0, a)}`} vectorEffect="non-scaling-stroke" />
+              {/* height dimension */}
+              <path d={`M${W + 0.05},${wallTop} L${dimX + 0.08},${wallTop}`} strokeOpacity="0.5" vectorEffect="non-scaling-stroke" />
+              <path d={`M${dimX},${wallTop} L${dimX},${gh} ${arrow(dimX, wallTop, 0, -1, a)} ${arrow(dimX, gh, 0, 1, a)}`} vectorEffect="non-scaling-stroke" />
+            </g>
+          </g>
+        </svg>
+        {/* dimension labels */}
+        <span
+          className="hd-display pointer-events-none absolute -translate-x-1/2 -translate-y-full whitespace-nowrap bg-white px-1.5 pb-0.5 text-[clamp(11px,1vw,15px)]"
+          style={{ left: pctX(W / 2), top: pctY(dimY) }}
+        >
+          {fmt(W)} m
+        </span>
+        <span
+          className={`hd-display pointer-events-none absolute -translate-y-1/2 whitespace-nowrap bg-white px-1.5 text-[clamp(11px,1vw,15px)] ${wide ? '' : '-translate-x-full'}`}
+          style={{ left: pctX(wide ? dimX + 0.04 : dimX - 0.03), top: pctY(wallTop + H / 2) }}
+        >
+          {fmt(H)} m
+        </span>
+        <span className="t-cap mute pointer-events-none absolute -translate-x-1/2 pt-1.5" style={{ left: pctX(-gutM / 2), top: pctY(gh) }}>
+          1.75 m
+        </span>
+
       </div>
       <p className="t-cap mute mt-3 flex flex-wrap justify-between gap-2">
         <span>Drag across the sheet, or use the controls below.</span>

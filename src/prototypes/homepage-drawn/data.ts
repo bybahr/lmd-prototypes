@@ -189,13 +189,14 @@ export type Project = {
   detail?: string
   photo: string
   ratio: string
+  position?: string
 }
 
 // Regional projects from leyardhk.com
 export const projects: Project[] = [
   { title: 'Museum lobby', place: 'Riyadh, KSA', year: '2025', detail: 'LN2.9 · 155 sqm', photo: 'riyadh-museum-lobby.jpg', ratio: '4 / 5' },
   { title: 'University campus', place: 'Riyadh, KSA', year: '2025', photo: 'riyadh-university.jpg', ratio: '1 / 1' },
-  { title: 'LA06S outdoor advertising', place: 'Bahrain', detail: 'P6.67 · 210 sqm', photo: 'bahrain-outdoor.jpg', ratio: '3 / 4' },
+  { title: 'LA06S outdoor advertising', place: 'Bahrain', detail: 'P6.67 · 210 sqm', photo: 'bahrain-outdoor.jpg', ratio: '16 / 10', position: '78% 40%' },
   { title: 'High-end conference room', place: 'Riyadh, KSA', year: '2025', photo: 'riyadh-conference-room.jpg', ratio: '16 / 10' },
   { title: 'Xpeng showroom', place: 'Dubai, UAE', photo: 'dubai-xpeng-showroom.jpg', ratio: '4 / 3' },
   { title: 'Sitco', place: 'Saudi Arabia', year: '2018', photo: 'sitco-saudi.jpg', ratio: '5 / 4' },
@@ -253,15 +254,15 @@ export const news: NewsItem[] = [
 ]
 
 export const logos = [
-  { name: 'Saudi Aramco', file: 'aramco.png' },
-  { name: 'FIFA', file: 'fifa.svg' },
-  { name: 'Microsoft', file: 'microsoft.svg' },
-  { name: 'Siemens', file: 'siemens.svg' },
-  { name: 'BMW', file: 'bmw.svg' },
-  { name: 'NASA', file: 'nasa.svg' },
-  { name: 'United Nations', file: 'unitednations.svg' },
-  { name: 'CNN', file: 'cnn.svg' },
-  { name: 'NBC', file: 'nbc.svg' },
-  { name: 'Sphere', file: 'sphere.svg' },
-  { name: 'Gucci', file: 'gucci.svg' },
+  { name: 'Saudi Aramco', file: 'aramco.png', h: 38 },
+  { name: 'FIFA', file: 'fifa.svg', h: 24 },
+  { name: 'Microsoft', file: 'microsoft.svg', h: 28 },
+  { name: 'Siemens', file: 'siemens.svg', h: 20 },
+  { name: 'BMW', file: 'bmw.svg', h: 48 },
+  { name: 'NASA', file: 'nasa.svg', h: 24 },
+  { name: 'United Nations', file: 'unitednations.svg', h: 48 },
+  { name: 'CNN', file: 'cnn.svg', h: 28 },
+  { name: 'NBC', file: 'nbc.svg', h: 36 },
+  { name: 'Sphere', file: 'sphere.svg', h: 30 },
+  { name: 'Gucci', file: 'gucci.svg', h: 46 },
 ]

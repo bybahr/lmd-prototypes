@@ -88,8 +88,8 @@ export default function Intro() {
 
       <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-x-8">
         <figure className="order-last lg:order-none lg:col-span-4" ref={slow}>
-          <Photo src={photo('sls-expo-2024.jpg')} alt="The Leyard Middle East team with visitors at SLS Expo" ratio="4 / 5" />
-          <figcaption className="t-cap mute mt-3">Our team at SLS Expo, Riyadh, 2024.</figcaption>
+          <Photo src={photo('integrate-me-2024-meeting.jpg')} alt="Meeting customers on the Leyard stand" ratio="4 / 5" />
+          <figcaption className="t-cap mute mt-3">Meeting customers on the Leyard stand, Integrate Middle East, Dubai, 2024.</figcaption>
         </figure>
         <div className="grid content-start gap-x-10 gap-y-12 sm:grid-cols-2 lg:col-span-7 lg:col-start-6 lg:pt-24">
           <Point i={1} />

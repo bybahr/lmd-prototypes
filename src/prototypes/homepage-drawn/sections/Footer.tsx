@@ -1,4 +1,4 @@
-import { Arrow, InView } from '../ui'
+import { Arrow, InView, Photo, img } from '../ui'
 
 const cols = [
   { h: 'Products', l: ['LED walls made in Saudi Arabia', 'Complete™ video walls', 'LED video walls', 'LCD video walls', 'Controllers and software'] },
@@ -9,8 +9,12 @@ const cols = [
 export default function Footer() {
   return (
     <footer id="contact" className="bg-white">
-      <div className="wrap border-t border-[var(--hd-line)] pb-10 pt-20 lg:pt-28">
-        <InView className="grid gap-12 lg:grid-cols-12">
+      <div className="wrap pb-10">
+        <figure>
+          <Photo src={img('saudi-new.jpg')} alt="Riyadh skyline at dusk" ratio="21 / 8" corner="tl" reveal={{ cols: 14, rows: 5 }} className="max-sm:!aspect-[4/3]" />
+          <figcaption className="t-cap mute mt-3">Riyadh, where our sales and service teams are based.</figcaption>
+        </figure>
+        <InView className="mt-16 grid gap-12 lg:mt-24 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="hd-display t-l rise">
               Talk to our team

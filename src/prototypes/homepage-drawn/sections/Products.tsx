@@ -49,8 +49,7 @@ export default function Products() {
 
       <div
         ref={rail}
-        className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-5 sm:px-10 lg:mt-16 lg:px-[5vw]"
-        style={{ scrollPaddingInline: 'var(--rail-pad, 20px)' }}
+        className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth scroll-px-5 px-5 sm:scroll-px-10 sm:px-10 lg:mt-16 lg:scroll-px-[5vw] lg:px-[5vw]"
       >
         {products.map((p, i) => (
           <a
