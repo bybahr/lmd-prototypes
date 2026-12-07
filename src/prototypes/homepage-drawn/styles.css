@@ -1,0 +1,497 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Mona+Sans:wght@400;500;600;700&display=swap');
+
+/* Venus Rising: the display face on leyardme.sa. Commercial font, licence to confirm. */
+@font-face {
+  font-family: 'Venus Rising';
+  src: url('/homepage-drawn/fonts/Venus-Rising-Rg.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Animatable radius for the scooped corner */
+@property --s {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0.1px;
+}
+
+@layer components {
+  /* Scoped to the hero-drawn prototype. Everything hangs off .hd */
+  .hd {
+    --hd-red: #af272f;
+    --hd-navy: #0f1b33; /* blue navy ink; the old #112228 read green */
+    --hd-paper: #ffffff;
+    --hd-mute: #5d6577;
+    --hd-line: rgb(15 27 51 / 0.14);
+    --hd-fog: #f3f4f6; /* light cool grey for product plates */
+    font-family: 'Mona Sans', system-ui, sans-serif;
+    background: var(--hd-paper);
+    color: var(--hd-navy);
+    -webkit-font-smoothing: antialiased;
+  }
+  .hd [dir='rtl'] {
+    font-family: 'IBM Plex Sans Arabic', 'Mona Sans', sans-serif;
+  }
+  .hd-display {
+    font-family: 'Venus Rising', 'Mona Sans', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0;
+  }
+  [dir='rtl'] .hd-display {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-stretch: normal;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  /* ---------- Hero ---------- */
+  .hd-hero {
+    position: relative;
+    height: 320vh;
+  }
+  .hd-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background: var(--hd-paper);
+  }
+  @media (max-width: 767px) {
+    .hd-hero {
+      height: 240vh;
+    }
+  }
+  .hd-hero[data-static='true'] {
+    height: auto;
+  }
+  .hd-hero[data-static='true'] .hd-pin {
+    position: relative;
+    min-height: 100svh;
+    height: auto;
+  }
+
+  /* Stage: SVG drawing and the lit wall share one coordinate box */
+  .hd-stage {
+    position: relative;
+    transform-origin: 60% 80%;
+    will-change: transform;
+  }
+  .hd-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .hd-svg .ln {
+    fill: none;
+    stroke: var(--hd-navy);
+    stroke-width: calc(var(--u, 6) * 1px);
+    stroke-linecap: square;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+  .hd-svg .ln-strong {
+    stroke-width: calc(var(--u, 6) * 1.75px);
+  }
+  .hd-svg .ln-thin {
+    stroke-width: calc(var(--u, 6) * 0.75px);
+    stroke-opacity: 0.55;
+  }
+  .hd-svg .ln-red {
+    stroke: var(--hd-red);
+    stroke-opacity: 1;
+  }
+  .hd-svg .lbl {
+    fill: var(--hd-navy);
+    font-family: 'Mona Sans', system-ui, sans-serif;
+    font-size: calc(var(--u, 6) * 12px);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    opacity: 0;
+    /* drafting practice: text masks the lines behind it */
+    paint-order: stroke;
+    stroke: var(--hd-paper);
+    stroke-width: calc(var(--u, 6) * 6px);
+    stroke-linejoin: round;
+  }
+  .hd-svg .lbl-lg {
+    font-size: calc(var(--u, 6) * 14px);
+    font-weight: 600;
+  }
+  .hd-svg .lbl-red {
+    fill: var(--hd-red);
+  }
+  @media (max-width: 767px) {
+    .hd-svg .hd-minor {
+      display: none;
+    }
+  }
+
+  /* Flat navy plane that rises behind the wall in the final phase */
+  .hd-plane {
+    position: absolute;
+    background: var(--hd-navy);
+    clip-path: inset(100% 0 0 0);
+  }
+
+  /* The wall: one video, 64 cabinet masks on top */
+  .hd-wall {
+    position: absolute;
+    background: #000;
+    overflow: hidden;
+  }
+  /* intro-video.mp4 is 832x464 with black bars baked in: picture runs rows 71-394.
+     Scale so the picture itself fills the 16:9 wall (crops the sides a little). */
+  .hd-wall video {
+    position: absolute;
+    top: -21.91%;
+    left: 50%;
+    height: 143.21%;
+    width: auto;
+    max-width: none;
+    transform: translateX(-50%);
+  }
+  .hd-tile {
+    position: absolute;
+    background: var(--hd-paper);
+  }
+  .hd-tile u {
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--hd-red);
+    opacity: 0;
+  }
+
+  /* Copy */
+  .hd-copy-stack {
+    display: grid;
+  }
+  .hd-copy-stack > * {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.45s ease,
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .hd-copy-stack > [data-on='false'] {
+    opacity: 0;
+    transform: translateY(0.3em);
+    pointer-events: none;
+  }
+  .hd-copy-stack > [data-on='true'] {
+    opacity: 1;
+    transform: none;
+  }
+  .hd-ctas {
+    transition:
+      opacity 0.5s ease,
+      transform 0.5s ease;
+  }
+  .hd-ctas[data-on='false'] {
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+  }
+
+  .hd-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 2px;
+    padding: 0.9rem 1.3rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+  .hd-btn-red {
+    background: var(--hd-red);
+    color: #fff;
+  }
+  .hd-btn-red:hover {
+    background: #8f1f26;
+  }
+  .hd-btn-line {
+    border: 1px solid var(--hd-navy);
+    color: var(--hd-navy);
+  }
+  .hd-btn-line:hover {
+    background: var(--hd-navy);
+    color: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hd-copy-stack > *,
+    .hd-ctas {
+      transition: none;
+    }
+  }
+}
+
+/* ================= Site (sections below the hero) ================= */
+@layer components {
+  .hd {
+    overflow-x: clip;
+  }
+  .hd ::selection {
+    background: var(--hd-red);
+    color: #fff;
+  }
+  .hd section[id] {
+    scroll-margin-top: 68px;
+  }
+
+  /* One type scale. Display = Venus Rising caps, everything else Mona Sans. */
+  .t-xl {
+    font-size: clamp(28px, 4.4vw, 72px);
+    line-height: 1.08;
+  }
+  .t-l {
+    font-size: clamp(24px, 3vw, 48px);
+    line-height: 1.12;
+  }
+  .t-m {
+    font-size: clamp(18px, 1.7vw, 26px);
+    line-height: 1.2;
+  }
+  .t-s {
+    font-size: clamp(15px, 1.1vw, 17px);
+    line-height: 1.25;
+  }
+  .t-lead {
+    font-size: clamp(17px, 1.35vw, 21px);
+    line-height: 1.5;
+  }
+  .t-body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .t-small {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .t-cap {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .wrap {
+    padding-inline: 20px;
+  }
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 40px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .wrap {
+      padding-inline: 5vw;
+    }
+  }
+  .mute {
+    color: var(--hd-mute);
+  }
+  .rule {
+    border-color: var(--hd-line);
+  }
+  .tag-confirm {
+    display: inline-block;
+    border: 1px dashed rgb(175 39 47 / 0.55);
+    color: var(--hd-red);
+    border-radius: 2px;
+    padding: 1px 6px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .lnk {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-weight: 600;
+    color: var(--hd-navy);
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+    transition: color 0.2s ease;
+  }
+  .lnk:hover {
+    color: var(--hd-red);
+  }
+  .lnk svg {
+    transition: transform 0.25s ease;
+  }
+  .lnk:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* ---------- The scooped corner ----------
+     One corner sinks inward as a concave quarter circle; it grows in when the element enters. */
+  .scoop {
+    --sx: 100%;
+    --sy: 0%;
+    --to: clamp(44px, 7vw, 120px);
+    -webkit-mask: radial-gradient(circle var(--s) at var(--sx) var(--sy), #0000 98%, #000 100%);
+    mask: radial-gradient(circle var(--s) at var(--sx) var(--sy), #0000 98%, #000 100%);
+    transition: --s 1.1s cubic-bezier(0.65, 0, 0.2, 1) 0.15s;
+  }
+  .scoop[data-c='tl'] {
+    --sx: 0%;
+    --sy: 0%;
+  }
+  .scoop[data-c='bl'] {
+    --sx: 0%;
+    --sy: 100%;
+  }
+  .scoop[data-c='br'] {
+    --sx: 100%;
+    --sy: 100%;
+  }
+  .scoop[data-sz='s'] {
+    --to: clamp(32px, 4vw, 64px);
+  }
+  [data-in='true'] .scoop,
+  .scoop[data-in='true'],
+  .scoop[data-on='true'] {
+    --s: var(--to);
+  }
+
+  /* ---------- Tile reveal: an image switches on cabinet by cabinet ---------- */
+  .tiles {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    pointer-events: none;
+  }
+  .tiles > i {
+    background: var(--hd-paper);
+    margin: -0.5px;
+    transition: opacity 0.18s linear;
+    transition-delay: var(--d);
+  }
+  [data-in='true'] > .tiles > i,
+  [data-in='true'] .tiles-go > i {
+    opacity: 0;
+  }
+
+  /* ---------- Line drawing on scroll ---------- */
+  .draw path,
+  .draw line,
+  .draw rect,
+  .draw circle,
+  .draw polyline,
+  .draw ellipse {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.3s cubic-bezier(0.55, 0, 0.25, 1);
+    transition-delay: var(--d, 0s);
+  }
+  [data-in='true'] .draw path,
+  [data-in='true'] .draw line,
+  [data-in='true'] .draw rect,
+  [data-in='true'] .draw circle,
+  [data-in='true'] .draw polyline,
+  [data-in='true'] .draw ellipse {
+    stroke-dashoffset: 0;
+  }
+  .draw .fill-in {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    transition-delay: var(--d, 0.9s);
+  }
+  [data-in='true'] .draw .fill-in {
+    opacity: 1;
+  }
+
+  /* Simple rise-in */
+  .rise {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--d, 0s);
+  }
+  [data-in='true'] .rise,
+  .rise[data-in='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Hairline that draws from the start edge */
+  .bar-draw {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s cubic-bezier(0.65, 0, 0.2, 1);
+    transition-delay: var(--d, 0s);
+  }
+  [data-in='true'] .bar-draw {
+    transform: none;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Product plates: drop the white photo background into the grey */
+  .plate {
+    background: var(--hd-fog);
+  }
+  .plate img {
+    mix-blend-mode: multiply;
+  }
+
+  /* Range input */
+  .hd input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 20px;
+    background: transparent;
+  }
+  .hd input[type='range']::-webkit-slider-runnable-track {
+    height: 1px;
+    background: var(--hd-navy);
+  }
+  .hd input[type='range']::-moz-range-track {
+    height: 1px;
+    background: var(--hd-navy);
+  }
+  .hd input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -6.5px;
+    background: var(--hd-red);
+    border-radius: 1px;
+  }
+  .hd input[type='range']::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    background: var(--hd-red);
+    border-radius: 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scoop,
+    .tiles > i,
+    .draw *,
+    .rise,
+    .bar-draw {
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Product plates: the corner sinks in on hover */
+  .group:hover .plate.scoop,
+  .group:focus-visible .plate.scoop {
+    --s: var(--to);
+  }
+}

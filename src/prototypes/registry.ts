@@ -21,4 +21,10 @@ export const prototypes: Prototype[] = [
     summary: 'A Leyard MGP Complete wall draws itself as a blueprint on scroll, then lights up cabinet by cabinet.',
     component: lazy(() => import('./hero-drawn/Page')),
   },
+  {
+    slug: 'homepage-drawn',
+    title: 'Homepage: hero B (drawn)',
+    summary: 'Full homepage on white under the "Drawn, then lit" hero: drawn planner, pinned industries, line-drawn services.',
+    component: lazy(() => import('./homepage-drawn/Page')),
+  },
 ]
