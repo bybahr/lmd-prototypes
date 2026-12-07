@@ -176,17 +176,17 @@ export const news: NewsItem[] = [
 ]
 
 export const logos = [
-  { file: 'aramco.png', name: 'Saudi Aramco', h: 34 },
-  { file: 'fifa.svg', name: 'FIFA', h: 24 },
-  { file: 'siemens.svg', name: 'Siemens', h: 18 },
-  { file: 'microsoft.svg', name: 'Microsoft', h: 26 },
-  { file: 'bmw.svg', name: 'BMW', h: 42 },
-  { file: 'nasa.svg', name: 'NASA', h: 22 },
-  { file: 'sphere.svg', name: 'Sphere', h: 32 },
-  { file: 'cnn.svg', name: 'CNN', h: 26 },
+  { file: 'aramco.png', name: 'Saudi Aramco', h: 30 },
+  { file: 'fifa.svg', name: 'FIFA', h: 62 },
+  { file: 'siemens.svg', name: 'Siemens', h: 86 },
+  { file: 'microsoft.svg', name: 'Microsoft', h: 22 },
+  { file: 'bmw.svg', name: 'BMW', h: 36 },
+  { file: 'nasa.svg', name: 'NASA', h: 72 },
+  { file: 'sphere.svg', name: 'Sphere', h: 26 },
+  { file: 'cnn.svg', name: 'CNN', h: 52 },
   { file: 'gucci.svg', name: 'Gucci', h: 34 },
-  { file: 'nbc.svg', name: 'NBC', h: 30 },
-  { file: 'unitednations.svg', name: 'United Nations', h: 38 },
+  { file: 'nbc.svg', name: 'NBC', h: 28 },
+  { file: 'unitednations.svg', name: 'United Nations', h: 36 },
 ]
 
 // Product name -> image, for the planner and industry links.

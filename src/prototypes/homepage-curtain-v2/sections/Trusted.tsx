@@ -30,8 +30,8 @@ export default function Trusted() {
         <img
           src={`/homepage-curtain-v2/logos/${l.file}`}
           alt={l.name}
-          style={{ height: l.h * (mobile ? 0.75 : 1) }}
-          className="w-auto max-w-[70%] object-contain opacity-80 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+          style={{ height: `${l.h}%`, width: '58%' }}
+          className="object-contain opacity-80 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
           loading="lazy"
         />
       </div>
@@ -39,7 +39,7 @@ export default function Trusted() {
   }
 
   return (
-    <section className="bg-[var(--hv-paper)] py-28 md:py-36" aria-labelledby="trust-h">
+    <section className="bg-[var(--hv-paper)] pb-28 pt-4 md:pb-36" aria-labelledby="trust-h">
       <div ref={ref} className="hv-wrap">
         {/* wide: the heading sits in the wall's missing corner */}
         <div className="relative hidden grid-cols-6 gap-[6px] lg:grid">

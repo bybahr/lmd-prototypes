@@ -34,7 +34,7 @@ export default function Products() {
   const [lead, ...rest] = products
 
   return (
-    <section id="products" className="bg-[var(--hv-paper)] pt-28 md:pt-40" aria-labelledby="products-h">
+    <section id="products" className="bg-[var(--hv-paper)] pb-28 pt-28 md:pb-36 md:pt-40" aria-labelledby="products-h">
       <div className="hv-wrap grid items-end gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-7">
           <h2 id="products-h" className="hv-display hv-t-xl">

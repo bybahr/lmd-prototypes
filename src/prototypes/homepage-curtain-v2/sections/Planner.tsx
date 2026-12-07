@@ -354,7 +354,7 @@ export default function Planner() {
               </li>
             ))}
           </ul>
-          <p className="hv-small mt-6 text-[var(--hv-mute)]">We send back a layout drawing and a price, usually within two working days. <Confirm>Response time to confirm</Confirm></p>
+          <p className="hv-small mt-6 text-[var(--hv-mute)]">We send back a layout drawing and a price.</p>
         </div>
       </div>
     </section>

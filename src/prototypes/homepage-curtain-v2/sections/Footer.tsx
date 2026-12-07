@@ -15,7 +15,7 @@ export default function Footer() {
       <div className="hv-wrap pb-10 pt-16 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 id="foot-h" className="hv-display hv-t-xl max-w-[12ch]">
+            <h2 id="foot-h" className="hv-display hv-t-l max-w-[16ch]">
               Plan your wall with us
             </h2>
             <div className="mt-10 flex flex-wrap items-center gap-4">

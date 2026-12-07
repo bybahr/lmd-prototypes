@@ -34,14 +34,13 @@ const facts = [
 const pictures = [
   { src: photo('jv-ceremony'), cap: 'Signing the joint venture between Leyard Group and Saudi Engineer Holding Group, February 2024', ratio: '4 / 3' },
   { src: img('saudi-new.jpg'), cap: 'Riyadh, home of Leyard Middle East', ratio: '4 / 5' },
-  { src: photo('integrate-me-2024-meeting'), cap: 'Our team with customers at Integrate Middle East 2024, Dubai', ratio: '1 / 1' },
+  { src: photo('integrate-me-2024-meeting'), cap: 'With customers at Integrate Middle East 2024, Dubai', ratio: '4 / 5' },
   {
     src: photo('leyard-manufacturing-base'),
     cap: 'A Leyard production base in China. Stand-in until we have photos of the Saudi facility.',
-    ratio: '4 / 3',
+    ratio: '3 / 2',
     standIn: true,
   },
-  { src: photo('sls-expo-2024'), cap: 'Talking displays with visitors at SLS Expo 2024, Riyadh', ratio: '5 / 4' },
 ]
 
 function JointVenture() {
@@ -70,7 +69,7 @@ export default function About({ heroDrop }: { heroDrop: number }) {
   // The photo column travels faster than the facts column.
   useProgress(colsRef, (p) => {
     if (!rightRef.current) return
-    rightRef.current.style.transform = wide && !reduced ? `translate3d(0, ${(0.5 - p) * 360}px, 0)` : ''
+    rightRef.current.style.transform = wide && !reduced ? `translate3d(0, ${(0.5 - p) * 260}px, 0)` : ''
   })
 
   return (
@@ -87,9 +86,9 @@ export default function About({ heroDrop }: { heroDrop: number }) {
         </p>
       </div>
 
-      <div ref={colsRef} className="hv-wrap mt-16 grid gap-12 pb-28 md:mt-24 lg:grid-cols-12 lg:gap-8 lg:pb-40">
+      <div ref={colsRef} className="hv-wrap mt-14 grid gap-12 pb-28 md:mt-20 lg:grid-cols-12 lg:gap-8 lg:pb-24">
         {/* facts */}
-        <div className="lg:col-span-5 lg:pt-24">
+        <div className="lg:col-span-5 lg:pt-10">
           <Rise>
             <p className="hv-lede max-w-[34ch] text-[var(--hv-mute)]">
               Leyard Middle East is a joint venture between Saudi Engineer Holding Group and Leyard, set up to produce LED displays in Saudi Arabia in support of Made in Saudi and Vision 2030.
@@ -113,18 +112,22 @@ export default function About({ heroDrop }: { heroDrop: number }) {
 
         {/* people and places: moves faster on wide screens */}
         <div className="lg:col-span-6 lg:col-start-7">
-          <div ref={rightRef} className="hv-noscroll -mx-[var(--hv-gut)] flex snap-x gap-4 overflow-x-auto px-[var(--hv-gut)] lg:mx-0 lg:block lg:space-y-20 lg:overflow-visible lg:px-0 will-change-transform">
+          <div
+            ref={rightRef}
+            className="hv-noscroll -mx-[var(--hv-gut)] flex snap-x gap-4 overflow-x-auto px-[var(--hv-gut)] will-change-transform lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-x-5 lg:gap-y-14 lg:overflow-visible lg:px-0"
+          >
             {pictures.map((p, i) => {
               const inner = <img src={p.src} alt="" className="h-full w-full object-cover" loading="lazy" />
-              const offset = wide ? (i % 2 ? 'lg:ml-[18%]' : 'lg:mr-[12%]') : ''
+              const span = i === 0 || i === 3 ? 'lg:col-span-2' : ''
+              const shift = i === 3 ? 'lg:ml-[14%]' : i === 2 ? 'lg:mt-24' : ''
               return (
-                <figure key={p.src} className={`w-[78vw] shrink-0 snap-start sm:w-[52vw] lg:w-auto ${offset}`}>
+                <figure key={p.src} className={`w-[78vw] shrink-0 snap-start sm:w-[52vw] lg:w-auto ${span} ${shift}`}>
                   {i === 0 ? (
                     <Scoop corner="tl" style={{ aspectRatio: p.ratio }} className="overflow-hidden">
                       {inner}
                     </Scoop>
                   ) : (
-                    <div className="overflow-hidden rounded-[2px]" style={{ aspectRatio: p.ratio }}>
+                    <div className="overflow-hidden" style={{ aspectRatio: wide ? p.ratio : '4 / 3' }}>
                       {inner}
                     </div>
                   )}

@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react'
+import { useLayoutEffect, type ComponentType } from 'react'
 import { Arrow, StepLine, useInView } from '../ui'
 import { BecomePartner, Configurator, DealRegistration, PartnerPortal, ServicePlans, SupportCase, Training, Warranty } from './illustrations'
 
@@ -26,6 +26,14 @@ const partners: Service[] = [
 
 function Item({ s, delay = 0 }: { s: Service; delay?: number }) {
   const [ref, inView] = useInView<HTMLDivElement>({ margin: '0px 0px -10% 0px' })
+  // Strokes draw in: measure each one and dash it to its own length.
+  useLayoutEffect(() => {
+    ref.current?.querySelectorAll<SVGGeometryElement>('[pathLength]').forEach((el) => {
+      el.removeAttribute('pathLength')
+      el.style.setProperty('--len', `${Math.ceil(el.getTotalLength()) + 1}`)
+      el.setAttribute('data-draw', '')
+    })
+  }, [ref])
   return (
     <div ref={ref} className={inView ? 'is-in' : ''} style={{ ['--d' as string]: `${delay}s` }}>
       <div className="mx-auto max-w-[300px] lg:max-w-none">

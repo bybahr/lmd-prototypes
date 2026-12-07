@@ -46,26 +46,46 @@ function CurtainPhoto({ src, alt }: { src: string; alt: string }) {
     line.current?.setAttribute('d', edge)
   })
 
-  // the drawing: hollow modules with ragged gaps, like the hero's wall
-  const p = Math.max(22, Math.min(40, W / 34))
-  const cols = Math.ceil(W / p)
-  const rows = Math.ceil(H / p)
-  const cells: { x: number; y: number }[] = []
-  for (let r = 0; r < rows; r++)
-    for (let c = 0; c < cols; c++) {
-      const edge = Math.min(r, c, rows - 1 - r, cols - 1 - c)
-      if (hash(r + 5, c + 9) < (edge < 1 ? 0.4 : 0.04)) continue
-      cells.push({ x: c * p, y: r * p })
-    }
+  // The drawing, traced over riyadh-museum-lobby.jpg (1400 x 690) and scaled the way
+  // the photo is (slice = object-cover): the three screen runs as LED modules, the
+  // pillars, the wall's frame, the ceiling and the floor line.
+  const segs = [
+    { x0: 4, x1: 396, y0: 207, y1: 472 },
+    { x0: 532, x1: 982, y0: 212, y1: 458 },
+    { x0: 1166, x1: 1372, y0: 215, y1: 434 },
+  ]
+  const P = 30
+  const mods: { x: number; y: number }[] = []
+  segs.forEach((g, gi) => {
+    const cols = Math.floor((g.x1 - g.x0) / P)
+    const rows = Math.floor((g.y1 - g.y0) / P)
+    const ox = g.x0 + ((g.x1 - g.x0) - cols * P) / 2
+    const oy = g.y0 + ((g.y1 - g.y0) - rows * P) / 2
+    for (let r = 0; r < rows; r++)
+      for (let c = 0; c < cols; c++) {
+        if (hash(r + gi * 31, c + 7) < 0.03) continue
+        mods.push({ x: ox + c * P, y: oy + r * P })
+      }
+  })
 
   return (
     <div ref={box} className="relative aspect-[16/10] w-full overflow-hidden md:aspect-[2/1]">
       <img src={src} alt={alt} className="absolute inset-0 h-full w-full object-cover" />
       <div ref={cover} className="absolute inset-0 bg-[var(--hv-paper)]" style={{ clipPath: reduced ? 'inset(0 0 100% 0)' : undefined }} aria-hidden>
-        <svg className="absolute inset-0 h-full w-full">
-          {cells.map((c, i) => (
-            <rect key={i} x={c.x + 1.5} y={c.y + 1.5} width={p - 4} height={p - 4} fill="none" stroke="var(--hv-navy)" strokeOpacity="0.32" strokeWidth="1" />
-          ))}
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1400 690" preserveAspectRatio="xMidYMid slice">
+          <g fill="none" stroke="var(--hv-navy)" strokeWidth="1" vectorEffect="non-scaling-stroke">
+            {mods.map((m, i) => (
+              <rect key={i} x={m.x + 2} y={m.y + 2} width={P - 4} height={P - 4} strokeOpacity="0.4" vectorEffect="non-scaling-stroke" />
+            ))}
+            {/* wall frame, ceiling, floor */}
+            <path d="M0 178 L1400 186 M0 506 L1400 476" vectorEffect="non-scaling-stroke" />
+            <path d="M0 150 L432 150 L432 162 L0 162 M1098 162 L1400 162 M1098 176 L1400 176" strokeOpacity="0.6" vectorEffect="non-scaling-stroke" />
+            {/* pillars, with their side faces */}
+            <path d="M400 112 L400 535 L508 532 L508 98 M508 98 L528 86 L528 515 L508 532 M400 112 L508 98" vectorEffect="non-scaling-stroke" />
+            <path d="M985 140 L1045 104 L1045 506 L985 488 Z M1045 104 L1162 104 L1162 506 L1045 506" vectorEffect="non-scaling-stroke" />
+            {/* floor */}
+            <path d="M0 540 L400 535 M528 515 L985 492 M1162 506 L1400 470" strokeOpacity="0.5" vectorEffect="non-scaling-stroke" />
+          </g>
         </svg>
       </div>
       {!reduced && (
@@ -103,7 +123,7 @@ export default function Projects() {
           <div className="mt-5 grid gap-4 md:grid-cols-12">
             <Caption {...lead} className="mt-0 md:col-span-6" />
             <p className="hv-small max-w-[52ch] text-[var(--hv-mute)] md:col-span-6">
-              A 155 square metre Leyard LN2.9 wall runs the length of the lobby, drawn first as a grid of cabinets and installed as one continuous picture.
+              A 155 square metre Leyard LN2.9 wall runs the length of the museum’s lobby, in three runs between the pillars.
             </p>
           </div>
         </figure>

@@ -8,14 +8,14 @@ import { Arrow, Confirm, photo, useInView } from '../ui'
 
 const items = [...news].reverse() // oldest first, left to right
 
-function Entry({ n, below }: { n: NewsItem; below?: boolean }) {
+function Entry({ n }: { n: NewsItem }) {
   return (
     <article className="group">
       <a href="#news" className="block">
         <div className="overflow-hidden">
           <img src={photo(n.photo)} alt="" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" loading="lazy" />
         </div>
-        <p className={`hv-small mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 ${below ? '' : ''}`}>
+        <p className="hv-small mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className={n.kind === 'Event' ? 'font-semibold text-[var(--hv-red)]' : 'font-semibold'}>{n.kind}</span>
           <span className="text-[var(--hv-mute)]">
             {n.date}
@@ -70,9 +70,14 @@ export default function News() {
                 </div>
               ))}
             </div>
-            <span className="hv-display absolute -top-1 left-0 -translate-y-full bg-white pr-3 text-[13px]" style={{ display: 'none' }}>
-              2024
-            </span>
+            {/* years: 2024 from the start, 2025 from the tick between the third and fourth item */}
+            <span className="hv-display absolute left-4 top-[calc(50%+10px)] text-[12px]">2024</span>
+            <div className="absolute inset-0 grid grid-cols-11 gap-x-6" aria-hidden>
+              <div className="relative" style={{ gridColumn: '6 / span 1', gridRow: 1 }}>
+                <span className="absolute left-1/2 top-1/2 h-6 w-px -translate-y-1/2 bg-[var(--hv-navy)]" />
+                <span className="hv-display absolute left-[calc(50%+10px)] top-[calc(50%+10px)] text-[12px]">2025</span>
+              </div>
+            </div>
           </div>
 
           <div className="grid grid-cols-11 gap-x-6">
@@ -80,16 +85,12 @@ export default function News() {
               k % 2 === 1 ? (
                 <div key={n.title} className="flex flex-col" style={{ gridColumn: `${1 + 2 * k} / span 3`, gridRow: 1 }}>
                   <div className="mb-6 h-10 w-px bg-[var(--hv-navy)]/40" />
-                  <Entry n={n} below />
+                  <Entry n={n} />
                 </div>
               ) : null,
             )}
           </div>
 
-          <div className="mt-4 flex justify-between text-[13px]">
-            <span className="hv-display">2024</span>
-            <span className="hv-display">2025</span>
-          </div>
         </div>
 
         {/* narrow: a vertical ruler */}

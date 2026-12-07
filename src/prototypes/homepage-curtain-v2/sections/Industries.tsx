@@ -69,7 +69,7 @@ export default function Industries() {
             <h2 id="ind-h" className="hv-small font-semibold text-[var(--hv-red)]">
               Industries we serve
             </h2>
-            <div className="relative mt-4 flex-1 lg:mt-auto">
+            <div className="relative mt-4 lg:mt-auto">
               <div key={cur.name} className="hv-ind-in">
                 <p className="hv-small tabular-nums text-[var(--hv-mute)]">
                   {String(i + 1).padStart(2, '0')} of {String(n).padStart(2, '0')}
