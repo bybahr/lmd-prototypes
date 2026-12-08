@@ -57,7 +57,7 @@ export function Intro({ lang }: { lang: Lang }) {
 
         <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:mt-24 lg:grid-cols-5">
           {intro.stats.map((s, k) => (
-            <div key={s.value} className="hkr-reveal border-t border-[var(--ink)] pt-5" style={{ transitionDelay: `${k * 70}ms` }}>
+            <div key={s.value} className="hkr-reveal border-t border-[var(--ink)] pt-5 last:col-span-2 sm:last:col-span-1" style={{ transitionDelay: `${k * 70}ms` }}>
               <dt className="hkr-display text-[26px] lg:text-[34px]" dir="ltr" style={{ textAlign: lang === 'ar' ? 'right' : 'left' }}>
                 {s.value}
               </dt>
@@ -92,9 +92,9 @@ function MadeInSaudi({ lang }: { lang: Lang }) {
           />
           <figcaption className="mt-3 text-[13px] text-[var(--mute)]">{madeInSaudi.caption[lang]}</figcaption>
         </figure>
-        <div className="lg:col-span-5 lg:pt-6">
+        <div className="lg:col-span-5">
           <img src="/hk-refined/saudi-made.svg" alt="Saudi Made" className="hkr-reveal h-16 w-16" />
-          <h3 className="hkr-reveal hkr-display mt-7 text-[22px] uppercase lg:text-[28px]">{madeInSaudi.title[lang]}</h3>
+          <h3 className="hkr-reveal hkr-display mt-6 text-[22px] uppercase lg:text-[28px]">{madeInSaudi.title[lang]}</h3>
           <p className="hkr-reveal mt-4 text-[17px] leading-relaxed text-[#2f3d42]">{madeInSaudi.lead[lang]}</p>
           <dl className="mt-8 border-t border-[var(--line)]">
             {madeInSaudi.facts.map((f) => (
@@ -170,7 +170,7 @@ export function FeaturedCases({ lang }: { lang: Lang }) {
             <a
               key={c.img}
               href="#"
-              className={`hkr-reveal hkr-zoom group block ${k === 0 ? 'lg:col-span-7' : 'lg:col-span-5 lg:mt-24'}`}
+              className={`hkr-reveal hkr-zoom group block ${k === 0 ? 'lg:col-span-7' : 'lg:col-span-5 lg:self-end'}`}
               style={{ transitionDelay: `${k * 100}ms` }}
             >
               <div className="overflow-hidden rounded-[4px]">
@@ -206,7 +206,7 @@ export function Products({ lang }: { lang: Lang }) {
                     src={p.img}
                     alt={p.name}
                     loading="lazy"
-                    className="aspect-square w-full object-contain p-5 mix-blend-multiply transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:-translate-y-1.5"
+                    className="aspect-[5/4] w-full object-contain p-4 mix-blend-multiply transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:-translate-y-1.5"
                   />
                 </div>
                 <p className="mt-4 text-[12.5px] text-[var(--mute)]">{p.family[lang]}</p>
@@ -241,7 +241,8 @@ export function CaseGrid({ lang }: { lang: Lang }) {
   const [more, setMore] = useState(false)
   const used = useMemo(() => [...new Set(cases.map((c) => c.cat))].sort((a, b) => a - b), [])
   const list = cases.filter((c) => (filter === 'all' ? true : filter === 'regional' ? c.regional : c.cat === filter))
-  const shown = more ? list : list.slice(0, 7)
+  const INITIAL = 6
+  const shown = more ? list : list.slice(0, INITIAL)
 
   const tabs: { key: typeof filter; label: string }[] = [
     { key: 'all', label: ui.all[lang] },
@@ -298,7 +299,7 @@ export function CaseGrid({ lang }: { lang: Lang }) {
           })}
         </ul>
 
-        {list.length > 7 && !more && (
+        {list.length > INITIAL && !more && (
           <div className="mt-12 flex justify-center">
             <button type="button" onClick={() => setMore(true)} className="h-11 rounded-[3px] border border-[var(--ink)] px-6 text-[14px] font-semibold hover:bg-[var(--ink)] hover:text-white">
               {lang === 'en' ? `Show all ${list.length} cases` : `عرض كل المشاريع (${list.length})`}
@@ -332,15 +333,17 @@ export function News({ lang }: { lang: Lang }) {
             </span>
           </div>
         </a>
-        <ul className="mt-14 grid gap-10 border-t border-[var(--line)] pt-10 md:grid-cols-3 md:gap-6">
+        <ul className="mt-12 grid gap-6 border-t border-[var(--line)] pt-8 md:mt-14 md:grid-cols-3 md:gap-6 md:pt-10">
           {rest.map((n, k) => (
             <li key={n.img} className="hkr-reveal" style={{ transitionDelay: `${k * 80}ms` }}>
-              <a href="#" className="hkr-zoom group block">
+              <a href="#" className="hkr-zoom group grid grid-cols-[112px_1fr] items-start gap-4 md:block">
                 <div className="overflow-hidden rounded-[4px]">
-                  <img src={n.img} alt="" loading="lazy" className="aspect-[3/2] w-full object-cover" />
+                  <img src={n.img} alt="" loading="lazy" className="aspect-square w-full object-cover md:aspect-[3/2]" />
                 </div>
-                <p className="mt-4 text-[13px] text-[var(--mute)]">{n.date[lang]}</p>
-                <h3 className="mt-1.5 text-[17px] font-semibold leading-snug group-hover:text-[var(--red)]">{n.title[lang]}</h3>
+                <div>
+                  <p className="text-[13px] text-[var(--mute)] md:mt-4">{n.date[lang]}</p>
+                  <h3 className="mt-1 text-[16px] font-semibold leading-snug group-hover:text-[var(--red)] md:mt-1.5 md:text-[17px]">{n.title[lang]}</h3>
+                </div>
               </a>
             </li>
           ))}

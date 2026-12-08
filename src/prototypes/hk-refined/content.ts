@@ -198,7 +198,7 @@ export const madeInSaudi = {
     { k: { en: 'Range', ar: 'المدى' }, v: { en: '0.9 to 3.9 mm pixel pitch, Full HD to 4K', ar: 'دقة بكسل من ٠٫٩ إلى ٣٫٩ مم، من Full HD إلى 4K' } },
     { k: { en: 'Warranty', ar: 'الضمان' }, v: { en: 'EverCare™ Lifetime Warranty on select series', ar: 'ضمان EverCare™ مدى الحياة لسلاسل مختارة' } },
   ],
-  cta: { en: 'LED walls made in Saudi Arabia', ar: 'شاشات LED مصنوعة في السعودية' },
+  cta: { en: 'Explore our Saudi-made LED walls', ar: 'استعرض شاشاتنا المصنوعة في السعودية' },
   caption: {
     en: 'Signing of the Leyard and Engineer Holding Group joint venture.',
     ar: 'توقيع المشروع المشترك بين ليارد ومجموعة المهندس القابضة.',
@@ -231,14 +231,14 @@ export type Case = { img: string; title: L; place: L; cat: number; year?: string
 // cat indexes caseCategories
 export const cases: Case[] = [
   { img: P + 'riyadh-museum-lobby.jpg', title: { en: 'Riyadh Museum Lobby', ar: 'ردهة متحف في الرياض' }, place: { en: 'Riyadh, KSA', ar: 'الرياض' }, cat: 5, year: '2025', regional: true },
-  { img: P + 'riyadh-university.jpg', title: { en: 'Leyard shines at a university in Riyadh', ar: 'ليارد في جامعة بالرياض' }, place: { en: 'Riyadh, KSA', ar: 'الرياض' }, cat: 0, year: '2025', regional: true },
-  { img: P + 'riyadh-conference-room.jpg', title: { en: 'High-end conference room in Riyadh', ar: 'قاعة اجتماعات فاخرة في الرياض' }, place: { en: 'Riyadh, KSA', ar: 'الرياض' }, cat: 0, year: '2025', regional: true },
-  { img: P + 'leap-2025.jpg', title: { en: 'P2.6 rental LED at LEAP 2025', ar: 'شاشات P2.6 في ليب ٢٠٢٥' }, place: { en: 'Riyadh, KSA', ar: 'الرياض' }, cat: 8, year: '2025', regional: true },
   { img: P + 'sitco-saudi.jpg', title: { en: 'Sitco in Saudi Arabia', ar: 'سيتكو في السعودية' }, place: { en: 'Saudi Arabia', ar: 'السعودية' }, cat: 0, year: '2018', regional: true },
   { img: P + 'adnoc-conference.jpg', title: { en: 'Abu Dhabi National Oil Company', ar: 'شركة بترول أبوظبي الوطنية' }, place: { en: 'Abu Dhabi, UAE', ar: 'أبوظبي' }, cat: 0, year: '2017', regional: true },
   { img: P + 'bahrain-outdoor.jpg', title: { en: 'LA06S advertising LED in Bahrain', ar: 'شاشات LA06S الإعلانية في البحرين' }, place: { en: 'Bahrain', ar: 'البحرين' }, cat: 6, regional: true },
   { img: P + 'dubai-xpeng-showroom.jpg', title: { en: 'Xpeng showroom in Dubai', ar: 'صالة عرض إكس بنغ في دبي' }, place: { en: 'Dubai, UAE', ar: 'دبي' }, cat: 3, regional: true },
   { img: P + 'dubai-airport.jpg', title: { en: 'Dubai International Airport', ar: 'مطار دبي الدولي' }, place: { en: 'Dubai, UAE', ar: 'دبي' }, cat: 4, regional: true },
+  { img: P + 'leap-2025.jpg', title: { en: 'P2.6 rental LED at LEAP 2025', ar: 'شاشات P2.6 في ليب ٢٠٢٥' }, place: { en: 'Riyadh, KSA', ar: 'الرياض' }, cat: 8, year: '2025', regional: true },
+  { img: P + 'riyadh-university.jpg', title: { en: 'Leyard shines at a university in Riyadh', ar: 'ليارد في جامعة بالرياض' }, place: { en: 'Riyadh, KSA', ar: 'الرياض' }, cat: 0, year: '2025', regional: true },
+  { img: P + 'riyadh-conference-room.jpg', title: { en: 'High-end conference room in Riyadh', ar: 'قاعة اجتماعات فاخرة في الرياض' }, place: { en: 'Riyadh, KSA', ar: 'الرياض' }, cat: 0, year: '2025', regional: true },
   { img: P + 'control-kaspii.jpg', title: { en: 'Bank control room', ar: 'غرفة تحكم مصرفية' }, place: { en: 'Leyard group project', ar: 'مشروع لمجموعة ليارد' }, cat: 1 },
   { img: P + 'broadcast-ntv.jpg', title: { en: 'News studio', ar: 'استوديو أخبار' }, place: { en: 'Leyard group project', ar: 'مشروع لمجموعة ليارد' }, cat: 2 },
   { img: P + 'beijing-2022.jpg', title: { en: 'Beijing 2022 Winter Olympics', ar: 'أولمبياد بكين الشتوي ٢٠٢٢' }, place: { en: 'Beijing, China', ar: 'بكين' }, cat: 7, year: '2022' },
@@ -289,7 +289,7 @@ export type News = { img: string; date: L; title: L; body?: L; pos?: string }
 
 export const news: News[] = [
   {
-    img: P + 'saudi-jv-signing.jpg',
+    img: P + 'jv-ceremony.jpg',
     date: { en: '1 February 2024', ar: '١ فبراير ٢٠٢٤' },
     title: {
       en: 'Leyard Group and Saudi Engineer Holding Group establish a joint venture',

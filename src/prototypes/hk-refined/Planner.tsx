@@ -305,7 +305,7 @@ export function Planner() {
                 <button
                   key={p}
                   onClick={() => setPick(p)}
-                  className={`flex-1 rounded-[3px] py-2 text-[14px] tabular-nums ${on ? 'bg-[var(--red)] text-white' : ok ? 'bg-[var(--soft)] text-[var(--ink)]' : 'text-[var(--ink)]/35 ring-1 ring-[var(--ink)]/10'}`}
+                  className={`flex-1 rounded-[3px] py-2 text-[14px] tabular-nums ${on ? 'bg-[var(--red)] text-white' : ok ? 'bg-[var(--soft)] text-[var(--ink)]' : 'text-[var(--ink)]/50 ring-1 ring-[var(--ink)]/12 hover:text-[var(--ink)]'}`}
                 >
                   {p}
                 </button>

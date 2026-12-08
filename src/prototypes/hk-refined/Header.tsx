@@ -238,7 +238,7 @@ function ProductsMega({ lang }: { lang: Lang }) {
       </div>
       <a href="#" className="hkr-zoom group col-span-3 block">
         <div className="overflow-hidden rounded-[4px] bg-[var(--soft)]">
-          <img src="/shared/leyardme/product-mgp-complete.webp" alt="" className="aspect-[7/5] w-full object-contain p-4" />
+          <img src="/shared/leyardme/product-mgp-complete.webp" alt="" className="aspect-[7/5] w-full object-contain p-4 mix-blend-multiply transition-transform duration-700 group-hover:scale-[1.03]" />
         </div>
         <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--red)] rtl:tracking-normal">
           {lang === 'en' ? 'Made in Saudi Arabia' : 'صُنع في السعودية'}

@@ -113,3 +113,9 @@
   .hkr-kb, .hkr-fadeup { animation: none; }
   .hkr-reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* polish: balanced headings, no widows in body copy, visible keyboard focus */
+.hkr h1, .hkr h2, .hkr h3 { text-wrap: balance; }
+.hkr p, .hkr dd { text-wrap: pretty; }
+.hkr :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 2px; }
+.hkr a, .hkr button { -webkit-tap-highlight-color: transparent; }
