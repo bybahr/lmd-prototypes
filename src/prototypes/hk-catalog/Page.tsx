@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState, type MouseEvent } from 'react'
 import './hk-catalog.css'
 import { Catalog } from './Catalog'
 import type { CategoryId } from './data'
@@ -15,8 +15,20 @@ export default function Page() {
     requestAnimationFrame(() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }, [])
 
+  useEffect(() => {
+    const prev = document.title
+    document.title = 'Leyard Middle East · LED walls made in Saudi Arabia'
+    return () => { document.title = prev }
+  }, [])
+
+  // Placeholder links ("#") stay put instead of jumping to the top of the page.
+  const holdPlaceholders = (e: MouseEvent) => {
+    const a = (e.target as HTMLElement).closest('a')
+    if (a && a.getAttribute('href') === '#') e.preventDefault()
+  }
+
   return (
-    <div className="hkc min-h-screen">
+    <div className="hkc min-h-screen" onClick={holdPlaceholders}>
       <Header onCategory={goTo} />
       <main>
         <Hero />

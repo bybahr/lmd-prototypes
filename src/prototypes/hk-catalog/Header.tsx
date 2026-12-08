@@ -214,7 +214,7 @@ function ProductsMega({ cat, setCat, pick }: { cat: CategoryId; setCat: (c: Cate
               <p className="mt-2.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--ink-3)]">{p.brand}</p>
               <p className="text-[14px] font-semibold">{p.name}</p>
               <p className="num text-[12.5px] text-[var(--ink-2)]">
-                {p.pitch ? `${p.pitch[0]}–${p.pitch[1]} mm pitch` : p.specValue}
+                {p.pitch ? `${p.pitch[0]}–${p.pitch[1]} mm pitch` : `${p.specLabel}: ${p.specValue}`}
               </p>
             </button>
           ))}

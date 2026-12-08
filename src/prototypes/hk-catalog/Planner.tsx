@@ -309,7 +309,7 @@ export function Planner() {
             ['Cabinets', `${c * rows}`, `${c} wide, ${rows} high`],
             ['Resolution', `${resX} × ${resY}`, quality],
             ['Diagonal', `${Math.round(diag)}"`, `${aspect} format`],
-            ['Area', `${fmt(W * H, 1)} sqm`, `${fmt(W)} × ${fmt(H)} m`],
+            ['Area', `${fmt(W * H, 1)} m²`, `${fmt(W)} × ${fmt(H)} m`],
           ].map(([l, v, s]) => (
             <div key={l} className="border-t border-[var(--line)] pt-3">
               <dt className="text-[13px] text-[var(--ink-3)]">{l}</dt>

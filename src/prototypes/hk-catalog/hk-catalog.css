@@ -29,6 +29,22 @@
   line-height: 1.08;
 }
 
+.hkc .display {
+  text-wrap: balance;
+}
+.hkc p {
+  text-wrap: pretty;
+}
+.hkc :focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.hkc a,
+.hkc button {
+  -webkit-tap-highlight-color: transparent;
+}
+
 .hkc .num {
   font-variant-numeric: tabular-nums;
 }

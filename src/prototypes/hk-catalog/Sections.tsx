@@ -30,7 +30,7 @@ export function Hero() {
     >
       <div className="mx-auto grid max-w-[1360px] gap-8 px-5 pt-8 pb-6 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:pt-10">
         {/* Persistent Saudi message: stays put while the landmark photos rotate */}
-        <div className="order-2 flex flex-col lg:order-1 lg:col-span-5 lg:pt-2">
+        <div className="flex flex-col lg:col-span-5 lg:pt-2">
           <div className="flex items-center gap-3">
             <img src={`${HK}/saudi-made.svg`} alt="Saudi Made" className="h-12 w-12 shrink-0" />
             <p className="text-[13px] leading-snug font-medium text-[var(--ink-2)]">
@@ -38,7 +38,7 @@ export function Hero() {
             </p>
           </div>
           <h1 className="display mt-6 text-[30px] sm:text-[40px] xl:text-[48px]">
-            LED walls, made in <span className="text-[var(--red)]">Saudi Arabia</span>
+            LED walls, made in <span className="whitespace-nowrap text-[var(--red)]">Saudi Arabia</span>
           </h1>
           <p className="mt-5 max-w-[46ch] text-[16.5px] leading-relaxed text-[var(--ink-2)]">
             Leyard Middle East builds LED video walls in its own Saudi facility and ships them to customers across the region.
@@ -54,7 +54,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative order-1 lg:order-2 lg:col-span-7">
+        <div className="relative lg:col-span-7">
           <div className="scoop-bl relative aspect-[4/3] overflow-hidden rounded-[4px] bg-[var(--mist)] sm:aspect-[16/10] lg:aspect-auto lg:h-[min(56vh,500px)]">
             {slides.map((sl, k) => (
               <img
@@ -72,7 +72,7 @@ export function Hero() {
               <span className="font-semibold">{s.title}</span>
               <span className="text-[var(--ink-3)]"> · {s.place}</span>
             </p>
-            <p className="num text-[13px] text-[var(--ink-2)]">{s.facts.map(([k, v]) => `${k} ${v}`).join(' · ')}</p>
+            <p className="num text-[13px] text-[var(--ink-2)]">{s.facts.map(([, v]) => v).join(' · ')}</p>
           </div>
         </div>
       </div>
@@ -81,7 +81,7 @@ export function Hero() {
       <div className="mx-auto max-w-[1360px] px-5 lg:px-10">
         <div className="grid grid-cols-4 gap-3 lg:gap-6">
           {slides.map((sl, k) => (
-            <button key={sl.title} onClick={() => setI(k)} className="group pb-2 text-left" aria-label={`Show ${sl.title}`} aria-current={k === i}>
+            <button key={sl.title} onClick={() => setI(k)} className="group py-3 text-left sm:pt-0 sm:pb-2" aria-label={`Show ${sl.title}`} aria-current={k === i}>
               <span className="relative block h-[2px] overflow-hidden bg-[var(--line)]">
                 {k === i && (
                   <span
@@ -132,7 +132,7 @@ export function Intro() {
           <p className="mt-4 text-[16.5px] leading-relaxed text-[var(--ink-2)]">
             Local production keeps pricing steady and lead times short. Selected series come with the Leyard Saudi Arabia EverCare™ Lifetime Warranty.
           </p>
-          <dl className="mt-8 grid grid-cols-2 border-t border-[var(--line)] lg:mt-auto">
+          <dl className="mt-10 grid grid-cols-2 border-t border-[var(--line)] lg:mt-auto lg:pt-0">
             {stats.map(([n, l], k) => (
               <div key={l} className={`border-b border-[var(--line)] py-4 ${k % 2 === 0 ? 'pr-4' : 'border-l pl-4'}`}>
                 <dt className="num text-[22px] font-semibold tracking-[-0.02em] sm:text-[26px]">{n}</dt>
@@ -197,18 +197,23 @@ export function Cases({ onCategory }: { onCategory: (c: CategoryId) => void }) {
 
         <h3 className="mt-14 text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-3)]">In the Gulf</h3>
         <div className="mt-5 grid gap-6 lg:grid-cols-12">
-          <a href="#" className="group lg:col-span-7">
+          <div className="lg:col-span-7">
             <div className="aspect-[16/10] overflow-hidden rounded-[4px] bg-[var(--mist)]">
-              <img src={big.img} alt={big.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+              <img src={big.img} alt={big.title} loading="lazy" className="h-full w-full object-cover" />
             </div>
-            <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+            <div className="mt-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
               <div>
                 <CaseMeta c={big} />
-                <p className="mt-1 text-[22px] font-semibold tracking-[-0.01em] group-hover:text-[var(--red)]">{big.title}</p>
+                <p className="mt-1 text-[22px] font-semibold tracking-[-0.01em]">{big.title}</p>
+                <p className="num mt-1 text-[14px] text-[var(--ink-2)]">{big.facts}</p>
               </div>
-              <p className="num text-[14px] font-semibold">{big.facts}</p>
+              {big.productTab && (
+                <button onClick={() => onCategory(big.productTab!)} className="pb-0.5 text-[13px] font-semibold text-[var(--red)] hover:underline">
+                  View {big.product} →
+                </button>
+              )}
             </div>
-          </a>
+          </div>
           <div className="grid content-start gap-6 lg:col-span-5">
             {rest.map((c) => (
               <div key={c.title} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-5">
@@ -227,17 +232,11 @@ export function Cases({ onCategory }: { onCategory: (c: CategoryId) => void }) {
                 </div>
               </div>
             ))}
-            {big.productTab && (
-              <button onClick={() => onCategory(big.productTab!)} className="flex items-center justify-between rounded-[3px] border border-[var(--line)] px-5 py-4 text-left text-[14px] hover:border-[var(--ink)]">
-                <span>Bahrain’s roadside screens run on the <strong>{big.product}</strong></span>
-                <span className="text-[var(--red)]">→</span>
-              </button>
-            )}
           </div>
         </div>
 
         <h3 className="mt-16 text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-3)]">Around the world</h3>
-        <div className="no-scrollbar -mx-5 mt-5 flex snap-x gap-5 overflow-x-auto px-5 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
+        <div className="no-scrollbar -mx-5 mt-5 flex snap-x scroll-px-5 gap-5 overflow-x-auto px-5 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
           {casesWorld.map((c) => (
             <a key={c.title} href="#" className="group w-[72vw] shrink-0 snap-start sm:w-[44vw] lg:w-auto">
               <div className="aspect-[4/3] overflow-hidden rounded-[4px] bg-[var(--mist)]">
@@ -308,23 +307,23 @@ export function News() {
         <h2 className="display text-[30px] sm:text-[40px] lg:text-[52px]">Latest news</h2>
         <div className="mt-12 grid gap-6 lg:grid-cols-12">
           <a href="#" className="group lg:col-span-6">
-            <div className="scoop-tr flex h-full flex-col rounded-[4px] bg-[var(--mist)] p-7 sm:p-10">
+            <div className="flex h-full flex-col rounded-[4px] bg-[var(--mist)] p-7 transition-colors group-hover:bg-[#eceeee] sm:p-10">
               <div className="flex items-center justify-between gap-4">
                 <p className="num text-[13px] text-[var(--ink-3)]">{lead.date}</p>
                 <img src={`${HK}/saudi-made.svg`} alt="Saudi Made" className="h-14 w-14" />
               </div>
               <p className="mt-10 max-w-[22ch] text-[28px] leading-tight font-semibold tracking-[-0.015em] group-hover:text-[var(--red)] sm:text-[34px]">{lead.title}</p>
               <p className="mt-5 max-w-[52ch] text-[16px] leading-relaxed text-[var(--ink-2)]">{lead.body}</p>
-              <p className="mt-auto pt-8 text-[13px] font-semibold text-[var(--red)]">Read more</p>
+              <p className="mt-auto pt-8 text-[13px] font-semibold text-[var(--red)]">Read more →</p>
             </div>
           </a>
           <div className="grid gap-6 sm:grid-cols-2 lg:col-span-6">
             {more.map((n) => (
-              <a key={n.title} href="#" className="flex flex-col rounded-[4px] border border-[var(--line)] p-6 hover:border-[var(--ink)]">
+              <a key={n.title} href="#" className="group flex flex-col rounded-[4px] border border-[var(--line)] p-6 transition-colors hover:border-[var(--ink)]">
                 <p className="num text-[13px] text-[var(--ink-3)]">{n.date}</p>
-                <p className="mt-6 text-[19px] leading-snug font-semibold">{n.title}</p>
+                <p className="mt-6 text-[19px] leading-snug font-semibold group-hover:text-[var(--red)]">{n.title}</p>
                 <p className="mt-3 text-[14px] leading-relaxed text-[var(--ink-2)]">{n.body}</p>
-                <p className="mt-auto pt-6 text-[13px] font-semibold text-[var(--red)]">Read more</p>
+                <p className="mt-auto pt-6 text-[13px] font-semibold text-[var(--red)]">Read more →</p>
               </a>
             ))}
             <a href="#" className="flex flex-col justify-between rounded-[4px] bg-[var(--red)] p-6 text-white hover:bg-[#93212a]">
@@ -469,7 +468,7 @@ function FooterCol({ title, children }: { title: string; children: ReactNode }) 
   return (
     <div>
       <p className="text-[13px] font-semibold">{title}</p>
-      <ul className="mt-4 grid gap-2.5 text-[14px] text-[var(--ink-2)]">{children}</ul>
+      <ul className="mt-4 grid gap-1 text-[14px] text-[var(--ink-2)] sm:gap-2.5 [&_a]:inline-block [&_a]:py-1 [&_button]:py-1 sm:[&_a]:py-0 sm:[&_button]:py-0">{children}</ul>
     </div>
   )
 }
