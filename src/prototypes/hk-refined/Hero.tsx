@@ -71,9 +71,9 @@ export function Hero({ lang }: { lang: Lang }) {
           </div>
 
           <div className="mt-8 flex items-center gap-4 border-t border-[var(--line)] pt-5">
-            <a href="#cases" key={i} className="hkr-fadeup group min-w-0 flex-1">
+            <a href={s.href ?? '#cases'} key={i} className="hkr-fadeup group min-w-0 flex-1">
               <p className="truncate text-[12.5px] text-[var(--mute)]">
-                {heroSaudi.showing[lang]} · {s.place[lang]}
+                {(s.kicker ?? heroSaudi.showing)[lang]} · {s.place[lang]}
               </p>
               <p className="mt-0.5 truncate text-[15px] font-semibold group-hover:text-[var(--red)]">
                 {s.title[lang]} <span className="font-normal text-[var(--mute)]" dir="auto">· {s.spec[lang]}</span>

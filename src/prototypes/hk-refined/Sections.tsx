@@ -396,7 +396,7 @@ export function Footer({ lang }: { lang: Lang }) {
             </div>
             <div className="hkr-reveal grid gap-8 sm:grid-cols-2 lg:col-span-6">
               <div className="overflow-hidden rounded-[4px] sm:col-span-2">
-                <img src="/shared/leyardme/saudi-new.jpg" alt={lang === 'en' ? 'Riyadh skyline' : 'أفق الرياض'} className="aspect-[21/9] w-full object-cover" style={scoop('bottom-end', 56)} />
+                <img src="/hk-refined/photos/integrate-me-2024-meeting.jpg" alt={lang === 'en' ? 'Our team meeting customers at Integrate Middle East 2024' : 'فريقنا مع العملاء في إنتغريت الشرق الأوسط ٢٠٢٤'} className="aspect-[21/9] w-full object-cover object-[50%_45%]" style={scoop('bottom-end', 56)} />
               </div>
               <div className="text-[14.5px] leading-relaxed">
                 <p className="font-semibold">{lang === 'en' ? 'Riyadh office' : 'مكتب الرياض'}</p>

@@ -103,9 +103,18 @@ export const nav = [
 
 /* ---------- Hero: landmark projects, regional first ---------- */
 
-export type Slide = { img: string; place: L; title: L; spec: L; pos?: string }
+export type Slide = { img: string; place: L; title: L; spec: L; pos?: string; kicker?: L; href?: string }
 
 export const slides: Slide[] = [
+  {
+    img: '/shared/leyardme/saudi-new.jpg',
+    kicker: { en: 'Our home', ar: 'موطننا' },
+    place: { en: 'Riyadh, Saudi Arabia', ar: 'الرياض، المملكة العربية السعودية' },
+    title: { en: 'Leyard Middle East', ar: 'ليارد الشرق الأوسط' },
+    spec: { en: 'Local sales and service', ar: 'مبيعات وخدمة محلية' },
+    pos: '50% 55%',
+    href: '#contact',
+  },
   {
     img: P + 'riyadh-museum-lobby.jpg',
     place: { en: 'Riyadh, Saudi Arabia', ar: 'الرياض، السعودية' },
