@@ -50,7 +50,7 @@ export default function Header() {
       <div className="border-b border-[var(--line)] text-[12.5px] text-[var(--mute)]">
         <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-between px-5 md:px-10">
           <p className="hidden sm:block">Leyard Middle East · LED walls made in Saudi Arabia</p>
-          <div className="flex w-full items-center justify-between gap-6 sm:w-auto sm:justify-end">
+          <div className="flex w-full items-center justify-end gap-6 sm:w-auto">
             <a href="mailto:sales@leyardme.sa" className="link-u hidden md:inline">
               Sales: sales@leyardme.sa
             </a>

@@ -18,17 +18,17 @@ export default function Footer() {
           <div className="mt-8 flex items-center gap-5">
             <img src="/hk-showcase/saudi-made.svg" alt="Saudi Made" className="h-16 w-auto" />
             <p className="max-w-[22ch] text-[13.5px] leading-snug">
-              LED walls made in Saudi Arabia, in support of Made in Saudi and Vision 2030.
+              LED walls produced in the Kingdom, in support of Vision 2030.
             </p>
           </div>
         </div>
         {cols.map((c) => (
           <div key={c.t} className="col-span-6 sm:col-span-3 lg:col-span-2">
             <p className="text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[var(--mute)]">{c.t}</p>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3">
               {c.l.map((x) => (
                 <li key={x}>
-                  <a href="#" className="link-u text-[14.5px]">
+                  <a href="#" className="inline-block py-1.5 text-[14.5px] transition-colors hover:text-[var(--red)]">
                     {x}
                   </a>
                 </li>

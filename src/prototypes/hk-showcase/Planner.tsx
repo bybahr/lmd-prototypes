@@ -341,7 +341,7 @@ export default function Planner() {
           ))}
         </div>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <a href="#contact" className="inline-flex items-center gap-2 rounded-[3px] bg-[var(--red)] px-5 py-3 font-medium text-white hover:bg-[#93202a]">
+          <a href="#contact" className="inline-flex h-12 items-center gap-3 rounded-[3px] bg-[var(--red)] px-6 text-[14.5px] font-medium text-white transition-colors hover:bg-[#93202a]">
             Get a quote for {fmt(W)} × {fmt(H)} m <Arrow />
           </a>
           <span className="text-[14px] text-[var(--mute)]">We send back a layout drawing and a price.</span>

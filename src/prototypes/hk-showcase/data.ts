@@ -192,8 +192,8 @@ export const industries: Industry[] = [
     line: 'Product first, screen second.',
     body: 'Fine-pitch LED and shop-window displays that make a product look its best, close up and from the street.',
     products: ['Planar DirectLight Pro', 'Leyard AT', 'Large format LCD'],
-    img: P + 'a-retail-hm.jpg',
-    caption: 'Retail flagship display',
+    img: P + 'a-retail-bmw.jpg',
+    caption: 'Car showroom LED wall',
   },
   {
     name: 'Museums & culture',

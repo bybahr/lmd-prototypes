@@ -12,7 +12,7 @@ export default function Factory() {
   const [ref, seen] = useInView<HTMLDivElement>(0.15)
   return (
     <section id="made-in-saudi" className="mx-auto max-w-[1440px] px-5 pt-24 md:px-10 md:pt-36">
-      <div ref={ref} className="grid grid-cols-12 gap-x-6 gap-y-12">
+      <div ref={ref} className="grid grid-cols-12 gap-x-6 gap-y-12 border-t border-[var(--line)] pt-16 md:pt-24">
         <div className="col-span-12 lg:col-span-7">
           <div className={`wipe scoop-bl relative aspect-[3/2] overflow-hidden [--r:72px] md:[--r:120px] ${seen ? 'on' : ''}`}>
             <img
@@ -22,11 +22,7 @@ export default function Factory() {
               loading="lazy"
             />
           </div>
-          <div className="mt-3 flex justify-end">
-            <p className="max-w-[52ch] text-right text-[13.5px] text-[var(--mute)]">
-              Leyard and Saudi Engineer Holding Group, at the signing of the joint venture.
-            </p>
-          </div>
+          <p className="mt-3 text-[13.5px] text-[var(--mute)]">Leyard and Saudi Engineer Holding Group at the joint venture signing.</p>
         </div>
 
         <div className="col-span-12 lg:col-span-5 lg:pl-8">

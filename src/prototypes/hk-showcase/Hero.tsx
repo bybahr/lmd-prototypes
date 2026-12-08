@@ -84,7 +84,7 @@ export default function Hero() {
       </div>
 
         {/* Counter sits inside the scooped corner */}
-        <div className="pointer-events-none absolute bottom-3 left-4 md:bottom-5 md:left-7">
+        <div className="pointer-events-none absolute bottom-3 left-5 md:bottom-5 md:left-10">
           <p className="display text-[26px] leading-none text-[var(--red)] md:text-[50px]">{String(i + 1).padStart(2, '0')}</p>
           <p className="mt-1.5 text-[12px] text-[var(--mute)] md:mt-2 md:text-[13px]">of {String(n).padStart(2, '0')}</p>
         </div>
@@ -117,13 +117,13 @@ export default function Hero() {
         </div>
 
         {/* Progress, grouped: regional first, then global landmarks */}
-        <div className="mt-10 flex items-end gap-4 md:mt-12">
+        <div className="mt-8 flex items-center gap-4 md:mt-12 md:items-end">
           <div className="flex min-w-0 flex-1 gap-2 md:gap-3">
             {heroSlides.map((sl, k) => (
               <button
                 key={sl.img}
                 onClick={() => go(k)}
-                className="group min-w-0 flex-1 text-left"
+                className="group min-w-0 flex-1 py-4 text-left md:py-0"
                 aria-label={`Show ${sl.title}`}
                 aria-current={k === i}
               >
@@ -197,25 +197,25 @@ function MadeInSaudi() {
     return () => window.clearTimeout(t)
   }, [])
   return (
-    <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-8 px-5 pb-8 pt-8 md:px-10 md:pb-12 md:pt-14">
-      <div className={`rise col-span-12 lg:col-span-8 ${on ? 'on' : ''}`}>
-        <h1 className="display text-[30px] leading-[1.08] sm:text-[40px] xl:text-[54px]">
-          LED walls,
-          <br />
-          made in <span className="text-[var(--red)]">Saudi Arabia.</span>
-        </h1>
-        <p className="mt-5 max-w-[48ch] text-[16.5px] leading-relaxed text-[var(--mute)]">
+    <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-6 px-5 pb-10 pt-10 md:px-10 md:pb-14 md:pt-16">
+      <h1 className={`rise display col-span-12 text-[30px] leading-[1.08] sm:text-[42px] lg:col-span-7 xl:text-[56px] ${on ? 'on' : ''}`}>
+        LED walls,
+        <br />
+        made in <span className="text-[var(--red)] lg:whitespace-nowrap">Saudi Arabia.</span>
+      </h1>
+      <div className={`rise col-span-12 self-end lg:col-span-4 lg:col-start-9 ${on ? 'on' : ''}`} style={{ transitionDelay: '120ms' }}>
+        <p className="max-w-[46ch] text-[16.5px] leading-relaxed text-[var(--mute)]">
           With our own production facility in the Kingdom, we make LED video walls for customers across the region, backed by Leyard's 30+
           years of display experience.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
           <a
             href="#made-in-saudi"
-            className="inline-flex h-11 items-center gap-3 rounded-[3px] bg-[var(--red)] px-5 text-[14.5px] font-medium text-white transition-colors hover:bg-[#93202a]"
+            className="inline-flex h-12 items-center gap-3 rounded-[3px] bg-[var(--red)] px-6 text-[14.5px] font-medium text-white transition-colors hover:bg-[#93202a]"
           >
             Our Saudi factory <Arrow />
           </a>
-          <a href="#projects" className="inline-flex items-center gap-2 text-[14.5px] font-medium">
+          <a href="#projects" className="inline-flex min-h-11 items-center gap-2 text-[14.5px] font-medium">
             <span className="link-u">See projects in the region</span> <Arrow />
           </a>
         </div>

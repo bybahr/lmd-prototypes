@@ -23,13 +23,13 @@ export default function Products() {
               role="tab"
               aria-selected={cat === c}
               onClick={() => setCat(c)}
-              className={`relative px-4 pb-4 pt-1 text-[14.5px] transition-colors ${
+              className={`relative px-4 pb-4 pt-1 text-[14.5px] transition-colors first:pl-0 ${
                 cat === c ? 'font-medium text-[var(--ink)]' : 'text-[var(--mute)] hover:text-[var(--ink)]'
               }`}
             >
               {c}
               <span
-                className={`absolute bottom-[-1px] left-4 right-4 h-[2px] bg-[var(--red)] transition-transform duration-300 ${
+                className={`absolute bottom-[-1px] left-4 right-4 h-[2px] [button:first-child>&]:left-0 bg-[var(--red)] transition-transform duration-300 ${
                   cat === c ? 'scale-x-100' : 'scale-x-0'
                 }`}
               />
@@ -40,22 +40,22 @@ export default function Products() {
 
       <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 xl:grid-cols-4">
         {cat === 'All' && (
-          <a href="#made-in-saudi" className="group col-span-2 flex flex-col md:col-span-2 xl:row-span-1">
-            <div className="scoop-tr relative flex-1 overflow-hidden bg-[var(--soft)] [--r:64px]">
+          <a href="#made-in-saudi" className="group col-span-2 flex flex-col">
+            <div className="scoop-tr relative aspect-[16/10] overflow-hidden rounded-[3px] bg-[var(--soft)] [--r:56px] md:aspect-[29/10]">
               <img
                 src="/hk-showcase/photos/leyard-manufacturing-base.jpg"
                 alt="A Leyard manufacturing base"
-                className="aspect-[16/10] h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 loading="lazy"
               />
             </div>
-            <div className="mt-4 flex items-start justify-between gap-4">
+            <div className="mt-5 flex items-start justify-between gap-4">
               <div>
                 <h3 className="display text-[18px] text-[var(--red)] md:text-[20px]">LED walls made in Saudi Arabia</h3>
-                <p className="mt-2 max-w-[48ch] text-[14.5px] text-[var(--mute)]">
-                  Produced in the Kingdom for steadier pricing and delivery within weeks. Photo shows a Leyard base in China, stand-in until
-                  the Saudi line can be photographed.
+                <p className="mt-2 max-w-[48ch] text-[14.5px] leading-snug text-[var(--mute)]">
+                  Produced in the Kingdom for steadier pricing and delivery within weeks.
                 </p>
+                <p className="mt-2 text-[12.5px] text-[var(--mute)]">Stand-in photo: a Leyard base in China, until the Saudi line is photographed.</p>
               </div>
               <Arrow className="mt-1 shrink-0 text-[var(--red)] transition-transform group-hover:translate-x-1" />
             </div>
@@ -71,7 +71,7 @@ export default function Products() {
                 loading="lazy"
               />
             </div>
-            <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--mute)]">{p.cat}</p>
+            <p className="mt-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--mute)]">{p.cat}</p>
             <h3 className="mt-1 text-[17px] font-semibold">{p.name}</h3>
             <p className="mt-1 text-[14.5px] leading-snug text-[var(--mute)]">{p.line}</p>
           </a>
