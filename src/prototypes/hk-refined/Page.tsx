@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Lang } from './content'
 import { Header } from './Header'
 import { Hero } from './Hero'
+import { Planner } from './Planner'
 import { CaseGrid, FeaturedCases, Footer, Intro, Milestone, News, Products } from './Sections'
 import './hk.css'
 
@@ -43,6 +44,7 @@ export default function Page() {
         <Milestone lang={lang} />
         <FeaturedCases lang={lang} />
         <Products lang={lang} />
+        <Planner />
         <CaseGrid lang={lang} />
         <News lang={lang} />
       </main>

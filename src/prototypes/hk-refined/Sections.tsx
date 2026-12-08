@@ -81,7 +81,7 @@ export function Intro({ lang }: { lang: Lang }) {
 function MadeInSaudi({ lang }: { lang: Lang }) {
   const rtl = lang === 'ar'
   return (
-    <div className="hkr-wrap mt-24 lg:mt-36">
+    <div id="made-in-saudi" className="hkr-wrap mt-24 scroll-mt-28 lg:mt-36">
       <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
         <figure className="hkr-reveal lg:col-span-7">
           <img

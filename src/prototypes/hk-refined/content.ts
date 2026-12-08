@@ -337,3 +337,18 @@ export const sectionTitles = {
     ar: 'تحدّث مع فريق المبيعات في الرياض بشأن مشروع أو عرض سعر أو زيارة لصالة العرض.',
   },
 }
+
+/* ---------- Persistent hero message: made in the Kingdom ---------- */
+
+export const heroSaudi = {
+  mark: { en: 'Made in Saudi Arabia', ar: 'صُنع في السعودية' },
+  vision: { en: 'Supporting Vision 2030', ar: 'دعماً لرؤية ٢٠٣٠' },
+  title: { en: 'LED walls, made in Saudi Arabia', ar: 'شاشات LED تُصنع في السعودية' },
+  body: {
+    en: 'We make LED video walls in our own production facility in the Kingdom, backed by local sales and service teams. Steady pricing, delivery within weeks.',
+    ar: 'نصنع جدران فيديو LED في منشأة الإنتاج الخاصة بنا داخل المملكة، بدعم من فرق مبيعات وخدمة محلية. أسعار مستقرة وتسليم خلال أسابيع.',
+  },
+  cta: { en: 'Contact sales', ar: 'تواصل مع المبيعات' },
+  more: { en: 'About our Saudi production', ar: 'عن إنتاجنا في السعودية' },
+  showing: { en: 'Project', ar: 'المشروع' },
+}

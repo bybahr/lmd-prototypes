@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { slides, ui, type Lang } from './content'
+import { heroSaudi, slides, ui, type Lang } from './content'
 import { Arrow } from './Header'
 
 const DUR = 6500
@@ -23,7 +23,7 @@ export function Hero({ lang }: { lang: Lang }) {
       onMouseLeave={() => setPaused(false)}
     >
       <div
-        className="relative aspect-[4/3] w-full overflow-hidden bg-[#0d1a1f] sm:aspect-[16/9] lg:aspect-auto lg:h-[calc(100svh-116px)] lg:max-h-[860px] lg:min-h-[560px]"
+        className="relative aspect-[4/3] w-full overflow-hidden bg-[#0d1a1f] sm:aspect-[16/9] lg:aspect-auto lg:h-[calc(100svh-116px)] lg:max-h-[860px] lg:min-h-[660px]"
         onPointerDown={(e) => (startX.current = e.clientX)}
         onPointerUp={(e) => {
           if (startX.current == null) return
@@ -47,21 +47,39 @@ export function Hero({ lang }: { lang: Lang }) {
         ))}
       </div>
 
-      {/* caption: a white block cut into the photo's lower corner, never text on the image */}
-      <div className="relative bg-white lg:absolute lg:bottom-0 lg:start-0 lg:z-[2] lg:w-[min(600px,46vw)]">
-        <div className="ps-5 pe-5 pt-6 pb-7 md:ps-10 md:pe-10 lg:pe-12 lg:pt-9 lg:pb-9 xl:ps-[max(56px,calc((100vw-1360px)/2+56px))]">
-          <div key={i} className="hkr-fadeup">
-            <p className="text-[13px] text-[var(--mute)]">{s.place[lang]}</p>
-            <h1 className="hkr-display mt-2.5 text-[20px] uppercase sm:text-[24px] lg:text-[26px]">{s.title[lang]}</h1>
-            <p className="mt-3 text-[14.5px] text-[var(--mute)]" dir="auto">{s.spec[lang]}</p>
+      {/* a white block cut into the photo's lower corner: the made-in-Saudi message stays put, the project caption changes per slide */}
+      <div className="relative bg-white lg:absolute lg:bottom-0 lg:start-0 lg:z-[2] lg:w-[min(640px,52vw)]">
+        <div className="ps-5 pe-5 pt-7 pb-7 md:ps-10 md:pe-10 lg:pe-12 lg:pt-10 lg:pb-8 xl:ps-[max(56px,calc((100vw-1360px)/2+56px))]">
+          <div className="flex items-center gap-3.5">
+            <img src="/hk-refined/saudi-made.svg" alt="Saudi Made" className="h-11 w-11 shrink-0" />
+            <p className="text-[13px] leading-snug">
+              <span className="block font-semibold text-[var(--red)]">{heroSaudi.mark[lang]}</span>
+              <span className="block text-[var(--mute)]">{heroSaudi.vision[lang]}</span>
+            </p>
+          </div>
+          <h1 className="hkr-display mt-6 text-[24px] uppercase sm:text-[30px] lg:text-[32px]">{heroSaudi.title[lang]}</h1>
+          <p className="mt-4 max-w-[500px] text-[15.5px] leading-relaxed text-[#2f3d42] lg:text-[16px]">{heroSaudi.body[lang]}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a href="#contact" className="inline-flex h-11 items-center gap-2.5 rounded-[3px] bg-[var(--red)] px-5 text-[14px] font-semibold text-white hover:bg-[#93212a]">
+              {heroSaudi.cta[lang]}
+              <Arrow />
+            </a>
+            <a href="#made-in-saudi" className="hkr-link">
+              <span className="hkr-rule" />
+              {heroSaudi.more[lang]}
+            </a>
           </div>
 
-          <div className="mt-7 flex items-center gap-6">
-            <a href="#cases" className="hkr-link">
-              <span className="hkr-rule" />
-              {ui.viewCase[lang]}
+          <div className="mt-8 flex items-center gap-4 border-t border-[var(--line)] pt-5">
+            <a href="#cases" key={i} className="hkr-fadeup group min-w-0 flex-1">
+              <p className="truncate text-[12.5px] text-[var(--mute)]">
+                {heroSaudi.showing[lang]} · {s.place[lang]}
+              </p>
+              <p className="mt-0.5 truncate text-[15px] font-semibold group-hover:text-[var(--red)]">
+                {s.title[lang]} <span className="font-normal text-[var(--mute)]" dir="auto">· {s.spec[lang]}</span>
+              </p>
             </a>
-            <div className="ms-auto flex items-center gap-1">
+            <div className="flex shrink-0 items-center gap-1">
               <button type="button" aria-label={ui.prev[lang]} onClick={() => go(-1)} className="grid h-10 w-10 place-items-center rounded-[3px] border border-[var(--line)] hover:border-[var(--ink)]">
                 <Arrow back />
               </button>
@@ -71,7 +89,7 @@ export function Hero({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          <div className="mt-6 flex gap-2" role="tablist">
+          <div className="mt-4 flex gap-2" role="tablist">
             {slides.map((sl, k) => (
               <button
                 key={sl.img}

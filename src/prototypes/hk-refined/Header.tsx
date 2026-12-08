@@ -88,12 +88,16 @@ export function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => vo
               <a href={`mailto:${contact.salesEmail}`} className="ms-1.5 hover:text-[var(--red)]">{contact.salesEmail}</a>
               <a href={`tel:${contact.salesPhone.replace(/\s/g, '')}`} className="ms-3 hover:text-[var(--red)]" dir="ltr">{contact.salesPhone}</a>
             </span>
-            <span>
+            <span className="hidden xl:inline">
               <span className="text-[var(--ink)]">{t(ui.afterSales)}</span>{' '}
               <a href={`mailto:${contact.supportEmail}`} className="ms-1.5 hover:text-[var(--red)]">{contact.supportEmail}</a>
             </span>
           </div>
           <div className="flex items-center gap-6">
+            <a href="#made-in-saudi" className="flex items-center gap-2 font-semibold text-[var(--red)] hover:underline">
+              <img src="/hk-refined/saudi-made.svg" alt="" className="h-5 w-5" />
+              {lang === 'en' ? 'LED walls made in Saudi Arabia' : 'شاشات LED تُصنع في السعودية'}
+            </a>
             <span>{t(ui.location)}</span>
             <LangToggle lang={lang} setLang={setLang} />
           </div>
