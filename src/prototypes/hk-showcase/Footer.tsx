@@ -15,7 +15,12 @@ export default function Footer() {
             Leyard Middle East is the Middle Eastern branch of Leyard Optoelectronics, a global leader in the design, manufacturing,
             distribution and servicing of digital displays, video walls and visualization solutions.
           </p>
-          <img src="/hk-showcase/saudi-made.svg" alt="Saudi Made" className="mt-8 h-16 w-auto" />
+          <div className="mt-8 flex items-center gap-5">
+            <img src="/hk-showcase/saudi-made.svg" alt="Saudi Made" className="h-16 w-auto" />
+            <p className="max-w-[22ch] text-[13.5px] leading-snug">
+              LED walls made in Saudi Arabia, in support of Made in Saudi and Vision 2030.
+            </p>
+          </div>
         </div>
         {cols.map((c) => (
           <div key={c.t} className="col-span-6 sm:col-span-3 lg:col-span-2">

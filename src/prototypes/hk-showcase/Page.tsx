@@ -7,6 +7,7 @@ import Showcase from './Showcase'
 import Industries from './Industries'
 import Products from './Products'
 import Factory from './Factory'
+import Planner from './Planner'
 import News from './News'
 import Contact from './Contact'
 import Footer from './Footer'
@@ -33,6 +34,7 @@ export default function Page() {
         <Showcase />
         <Industries />
         <Products />
+        <Planner />
         <Factory />
         <News />
         <Contact />

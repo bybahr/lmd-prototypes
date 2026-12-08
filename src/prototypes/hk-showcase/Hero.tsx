@@ -39,6 +39,8 @@ export default function Hero() {
   const regionalCount = heroSlides.filter((x) => x.group === 'Regional').length
 
   return (
+    <>
+    <MadeInSaudi />
     <section
       aria-roledescription="carousel"
       aria-label="Featured projects"
@@ -47,7 +49,7 @@ export default function Hero() {
     >
       <div className="relative">
       <div
-        className="scoop-bl relative h-[62vh] min-h-[380px] w-full overflow-hidden bg-[var(--ink)] md:h-[74vh] md:max-h-[820px] md:min-h-[520px] [--r:96px] md:[--r:164px]"
+        className="scoop-bl relative h-[52vh] min-h-[340px] w-full overflow-hidden bg-[var(--ink)] md:h-[70vh] md:max-h-[780px] md:min-h-[520px] [--r:96px] md:[--r:164px]"
         onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touch.current === null) return
@@ -98,7 +100,7 @@ export default function Hero() {
           </div>
           <div className="col-span-12 md:col-span-5">
             <Reveal delay={80}>
-              <h1 className="display text-[26px] md:text-[34px] xl:text-[40px]">{s.title}</h1>
+              <h2 className="display text-[24px] md:text-[32px] xl:text-[38px]">{s.title}</h2>
             </Reveal>
           </div>
           <div className="col-span-12 md:col-span-4">
@@ -170,6 +172,7 @@ export default function Hero() {
         </div>
       </div>
     </section>
+    </>
   )
 }
 
@@ -182,6 +185,60 @@ function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }
   return (
     <div className={`rise ${on ? 'on' : ''}`} style={{ transitionDelay: `${delay + 250}ms` }}>
       {children}
+    </div>
+  )
+}
+
+const saudiFacts = [
+  { t: 'Made in the Kingdom', d: 'Our own production facility in Saudi Arabia makes LED video walls for the region.' },
+  { t: 'Made in Saudi · Vision 2030', d: 'A joint venture with Saudi Engineer Holding Group, which holds 51%.' },
+  { t: 'Delivered within weeks', d: 'Producing locally keeps pricing steady and lead times short.' },
+  { t: 'Local sales and service', d: 'Every project is backed by our teams in Saudi Arabia.' },
+]
+
+/** Persistent statement above the project slider: the Saudi factory is the first thing people read. */
+function MadeInSaudi() {
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    const t = window.setTimeout(() => setOn(true), 60)
+    return () => window.clearTimeout(t)
+  }, [])
+  return (
+    <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-8 px-5 pb-8 pt-8 md:px-10 md:pb-12 md:pt-14">
+      <div className={`rise col-span-12 lg:col-span-6 ${on ? 'on' : ''}`}>
+        <h1 className="display text-[30px] leading-[1.08] sm:text-[40px] xl:text-[54px]">
+          LED walls,
+          <br />
+          made in <span className="text-[var(--red)]">Saudi Arabia.</span>
+        </h1>
+        <p className="mt-5 max-w-[48ch] text-[16.5px] leading-relaxed text-[var(--mute)]">
+          With our own production facility in the Kingdom, we make LED video walls for customers across the region, backed by Leyard's 30+
+          years of display experience.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <a
+            href="#made-in-saudi"
+            className="inline-flex h-11 items-center gap-3 rounded-[3px] bg-[var(--red)] px-5 text-[14.5px] font-medium text-white transition-colors hover:bg-[#93202a]"
+          >
+            Our Saudi factory <Arrow />
+          </a>
+          <a href="#projects" className="inline-flex items-center gap-2 text-[14.5px] font-medium">
+            <span className="link-u">See projects in the region</span> <Arrow />
+          </a>
+        </div>
+      </div>
+      <dl className="col-span-12 grid grid-cols-2 gap-x-5 gap-y-6 self-end lg:col-span-5 lg:col-start-8 lg:gap-x-8 lg:gap-y-8">
+        {saudiFacts.map((f, k) => (
+          <div
+            key={f.t}
+            className={`rise border-t pt-4 ${k === 0 ? 'border-[var(--red)]' : 'border-[var(--ink)]'} ${on ? 'on' : ''}`}
+            style={{ transitionDelay: `${150 + k * 80}ms` }}
+          >
+            <dt className="text-[15px] font-semibold leading-snug md:text-[16.5px]">{f.t}</dt>
+            <dd className="mt-1.5 text-[13.5px] leading-snug text-[var(--mute)] md:text-[14.5px]">{f.d}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   )
 }

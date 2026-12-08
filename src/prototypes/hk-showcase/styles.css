@@ -142,3 +142,7 @@
     transform: none;
   }
 }
+
+.hks input[type='range'] {
+  accent-color: #af272f;
+}
