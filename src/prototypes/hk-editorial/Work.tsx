@@ -75,7 +75,7 @@ export function Products() {
         <div className="grid grid-cols-12 gap-x-8">
           <h2 className="display col-span-12 text-[34px] sm:text-[56px] lg:text-[84px] xl:text-[104px]">Products</h2>
           <p className="col-span-12 mt-6 max-w-[44ch] text-[16px] leading-[1.6] text-[var(--mute)] lg:col-span-5 lg:col-start-5 lg:mt-8">
-            LED walls made at our factory in Saudi Arabia, alongside the wider Leyard and Planar range: MicroLED, fine pitch, LCD walls and all-in-one kits.
+            Leyard and Planar ranges for every room: MicroLED, fine pitch, LCD walls and all-in-one kits.
           </p>
         </div>
 

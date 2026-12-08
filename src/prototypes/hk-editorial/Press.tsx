@@ -130,7 +130,6 @@ export function Footer() {
             </p>
             <div className="mt-10 flex items-center gap-5">
               <img src="/hk-editorial/saudi-made.svg" alt="Saudi Made" className="h-20 w-20" />
-              <p className="max-w-[20ch] text-[13px] leading-snug text-[var(--mute)]">LED walls produced in the Kingdom of Saudi Arabia</p>
             </div>
           </div>
           {cols.map((c) => (

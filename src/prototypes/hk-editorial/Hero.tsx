@@ -6,10 +6,10 @@ const DURATION = 7000
 // The Saudi message stays put; only the landmark project below it rotates.
 // Facts from docs/CLIENT-BRIEF.md (leyardme.sa About + LED page, leyardhk.com JV news).
 const PILLARS = [
-  ['Our own factory', 'LED video walls built in the Kingdom'],
-  ['Made in Saudi', 'Joint venture with Saudi Engineer Holding Group'],
-  ['Vision 2030', 'Local production for the region'],
-  ['Local sales and service', 'Teams in Saudi Arabia on every project'],
+  ['Steady pricing', 'Local production keeps costs predictable'],
+  ['Delivery within weeks', 'Shipped from our own plant'],
+  ['Vision 2030', 'Supporting the Made in Saudi programme'],
+  ['Local sales and service', 'Teams on the ground for every project'],
 ]
 
 export default function Hero() {
@@ -33,8 +33,8 @@ export default function Hero() {
           <div className="col-span-12 flex items-start gap-5 sm:col-span-9 lg:col-span-6">
             <img src="/hk-editorial/saudi-made.svg" alt="Saudi Made" className="h-16 w-16 shrink-0 sm:h-20 sm:w-20" />
             <p className="max-w-[48ch] text-[17px] leading-[1.6] text-[var(--ink)]/85 lg:text-[19px]">
-              With our own production facility in Saudi Arabia, we make LED video walls in the Kingdom for customers across the region. By producing
-              locally we keep pricing steady and deliver within weeks.
+              Our own factory builds LED video walls for customers across the region, backed by Leyard’s 30 years of display
+              engineering.
             </p>
           </div>
           <div className="col-span-12 flex flex-wrap items-center gap-6 lg:col-span-5 lg:col-start-8 lg:justify-end lg:self-end">

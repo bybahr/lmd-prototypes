@@ -16,14 +16,14 @@ export type NavItem = {
 export const nav: NavItem[] = [
   {
     label: 'Products',
-    blurb: 'LED and LCD video walls, all-in-one displays and the software to run them. Many series are built at our plant in Saudi Arabia.',
+    blurb: 'LED and LCD video walls, all-in-one displays and the software to run them.',
     groups: [
       { heading: 'MicroLED', links: ['Planar DirectLight Pro', 'Planar DirectLight Slim', 'Planar Komodo'] },
       { heading: 'Fine pitch LED', links: ['Leyard TVF', 'Leyard AT', 'Leyard VHC', 'Leyard M135'] },
       { heading: 'All-in-one', links: ['Leyard MGP Complete', 'Leyard UC Complete', 'Complete video walls'] },
       { heading: 'More', links: ['Leyard NEV (large venues)', 'Leyard LN rental', 'Planar Clarity Matrix G3', 'Controllers & software', 'Infinity Cinema Wall'] },
     ],
-    feature: { img: S + 'product-mgp-complete.webp', title: 'LED walls made in Saudi Arabia', caption: '0.9 to 3.9 mm pixel pitch, Full HD to 4K' },
+    feature: { img: S + 'product-mgp-complete.webp', title: 'Leyard MGP Complete', caption: '108″ to 217″ all-in-one walls' },
   },
   {
     label: 'Case Studies',
@@ -57,7 +57,7 @@ export const nav: NavItem[] = [
   {
     label: 'About Us',
     blurb: 'Leyard Middle East is a joint venture of Saudi Engineer Holding Group and Leyard.',
-    groups: [{ heading: 'Company', links: ['About Leyard Middle East', 'Made in Saudi Arabia', 'Leyard Green', 'Careers', 'Contact us'] }],
+    groups: [{ heading: 'Company', links: ['About Leyard Middle East', 'Joint venture', 'Leyard Green', 'Careers', 'Contact us'] }],
     feature: { img: P + 'jv-ceremony.jpg', title: 'The joint venture', caption: 'Signed 2024' },
   },
   {
@@ -182,7 +182,7 @@ export const news: News[] = [
     date: '2024.02.01',
     title: 'Leyard Group and Saudi Engineer Holding Group establish joint venture to advance LED production in the Middle East',
     img: P + 'jv-ceremony.jpg',
-    dek: 'Saudi Engineer Holding Group holds 51% and Leyard Hong Kong 49%. The new company produces LED displays and LED lighting in the Kingdom, in support of Made in Saudi and Vision 2030.',
+    dek: 'The agreement signed in February 2024 that set up Leyard Middle East.',
   },
   { date: '2024.05.22', title: 'Explore Leyard’s LED tech at Integrate Middle East 2024', img: P + 'integrate-me-2024.jpg' },
   { date: '2024.05.09', title: 'Leyard showcases latest LED display tech at SLS Expo 2024', img: P + 'sls-expo-2024.jpg' },

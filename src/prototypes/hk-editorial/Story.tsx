@@ -7,8 +7,8 @@ export function Intro() {
       <div className="wrap">
         <p className="text-[13px] font-medium text-[var(--mute)]">About Leyard Middle East</p>
         <p className="mt-8 max-w-[24ch] text-[30px] font-light leading-[1.12] tracking-[-0.01em] sm:text-[44px] lg:text-[64px] xl:text-[76px]">
-          Leyard has made the world more visual since 1995. Now its LED walls are{' '}
-          <span className="font-normal underline decoration-[var(--red)] decoration-[3px] underline-offset-[0.14em]">made in the Kingdom.</span>
+          Leyard has made the world more visual since 1995, from{' '}
+          <span className="font-normal underline decoration-[var(--red)] decoration-[3px] underline-offset-[0.14em]">Olympic stadiums</span> to boardrooms.
         </p>
 
         <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-14 lg:mt-28 lg:gap-x-8">
@@ -16,14 +16,14 @@ export function Intro() {
             <div className="aspect-[4/5] overflow-hidden bg-[var(--soft)]">
               <img src={P + 'leyard-manufacturing-base.jpg'} alt="LED production line at a Leyard manufacturing base" className="h-full w-full object-cover" />
             </div>
-            <figcaption className="mt-3 text-[13px] text-[var(--mute)]">One of Leyard’s manufacturing bases in China. A photo of the Saudi plant is still to come from the client.</figcaption>
+            <figcaption className="mt-3 text-[13px] text-[var(--mute)]">A Leyard manufacturing base in China. Photo: leyardhk.com</figcaption>
           </figure>
 
           <div className="col-span-12 lg:col-span-6 lg:col-start-7 lg:pt-24">
             <p className="max-w-[46ch] text-[17px] leading-[1.65] text-[var(--ink)]/85">
               Leyard Middle East is the regional company of Leyard Optoelectronics, a global maker of LED displays, video walls and visualisation
-              systems, listed in Shenzhen since 2012. With our own production facility in Saudi Arabia, we make LED video walls in the Kingdom
-              for customers across the region, and every project is backed by local sales and service teams.
+              systems, listed in Shenzhen since 2012. The group’s screens have lit the Beijing Olympics, the German Bundestag and the FIFA World
+              Cup 2026 final at Estadio Azteca.
             </p>
 
             <dl className="mt-14 grid grid-cols-2 gap-x-6 sm:gap-x-10">
@@ -63,17 +63,14 @@ export function MadeInSaudi() {
 
           <div className="col-span-12 flex flex-col lg:col-span-5 lg:pl-4">
             <h2 className="display text-[30px] sm:text-[40px] xl:text-[48px]">
-              Made in
+              A Saudi
               <br />
-              Saudi Arabia
+              joint venture
             </h2>
             <p className="mt-7 max-w-[40ch] text-[17px] leading-[1.65] text-[var(--ink)]/85">
-              In 2024 Leyard and Saudi Engineer Holding Group set up Leyard Middle East to produce LED displays and LED lighting in the Kingdom,
-              in support of Made in Saudi and Vision 2030.
+              Leyard Middle East was founded in 2024 by Saudi Engineer Holding Group and Leyard. Its plant in the Kingdom produces LED displays
+              and LED lighting for the Gulf.
             </p>
-            <blockquote className="mt-8 border-l-2 border-[var(--red)] pl-5 text-[18px] leading-[1.5]">
-              By producing in the Kingdom, we keep pricing steady and deliver within weeks.
-            </blockquote>
           </div>
         </div>
 
@@ -97,7 +94,7 @@ export function MadeInSaudi() {
 
         <ul className="mt-16 grid gap-px overflow-hidden border-y border-[var(--line)] sm:grid-cols-3 lg:mt-20">
           {[
-            ['0.9 – 3.9 mm', 'Pixel pitch range of the locally made series'],
+            ['0.9 – 3.9 mm', 'Pixel pitch range'],
             ['Full HD to 4K', 'Resolutions across the range'],
             ['EverCare™', 'Lifetime warranty on select series'],
           ].map(([a, b]) => (
