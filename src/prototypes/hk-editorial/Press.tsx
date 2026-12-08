@@ -85,7 +85,7 @@ export function Contact() {
 
           <div className="col-span-12 grid gap-10 sm:col-span-6 lg:col-span-6 lg:col-start-7 lg:grid-cols-2">
             <div>
-              <p className="text-[13px] font-medium text-[var(--mute)]">Sales</p>
+              <p className="text-[13px] font-medium text-[var(--mute)]">Sales, Riyadh</p>
               <a href="mailto:sales@leyardme.sa" className="ulink mt-3 block text-[20px] font-medium sm:text-[22px]">
                 sales@leyardme.sa
               </a>

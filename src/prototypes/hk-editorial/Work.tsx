@@ -75,7 +75,7 @@ export function Products() {
         <div className="grid grid-cols-12 gap-x-8">
           <h2 className="display col-span-12 text-[34px] sm:text-[56px] lg:text-[84px] xl:text-[104px]">Products</h2>
           <p className="col-span-12 mt-6 max-w-[44ch] text-[16px] leading-[1.6] text-[var(--mute)] lg:col-span-5 lg:col-start-5 lg:mt-8">
-            Fifteen ranges from Leyard and Planar, from MicroLED to all-in-one meeting room walls.
+            LED walls made at our factory in Saudi Arabia, alongside the wider Leyard and Planar range: MicroLED, fine pitch, LCD walls and all-in-one kits.
           </p>
         </div>
 
@@ -111,11 +111,11 @@ export function Products() {
               <div className="flex h-full flex-col justify-between bg-[var(--soft)] p-6">
                 <p className="max-w-[26ch] text-[22px] font-medium leading-snug">Not sure which wall fits your space?</p>
                 <div className="flex flex-wrap gap-6 text-[14px] font-medium">
-                  <a href="#contact" className="ulink">
-                    Ask our Riyadh team →
+                  <a href="#planner" className="ulink">
+                    Plan your wall ↓
                   </a>
-                  <a href="#" className="ulink">
-                    Download brochures
+                  <a href="#contact" className="ulink">
+                    Ask our Riyadh team
                   </a>
                 </div>
               </div>

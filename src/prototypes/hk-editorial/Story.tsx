@@ -16,7 +16,7 @@ export function Intro() {
             <div className="aspect-[4/5] overflow-hidden bg-[var(--soft)]">
               <img src={P + 'leyard-manufacturing-base.jpg'} alt="LED production line at a Leyard manufacturing base" className="h-full w-full object-cover" />
             </div>
-            <figcaption className="mt-3 text-[13px] text-[var(--mute)]">A Leyard manufacturing base. Photo: leyardhk.com</figcaption>
+            <figcaption className="mt-3 text-[13px] text-[var(--mute)]">One of Leyard’s manufacturing bases in China. A photo of the Saudi plant is still to come from the client.</figcaption>
           </figure>
 
           <div className="col-span-12 lg:col-span-6 lg:col-start-7 lg:pt-24">
