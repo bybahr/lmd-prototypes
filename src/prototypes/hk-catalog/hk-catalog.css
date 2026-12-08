@@ -90,3 +90,7 @@
 @media (min-width: 1024px) {
   .hkc .hkc-rail { --gutter: max(40px, calc((100vw - 1360px) / 2 + 40px)); }
 }
+
+.hkc input[type="range"] {
+  accent-color: #af272f;
+}

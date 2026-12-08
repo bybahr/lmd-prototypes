@@ -26,39 +26,49 @@ export function Hero() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"
-      aria-label="Landmark projects"
+      aria-label="LED walls made in Saudi Arabia, with landmark projects"
     >
-      <div className="mx-auto grid max-w-[1360px] gap-8 px-5 pt-8 pb-6 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:pt-12">
-        <div className="order-2 flex flex-col lg:order-1 lg:col-span-5 lg:pt-4">
-          <p className="text-[13px] font-medium text-[var(--ink-3)]">
-            Landmark projects <span className="num ml-2 text-[var(--ink)]">{String(i + 1).padStart(2, '0')}</span>
-            <span className="num text-[var(--ink-3)]"> / {String(slides.length).padStart(2, '0')}</span>
-          </p>
-          <h1 key={s.title} className="display card-in mt-4 text-[28px] sm:text-[36px] xl:text-[44px]">
-            {s.title}
+      <div className="mx-auto grid max-w-[1360px] gap-8 px-5 pt-8 pb-6 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:pt-10">
+        {/* Persistent Saudi message: stays put while the landmark photos rotate */}
+        <div className="order-2 flex flex-col lg:order-1 lg:col-span-5 lg:pt-2">
+          <div className="flex items-center gap-3">
+            <img src={`${HK}/saudi-made.svg`} alt="Saudi Made" className="h-12 w-12 shrink-0" />
+            <p className="text-[13px] leading-snug font-medium text-[var(--ink-2)]">
+              Made in Saudi<br />Supporting Vision 2030
+            </p>
+          </div>
+          <h1 className="display mt-6 text-[30px] sm:text-[40px] xl:text-[48px]">
+            LED walls, made in <span className="text-[var(--red)]">Saudi Arabia</span>
           </h1>
-          <p className="mt-3 text-[15px] font-medium text-[var(--red)]">{s.place}</p>
-          <p key={s.detail} className="card-in mt-4 max-w-[44ch] text-[16px] leading-relaxed text-[var(--ink-2)]">{s.detail}</p>
-          <dl className="mt-7 grid max-w-[420px] grid-cols-2 border-t border-[var(--line)]">
-            {s.facts.map(([k, v]) => (
-              <div key={k} className="border-b border-[var(--line)] py-3 pr-4">
+          <p className="mt-5 max-w-[46ch] text-[16.5px] leading-relaxed text-[var(--ink-2)]">
+            With our own production facility in the Kingdom, Leyard Middle East makes LED video walls for customers across the region.
+            Every project is backed by our local sales and service teams in Saudi Arabia.
+          </p>
+          <dl className="mt-7 grid max-w-[460px] grid-cols-2 border-t border-[var(--line)]">
+            {[
+              ['Made in KSA', '0.9–3.9 mm pitch'],
+              ['Resolution', 'Full HD to 4K'],
+              ['Delivery', 'Within weeks'],
+              ['Sales & service', 'Riyadh, KSA'],
+            ].map(([k, v], n) => (
+              <div key={k} className={`border-b border-[var(--line)] py-3 ${n % 2 === 0 ? 'pr-4' : 'border-l pl-4'}`}>
                 <dt className="text-[12px] text-[var(--ink-3)]">{k}</dt>
                 <dd className="num mt-0.5 text-[16px] font-semibold">{v}</dd>
               </div>
             ))}
           </dl>
-          <div className="mt-7 flex flex-wrap items-center gap-3 lg:mt-auto lg:pb-2">
-            <a href="#cases" className="inline-flex h-11 items-center rounded-[3px] bg-[var(--red)] px-5 text-[14px] font-semibold text-white hover:bg-[#93212a]">
-              See the project
-            </a>
-            <a href="#products" className="inline-flex h-11 items-center rounded-[3px] border border-[var(--line-2)] px-5 text-[14px] font-semibold hover:border-[var(--ink)]">
+          <div className="flex flex-wrap items-center gap-3 pt-7 lg:mt-auto lg:pb-2">
+            <a href="#products" className="inline-flex h-11 items-center rounded-[3px] bg-[var(--red)] px-5 text-[14px] font-semibold text-white hover:bg-[#93212a]">
               Browse products
+            </a>
+            <a href="#made-in-ksa" className="inline-flex h-11 items-center rounded-[3px] border border-[var(--line-2)] px-5 text-[14px] font-semibold hover:border-[var(--ink)]">
+              Why local production
             </a>
           </div>
         </div>
 
         <div className="relative order-1 lg:order-2 lg:col-span-7">
-          <div className="scoop-bl relative aspect-[4/3] overflow-hidden rounded-[4px] bg-[var(--mist)] sm:aspect-[16/10] lg:aspect-auto lg:h-[min(60vh,540px)]">
+          <div className="scoop-bl relative aspect-[4/3] overflow-hidden rounded-[4px] bg-[var(--mist)] sm:aspect-[16/10] lg:aspect-auto lg:h-[min(56vh,500px)]">
             {slides.map((sl, k) => (
               <img
                 key={sl.img}
@@ -67,6 +77,15 @@ export function Hero() {
                 className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${k === i ? 'opacity-100' : 'opacity-0'}`}
               />
             ))}
+          </div>
+          {/* Caption for the current landmark project */}
+          <div key={s.title} className="card-in mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <p className="text-[15px]">
+              <span className="num mr-2 text-[12px] text-[var(--ink-3)]">{String(i + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}</span>
+              <span className="font-semibold">{s.title}</span>
+              <span className="text-[var(--ink-3)]"> · {s.place}</span>
+            </p>
+            <p className="num text-[13px] text-[var(--ink-2)]">{s.facts.map(([k, v]) => `${k} ${v}`).join(' · ')}</p>
           </div>
         </div>
       </div>
@@ -97,34 +116,34 @@ export function Hero() {
   )
 }
 
-/* ---------- Intro: real Saudi photo + company facts ---------- */
+/* ---------- Intro: the Saudi joint venture, real photo ---------- */
 
 export function Intro() {
   const stats: [string, string][] = [
+    ['51%', 'Saudi Engineer Holding Group'],
+    ['49%', 'Leyard Hong Kong'],
     ['1995', 'Leyard founded'],
-    ['2012', 'Listed in Shenzhen (300296)'],
-    ['0.9–3.9', 'mm pixel pitch made in KSA'],
-    ['51 / 49', 'Saudi EHG / Leyard joint venture'],
+    ['30+', 'years of display experience'],
   ]
   return (
     <section id="made-in-ksa" className="scroll-mt-[68px] bg-white pt-20 md:pt-28">
       <div className="mx-auto grid max-w-[1360px] gap-10 px-5 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-7">
           <figure>
-            <div className="scoop-tr aspect-[16/9] overflow-hidden rounded-[4px] bg-[var(--mist)]">
-              <img src={`${HK}/photos/sitco-saudi.jpg`} alt="Leyard LED wall in the Sitco boardroom, Saudi Arabia" className="h-full w-full object-cover" />
+            <div className="scoop-tr aspect-[3/2] overflow-hidden rounded-[4px] bg-[var(--mist)]">
+              <img src={`${HK}/photos/saudi-jv-signing.jpg`} alt="Leyard Group and Saudi Engineer Holding Group at the joint venture signing" className="h-full w-full object-cover" />
             </div>
-            <figcaption className="mt-3 text-[13px] text-[var(--ink-3)]">Sitco boardroom, Saudi Arabia, 2018</figcaption>
+            <figcaption className="mt-3 text-[13px] text-[var(--ink-3)]">Leyard Group and Saudi Engineer Holding Group form the joint venture, 2024</figcaption>
           </figure>
         </div>
         <div className="flex flex-col lg:col-span-5">
-          <h2 className="display text-[26px] sm:text-[32px] xl:text-[38px]">LED walls, made in the Kingdom</h2>
+          <h2 className="display text-[26px] sm:text-[32px] xl:text-[38px]">Made in Saudi, for Vision 2030</h2>
           <p className="mt-6 text-[16.5px] leading-relaxed text-[var(--ink-2)]">
-            Leyard Middle East is the Saudi arm of Leyard, a global display maker since 1995 and the parent of Planar.
-            With our own production facility in Saudi Arabia, we make LED video walls in the Kingdom for customers across the region.
+            Leyard Middle East is a joint venture between Saudi Engineer Holding Group and Leyard, a global display maker since 1995 and the parent of Planar.
+            It produces LED displays and LED lighting in the Kingdom, in support of Made in Saudi and Vision 2030.
           </p>
           <p className="mt-4 text-[16.5px] leading-relaxed text-[var(--ink-2)]">
-            Producing locally keeps pricing steady and delivery within weeks. Every project is backed by our sales and service teams in Riyadh.
+            By producing in the Kingdom, we keep pricing steady and deliver within weeks. Selected series come with the Leyard Saudi Arabia EverCare™ Lifetime Warranty.
           </p>
           <dl className="mt-8 grid grid-cols-2 border-t border-[var(--line)] lg:mt-auto">
             {stats.map(([n, l], k) => (
@@ -302,12 +321,15 @@ export function News() {
         <h2 className="display text-[30px] sm:text-[40px] lg:text-[52px]">Latest news</h2>
         <div className="mt-12 grid gap-6 lg:grid-cols-12">
           <a href="#" className="group lg:col-span-6">
-            <div className="aspect-[3/2] overflow-hidden rounded-[4px] bg-[var(--mist)]">
-              <img src={lead.img} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+            <div className="scoop-tr flex h-full flex-col rounded-[4px] bg-[var(--mist)] p-7 sm:p-10">
+              <div className="flex items-center justify-between gap-4">
+                <p className="num text-[13px] text-[var(--ink-3)]">{lead.date}</p>
+                <img src={`${HK}/saudi-made.svg`} alt="Saudi Made" className="h-14 w-14" />
+              </div>
+              <p className="mt-10 max-w-[22ch] text-[28px] leading-tight font-semibold tracking-[-0.015em] group-hover:text-[var(--red)] sm:text-[34px]">{lead.title}</p>
+              <p className="mt-5 max-w-[52ch] text-[16px] leading-relaxed text-[var(--ink-2)]">{lead.body}</p>
+              <p className="mt-auto pt-8 text-[13px] font-semibold text-[var(--red)]">Read more</p>
             </div>
-            <p className="num mt-5 text-[13px] text-[var(--ink-3)]">{lead.date}</p>
-            <p className="mt-1 max-w-[30ch] text-[24px] leading-tight font-semibold tracking-[-0.01em] group-hover:text-[var(--red)]">{lead.title}</p>
-            <p className="mt-3 max-w-[56ch] text-[15px] leading-relaxed text-[var(--ink-2)]">{lead.body}</p>
           </a>
           <div className="grid gap-6 sm:grid-cols-2 lg:col-span-6">
             {more.map((n) => (

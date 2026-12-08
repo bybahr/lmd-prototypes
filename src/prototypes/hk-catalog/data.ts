@@ -212,6 +212,11 @@ export const casesGulf: Case[] = [
     place: 'Riyadh, Saudi Arabia', industry: 'Events', img: `${HK}/photos/leap-2025.jpg`,
     product: 'Rental LED', productTab: 'rental', facts: 'P2.6 rental LED',
   },
+  {
+    title: 'Sitco boardroom',
+    place: 'Saudi Arabia', industry: 'Conference', img: `${HK}/photos/sitco-saudi.jpg`,
+    facts: '2018',
+  },
 ]
 
 export const casesWorld: Case[] = [

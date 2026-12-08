@@ -3,6 +3,7 @@ import './hk-catalog.css'
 import { Catalog } from './Catalog'
 import type { CategoryId } from './data'
 import { Header } from './Header'
+import { Planner } from './Planner'
 import { Cases, Contact, Footer, Hero, Intro, Milestone, News, Solutions } from './Sections'
 
 export default function Page() {
@@ -21,6 +22,7 @@ export default function Page() {
         <Hero />
         <Intro />
         <Catalog tab={tab} setTab={setTab} />
+        <Planner />
         <Milestone onCategory={goTo} />
         <Cases onCategory={goTo} />
         <Solutions />
