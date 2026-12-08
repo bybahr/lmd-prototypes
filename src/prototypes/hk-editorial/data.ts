@@ -76,10 +76,25 @@ export type Slide = {
   spec: string
   line: string
   pos?: string
+  kicker?: string
+  specLabel?: string
+  cta?: { label: string; href: string }
 }
 
 // Hero: regional landmark projects (as listed on leyardhk.com).
 export const slides: Slide[] = [
+  {
+    img: S + 'saudi-new.jpg',
+    title: 'Riyadh',
+    place: 'Riyadh, Saudi Arabia',
+    year: '',
+    spec: 'Um Al Hamam Al Gharbi, Riyadh 12329',
+    specLabel: 'Office',
+    kicker: 'Our home base',
+    line: 'Our local sales and service teams are based in Riyadh, close to the projects they support.',
+    pos: '50% 62%',
+    cta: { label: 'Contact the Riyadh team →', href: '#contact' },
+  },
   {
     img: P + 'riyadh-museum-lobby.jpg',
     title: 'Riyadh Museum Lobby',
@@ -186,5 +201,5 @@ export const news: News[] = [
   },
   { date: '2024.05.22', title: 'Explore Leyard’s LED tech at Integrate Middle East 2024', img: P + 'integrate-me-2024.jpg' },
   { date: '2024.05.09', title: 'Leyard showcases latest LED display tech at SLS Expo 2024', img: P + 'sls-expo-2024.jpg' },
-  { date: '2023.12.12', title: 'Leyard and Riyadh forge ahead to seize new cooperation opportunities', img: S + 'saudi-new.jpg' },
+  { date: '2023.12.12', title: 'Leyard and Riyadh forge ahead to seize new cooperation opportunities', img: P + 'riyadh-cooperation-2023.jpg' },
 ]
