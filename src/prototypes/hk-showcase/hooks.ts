@@ -23,8 +23,28 @@ export function useInView<T extends Element>(threshold = 0.15): [RefObject<T | n
   return [ref, seen]
 }
 
-/** Progress (0..1) of scrolling through a tall element whose child is sticky. */
-export function useScrollProgress<T extends HTMLElement>(): [RefObject<T | null>, number] {
+/** Load and decode images up front so swaps never wait on the network or decoder. */
+export function usePreload(srcs: string[]) {
+  useEffect(() => {
+    const keep = srcs.map((src) => {
+      const img = new Image()
+      img.decoding = 'async'
+      img.src = src
+      img.decode?.().catch(() => {})
+      return img
+    })
+    return () => {
+      keep.length = 0
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [srcs.join('|')])
+}
+
+/**
+ * Progress (0..1) through a tall element whose child is sticky at `offset` px from the top.
+ * 0 when the pin engages (element top reaches `offset`), 1 when it releases.
+ */
+export function useScrollProgress<T extends HTMLElement>(offset = 0): [RefObject<T | null>, number] {
   const ref = useRef<T>(null)
   const [p, setP] = useState(0)
   useEffect(() => {
@@ -34,8 +54,8 @@ export function useScrollProgress<T extends HTMLElement>(): [RefObject<T | null>
       const el = ref.current
       if (!el) return
       const r = el.getBoundingClientRect()
-      const total = r.height - window.innerHeight
-      const v = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0
+      const total = r.height - (window.innerHeight - offset)
+      const v = total > 0 ? Math.min(1, Math.max(0, (offset - r.top) / total)) : 0
       setP(v)
     }
     const onScroll = () => {
@@ -49,6 +69,6 @@ export function useScrollProgress<T extends HTMLElement>(): [RefObject<T | null>
       window.removeEventListener('resize', onScroll)
       if (raf) cancelAnimationFrame(raf)
     }
-  }, [])
+  }, [offset])
   return [ref, p]
 }

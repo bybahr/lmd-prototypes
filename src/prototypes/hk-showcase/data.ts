@@ -5,7 +5,7 @@ const P = '/hk-showcase/photos/'
 const S = '/shared/leyardme/'
 
 export type Slide = {
-  group: 'Regional' | 'Global landmark'
+  group: 'Kingdom' | 'Regional' | 'Global landmark'
   place: string
   sector: string
   title: string
@@ -13,9 +13,23 @@ export type Slide = {
   spec: string
   img: string
   short: string
+  cta?: { label: string; href: string }
+  pos?: string
 }
 
 export const heroSlides: Slide[] = [
+  {
+    group: 'Kingdom',
+    place: 'Riyadh, Saudi Arabia',
+    sector: 'Home of Leyard Middle East',
+    title: 'Riyadh',
+    body: 'Leyard Middle East makes LED video walls in Saudi Arabia for customers across the region, with local sales and service teams behind every project.',
+    spec: 'Made in Saudi · Vision 2030',
+    img: S + 'saudi-new.jpg',
+    short: 'Riyadh',
+    cta: { label: 'Our Saudi factory', href: '#made-in-saudi' },
+    pos: '50% 38%',
+  },
   {
     group: 'Regional',
     place: 'Riyadh, Saudi Arabia',

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { globalProjects, regionalProjects } from './data'
 import type { Project } from './data'
 import { Arrow } from './Header'
+import { usePreload } from './hooks'
 
 type Entry = Project & { chapter: 0 | 1; idx: number; of: number }
 
@@ -16,17 +17,32 @@ export default function Showcase() {
   const [active, setActive] = useState(0)
   const refs = useRef<(HTMLElement | null)[]>([])
 
+  usePreload(entries.map((e) => e.img))
+
+  // Active caption = the last one whose top has crossed the middle of the viewport.
+  // Read on every animation frame while scrolling, so the photo follows the text exactly.
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (list) => {
-        list.forEach((e) => {
-          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i))
-        })
-      },
-      { rootMargin: '-48% 0px -48% 0px' },
-    )
-    refs.current.forEach((el) => el && io.observe(el))
-    return () => io.disconnect()
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const line = window.innerHeight * 0.5
+      let k = 0
+      refs.current.forEach((el, idx) => {
+        if (el && el.getBoundingClientRect().top <= line) k = idx
+      })
+      setActive(k)
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
   }, [])
 
   const a = entries[active]
@@ -51,8 +67,13 @@ export default function Showcase() {
           <div className="sticky top-[96px] flex h-[calc(100vh-128px)] max-h-[780px] flex-col">
             <div className="scoop-tr relative min-h-0 flex-1 overflow-hidden bg-[var(--soft)] [--r:96px]">
               {entries.map((e, k) => (
-                <div key={e.img + k} className={`wipe absolute inset-0 ${k <= active ? 'on' : ''}`} style={{ zIndex: k }}>
-                  <img src={e.img} alt={`${e.title}, ${e.place}`} className="h-full w-full object-cover" loading="lazy" />
+                <div
+                  key={e.img + k}
+                  className="absolute inset-0"
+                  style={{ opacity: k === active ? 1 : 0, zIndex: k === active ? 1 : 0 }}
+                  aria-hidden={k !== active}
+                >
+                  <img src={e.img} alt={`${e.title}, ${e.place}`} className="h-full w-full object-cover" decoding="async" />
                 </div>
               ))}
             </div>
@@ -61,7 +82,7 @@ export default function Showcase() {
                 const list = ci === 0 ? regionalProjects : globalProjects
                 const on = a.chapter === ci
                 return (
-                  <div key={c} className={`flex items-center gap-3 transition-opacity duration-500 ${on ? 'opacity-100' : 'opacity-40'}`}>
+                  <div key={c} className={`flex items-center gap-3 transition-opacity duration-150 ${on ? 'opacity-100' : 'opacity-40'}`}>
                     <span className={`text-[13px] font-semibold uppercase tracking-[0.08em] ${on && ci === 0 ? 'text-[var(--red)]' : ''}`}>
                       {c}
                     </span>
@@ -69,7 +90,7 @@ export default function Showcase() {
                       {list.map((_, k) => (
                         <span
                           key={k}
-                          className={`h-[3px] w-5 transition-colors duration-500 ${
+                          className={`h-[3px] w-5 transition-colors duration-150 ${
                             ci < a.chapter || (on && k <= a.idx) ? (ci === 0 ? 'bg-[var(--red)]' : 'bg-[var(--ink)]') : 'bg-[var(--line)]'
                           }`}
                         />
@@ -100,7 +121,7 @@ export default function Showcase() {
                   refs.current[k] = el
                 }}
                 data-i={k}
-                className={`flex flex-col justify-center py-10 transition-opacity duration-500 lg:min-h-[78vh] lg:py-0 ${
+                className={`flex flex-col justify-center py-10 transition-opacity duration-150 lg:min-h-[78vh] lg:py-0 ${
                   k === active ? 'lg:opacity-100' : 'lg:opacity-25'
                 }`}
               >

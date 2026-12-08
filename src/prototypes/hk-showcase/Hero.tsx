@@ -36,7 +36,8 @@ export default function Hero() {
   }, [i, paused, go])
 
   const s = heroSlides[i]
-  const regionalCount = heroSlides.filter((x) => x.group === 'Regional').length
+  const groupLabel = { Kingdom: 'Kingdom', Regional: 'Regional', 'Global landmark': 'Global' } as const
+  const tagLabel = { Kingdom: 'Made in the Kingdom', Regional: 'Regional project', 'Global landmark': 'Global landmark' } as const
 
   return (
     <>
@@ -49,7 +50,7 @@ export default function Hero() {
     >
       <div className="relative">
       <div
-        className="scoop-bl relative h-[52vh] min-h-[340px] w-full overflow-hidden bg-[var(--ink)] md:h-[70vh] md:max-h-[780px] md:min-h-[520px] [--r:96px] md:[--r:164px]"
+        className="scoop-bl relative h-[56vh] min-h-[360px] w-full overflow-hidden bg-[var(--ink)] md:h-[80vh] md:max-h-[900px] md:min-h-[560px] [--r:96px] md:[--r:164px]"
         onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touch.current === null) return
@@ -70,8 +71,9 @@ export default function Hero() {
             >
               <img
                 src={sl.img}
-                alt={`${sl.title}, ${sl.place}`}
+                alt={sl.group === 'Kingdom' ? 'Riyadh skyline with the Kingdom Centre tower' : `${sl.title}, ${sl.place}`}
                 className="h-full w-full object-cover"
+                style={{ objectPosition: sl.pos ?? '50% 50%' }}
                 loading={k === 0 ? 'eager' : 'lazy'}
               />
             </div>
@@ -79,7 +81,7 @@ export default function Hero() {
         })}
         {/* Group marker sits on the image edge, flat, not over the middle of the picture */}
         <div className="absolute right-0 top-0 z-10 bg-white px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] md:px-5 md:py-3">
-          <span className={s.group === 'Regional' ? 'text-[var(--red)]' : 'text-[var(--ink)]'}>{s.group === 'Regional' ? 'Regional project' : 'Global landmark'}</span>
+          <span className={s.group === 'Global landmark' ? 'text-[var(--ink)]' : 'text-[var(--red)]'}>{tagLabel[s.group]}</span>
         </div>
       </div>
 
@@ -108,8 +110,8 @@ export default function Hero() {
               <p className="max-w-[44ch] text-[15.5px] leading-relaxed text-[var(--mute)]">{s.body}</p>
               <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
                 <span className="text-[14px] font-medium">{s.spec}</span>
-                <a href="#projects" className="inline-flex items-center gap-2 text-[14px] font-medium text-[var(--red)]">
-                  <span className="link-u">View project</span> <Arrow />
+                <a href={s.cta?.href ?? '#projects'} className="inline-flex items-center gap-2 text-[14px] font-medium text-[var(--red)]">
+                  <span className="link-u">{s.cta?.label ?? 'View project'}</span> <Arrow />
                 </a>
               </div>
             </Reveal>
@@ -127,12 +129,13 @@ export default function Hero() {
                 aria-label={`Show ${sl.title}`}
                 aria-current={k === i}
               >
-                {(k === 0 || k === regionalCount) && (
+                {k === 0 || heroSlides[k - 1].group !== sl.group ? (
                   <span className="mb-2 hidden text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[var(--mute)] md:block">
-                    {k === 0 ? 'Regional' : 'Global'}
+                    {groupLabel[sl.group]}
                   </span>
+                ) : (
+                  <span className="mb-2 hidden h-[17px] md:block" />
                 )}
-                {k !== 0 && k !== regionalCount && <span className="mb-2 hidden h-[17px] md:block" />}
                 <span className="relative block h-[2px] overflow-hidden bg-[var(--line)]">
                   {k < i && <span className="absolute inset-0 bg-[var(--ink)]" />}
                   {k === i && (

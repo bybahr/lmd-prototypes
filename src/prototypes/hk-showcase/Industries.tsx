@@ -1,19 +1,21 @@
 import type { ReactNode } from 'react'
 import { industries } from './data'
-import { useScrollProgress } from './hooks'
+import { usePreload, useScrollProgress } from './hooks'
 import { Arrow } from './Header'
 
 export default function Industries() {
-  const [ref, p] = useScrollProgress<HTMLDivElement>()
+  const HEADER = 72 // sticky header height; the pin sits right under it
+  const [ref, p] = useScrollProgress<HTMLDivElement>(HEADER)
   const n = industries.length
-  const active = Math.min(n - 1, Math.floor(p * n * 0.999))
+  const active = Math.min(n - 1, Math.floor(p * n))
+  usePreload(industries.map((it) => it.img))
   const ind = industries[active]
 
   const jump = (k: number) => {
     const el = ref.current
     if (!el) return
-    const top = el.getBoundingClientRect().top + window.scrollY
-    const total = el.offsetHeight - window.innerHeight
+    const top = el.getBoundingClientRect().top + window.scrollY - HEADER
+    const total = el.offsetHeight - (window.innerHeight - HEADER)
     window.scrollTo({ top: top + ((k + 0.5) / n) * total, behavior: 'smooth' })
   }
 
@@ -39,7 +41,7 @@ export default function Industries() {
                       </span>
                       <span className="relative block h-[2px] bg-[var(--line)]">
                         <span
-                          className="absolute inset-0 origin-left bg-[var(--red)] transition-transform duration-300"
+                          className="absolute inset-0 origin-left bg-[var(--red)] "
                           style={{ transform: `scaleX(${k < active ? 1 : k === active ? Math.min(1, p * n - k) : 0})` }}
                         />
                       </span>
@@ -52,7 +54,7 @@ export default function Industries() {
             <div className="mt-8 grid min-h-0 flex-1 grid-cols-12 gap-x-6">
               <div className="col-span-5 flex flex-col justify-between pr-8">
                 <div key={active}>
-                  <p className="rise on text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--mute)]">
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--mute)]">
                     {String(active + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
                   </p>
                   <Swap>
@@ -81,8 +83,13 @@ export default function Industries() {
               <figure className="col-span-7 flex min-h-0 flex-col">
                 <div className="scoop-br relative min-h-0 flex-1 overflow-hidden bg-[var(--soft)] [--r:120px]">
                   {industries.map((it, k) => (
-                    <div key={it.name} className={`wipe absolute inset-0 ${k <= active ? 'on' : ''}`} style={{ zIndex: k }}>
-                      <img src={it.img} alt={it.caption} className="h-full w-full object-cover" loading="lazy" />
+                    <div
+                      key={it.name}
+                      className="absolute inset-0"
+                      style={{ opacity: k === active ? 1 : 0, zIndex: k === active ? 1 : 0 }}
+                      aria-hidden={k !== active}
+                    >
+                      <img src={it.img} alt={it.caption} className="h-full w-full object-cover" decoding="async" />
                     </div>
                   ))}
                 </div>
@@ -117,10 +124,6 @@ export default function Industries() {
   )
 }
 
-function Swap({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
-  return (
-    <div className="animate-[hks-swap_0.6s_cubic-bezier(0.22,0.8,0.2,1)_both]" style={{ animationDelay: `${delay}ms` }}>
-      {children}
-    </div>
-  )
+function Swap({ children }: { children: ReactNode; delay?: number }) {
+  return <div>{children}</div>
 }
