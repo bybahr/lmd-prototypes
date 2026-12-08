@@ -154,8 +154,8 @@ export const slides: Slide[] = [
 export const intro = {
   kicker: { en: 'Leyard Middle East', ar: 'ليارد الشرق الأوسط' },
   title: {
-    en: 'Making the world more visual. Now made in the Kingdom.',
-    ar: 'نجعل العالم أكثر وضوحاً. والآن نصنع في المملكة.',
+    en: 'Making the world more visual.',
+    ar: 'نجعل العالم أكثر وضوحاً.',
   },
   body: [
     {
@@ -343,7 +343,7 @@ export const sectionTitles = {
 export const heroSaudi = {
   mark: { en: 'Made in Saudi Arabia', ar: 'صُنع في السعودية' },
   vision: { en: 'Supporting Vision 2030', ar: 'دعماً لرؤية ٢٠٣٠' },
-  title: { en: 'LED walls, made in Saudi Arabia', ar: 'شاشات LED تُصنع في السعودية' },
+  title: { en: 'Now made in the Kingdom of Saudi Arabia', ar: 'الآن نصنع في المملكة العربية السعودية' },
   body: {
     en: 'We make LED video walls in our own production facility in the Kingdom, backed by local sales and service teams. Steady pricing, delivery within weeks.',
     ar: 'نصنع جدران فيديو LED في منشأة الإنتاج الخاصة بنا داخل المملكة، بدعم من فرق مبيعات وخدمة محلية. أسعار مستقرة وتسليم خلال أسابيع.',
