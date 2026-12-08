@@ -189,13 +189,6 @@ function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }
   )
 }
 
-const saudiFacts = [
-  { t: 'Made in the Kingdom', d: 'Our own production facility in Saudi Arabia makes LED video walls for the region.' },
-  { t: 'Made in Saudi · Vision 2030', d: 'A joint venture with Saudi Engineer Holding Group, which holds 51%.' },
-  { t: 'Delivered within weeks', d: 'Producing locally keeps pricing steady and lead times short.' },
-  { t: 'Local sales and service', d: 'Every project is backed by our teams in Saudi Arabia.' },
-]
-
 /** Persistent statement above the project slider: the Saudi factory is the first thing people read. */
 function MadeInSaudi() {
   const [on, setOn] = useState(false)
@@ -205,7 +198,7 @@ function MadeInSaudi() {
   }, [])
   return (
     <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-6 gap-y-8 px-5 pb-8 pt-8 md:px-10 md:pb-12 md:pt-14">
-      <div className={`rise col-span-12 lg:col-span-6 ${on ? 'on' : ''}`}>
+      <div className={`rise col-span-12 lg:col-span-8 ${on ? 'on' : ''}`}>
         <h1 className="display text-[30px] leading-[1.08] sm:text-[40px] xl:text-[54px]">
           LED walls,
           <br />
@@ -227,18 +220,6 @@ function MadeInSaudi() {
           </a>
         </div>
       </div>
-      <dl className="col-span-12 grid grid-cols-2 gap-x-5 gap-y-6 self-end lg:col-span-5 lg:col-start-8 lg:gap-x-8 lg:gap-y-8">
-        {saudiFacts.map((f, k) => (
-          <div
-            key={f.t}
-            className={`rise border-t pt-4 ${k === 0 ? 'border-[var(--red)]' : 'border-[var(--ink)]'} ${on ? 'on' : ''}`}
-            style={{ transitionDelay: `${150 + k * 80}ms` }}
-          >
-            <dt className="text-[15px] font-semibold leading-snug md:text-[16.5px]">{f.t}</dt>
-            <dd className="mt-1.5 text-[13.5px] leading-snug text-[var(--mute)] md:text-[14.5px]">{f.d}</dd>
-          </div>
-        ))}
-      </dl>
     </div>
   )
 }
