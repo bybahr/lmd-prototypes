@@ -21,7 +21,7 @@ export const nav: NavItem[] = [
       { heading: 'MicroLED', links: ['Planar DirectLight Pro', 'Planar DirectLight Slim', 'Planar Komodo'] },
       { heading: 'Fine pitch LED', links: ['Leyard TVF', 'Leyard AT', 'Leyard VHC', 'Leyard M135'] },
       { heading: 'All-in-one', links: ['Leyard MGP Complete', 'Leyard UC Complete', 'Complete video walls'] },
-      { heading: 'More', links: ['Leyard NEV (large venues)', 'Leyard LN rental', 'Planar Clarity Matrix G3', 'Controllers & software', 'Infinity Cinema Wall'] },
+      { heading: 'More', links: ['Leyard NEV', 'Leyard LN rental', 'Planar Clarity Matrix G3', 'Controllers & software', 'Infinity Cinema Wall'] },
     ],
     feature: { img: S + 'product-mgp-complete.webp', title: 'Leyard MGP Complete', caption: '108″ to 217″ all-in-one walls' },
   },

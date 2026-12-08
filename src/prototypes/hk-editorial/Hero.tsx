@@ -41,7 +41,7 @@ export default function Hero() {
             <a href="#planner" className="rounded-[3px] bg-[var(--red)] px-5 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[var(--ink)]">
               Plan your wall
             </a>
-            <a href="#products" className="ulink text-[14px] font-medium">
+            <a href="#products" className="ulink py-3 text-[14px] font-medium">
               Explore products
             </a>
           </div>
@@ -60,7 +60,7 @@ export default function Hero() {
         <div aria-roledescription="carousel" aria-label="Landmark projects in the region" className="mt-12 grid grid-cols-12 gap-x-6 lg:mt-16 lg:gap-x-8">
           <div className="order-2 col-span-12 mt-8 flex flex-col lg:order-1 lg:col-span-4 lg:mt-0 lg:pb-2">
             <p className="text-[13px] font-medium text-[var(--mute)]">Landmark projects in the region</p>
-            <div key={i} className="fade-in mt-5 lg:mt-8">
+            <div key={i} className="fade-in mt-5 min-h-[248px] sm:min-h-0 lg:mt-8">
               <h2 className="display text-[24px] sm:text-[32px] xl:text-[38px]">{s.title}</h2>
               <p className="mt-5 max-w-[34ch] text-[16px] leading-[1.55] text-[var(--ink)]/80 lg:text-[17px]">{s.line}</p>
               <dl className="mt-7 grid grid-cols-2 gap-6 border-t border-[var(--line)] pt-5 text-[14px]">
@@ -77,7 +77,7 @@ export default function Hero() {
                 </div>
               </dl>
             </div>
-            <a href="#cases" className="ulink mt-8 self-start text-[14px] font-medium lg:mt-auto lg:pt-10">
+            <a href="#cases" className="ulink mt-6 self-start py-2 text-[14px] font-medium lg:mt-8">
               See the project →
             </a>
           </div>

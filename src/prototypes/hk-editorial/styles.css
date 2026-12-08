@@ -61,7 +61,29 @@
 
 .hke .ulink {
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-  transition: background-size 0.35s ease;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Even rag in headings, no orphans in body copy */
+.hke h1,
+.hke h2,
+.hke h3,
+.hke .display {
+  text-wrap: balance;
+}
+.hke p,
+.hke dd,
+.hke dt,
+.hke figcaption {
+  text-wrap: pretty;
+}
+
+.hke :focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 .hke .ulink:hover,
 .hke .ulink:focus-visible {

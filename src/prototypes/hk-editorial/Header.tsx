@@ -134,7 +134,7 @@ export default function Header() {
                 All {item.label.toLowerCase()} →
               </a>
             </div>
-            <div className="col-span-6 grid grid-cols-3 gap-x-8 gap-y-8 border-l border-[var(--line)] pl-10">
+            <div className="col-span-6 grid gap-x-8 gap-y-8 border-l border-[var(--line)] pl-10" style={{ gridTemplateColumns: `repeat(${Math.max(item.groups.length, 3)}, minmax(0, 1fr))` }}>
               {item.groups.map((g, gi) => (
                 <div key={gi}>
                   <p className="h-5 text-[12px] font-medium uppercase tracking-[0.08em] text-[var(--mute)]">{g.heading}</p>
@@ -183,10 +183,12 @@ export default function Header() {
                   {n.groups.map((g, gi) => (
                     <div key={gi}>
                       {g.heading && <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--mute)]">{g.heading}</p>}
-                      <ul className="mt-3 space-y-2">
+                      <ul className="mt-2">
                         {g.links.map((l) => (
                           <li key={l} className="text-[15px]">
-                            <a href="#">{l}</a>
+                            <a href="#" className="block py-1.5">
+                              {l}
+                            </a>
                           </li>
                         ))}
                       </ul>

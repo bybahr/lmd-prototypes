@@ -3,7 +3,7 @@ import { P, S, stats } from './data'
 /* Company intro + stats (HK: "Global Leader in Visual Effect Technology") */
 export function Intro() {
   return (
-    <section className="pt-28 lg:pt-44">
+    <section className="pt-28 lg:pt-48">
       <div className="wrap">
         <p className="text-[13px] font-medium text-[var(--mute)]">About Leyard Middle East</p>
         <p className="mt-8 max-w-[24ch] text-[30px] font-light leading-[1.12] tracking-[-0.01em] sm:text-[44px] lg:text-[64px] xl:text-[76px]">
@@ -64,8 +64,7 @@ export function MadeInSaudi() {
           <div className="col-span-12 flex flex-col lg:col-span-5 lg:pl-4">
             <h2 className="display text-[30px] sm:text-[40px] xl:text-[48px]">
               A Saudi
-              <br />
-              joint venture
+              <br className="hidden sm:block" /> joint venture
             </h2>
             <p className="mt-7 max-w-[40ch] text-[17px] leading-[1.65] text-[var(--ink)]/85">
               Leyard Middle East was founded in 2024 by Saudi Engineer Holding Group and Leyard. Its plant in the Kingdom produces LED displays
@@ -145,7 +144,7 @@ export function Milestone() {
 
 export function Green() {
   return (
-    <section className="pt-28 lg:pt-44">
+    <section className="pt-28 lg:pt-48">
       <div className="wrap">
         <div className="grid grid-cols-12 gap-x-6 gap-y-10 border-t border-[var(--ink)] pt-8 lg:gap-x-8">
           <div className="col-span-12 lg:col-span-4">

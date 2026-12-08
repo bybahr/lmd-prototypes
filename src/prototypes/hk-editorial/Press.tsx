@@ -86,19 +86,19 @@ export function Contact() {
           <div className="col-span-12 grid gap-10 sm:col-span-6 lg:col-span-6 lg:col-start-7 lg:grid-cols-2">
             <div>
               <p className="text-[13px] font-medium text-[var(--mute)]">Sales, Riyadh</p>
-              <a href="mailto:sales@leyardme.sa" className="ulink mt-3 block text-[20px] font-medium sm:text-[22px]">
+              <a href="mailto:sales@leyardme.sa" className="ulink mt-3 block w-fit text-[20px] font-medium sm:text-[22px]">
                 sales@leyardme.sa
               </a>
-              <a href="tel:+966555902751" className="ulink mt-1 block text-[17px]">
+              <a href="tel:+966555902751" className="ulink mt-1 block w-fit text-[17px]">
                 +966 555 902 751
               </a>
             </div>
             <div>
               <p className="text-[13px] font-medium text-[var(--mute)]">After-sales service</p>
-              <a href="mailto:support-emea@leyardgroup.com" className="ulink mt-3 block break-all text-[17px]">
+              <a href="mailto:support-emea@leyardgroup.com" className="ulink mt-3 block w-fit break-all text-[17px]">
                 support-emea@leyardgroup.com
               </a>
-              <a href="tel:+4971212614170" className="ulink mt-1 block text-[17px]">
+              <a href="tel:+4971212614170" className="ulink mt-1 block w-fit text-[17px]">
                 +49 7121 2614170
               </a>
             </div>
@@ -119,7 +119,7 @@ export function Contact() {
 export function Footer() {
   const cols = nav.slice(0, 4)
   return (
-    <footer className="mt-28 border-t border-[var(--line)] lg:mt-48">
+    <footer className="mt-24 border-t border-[var(--line)] lg:mt-32">
       <div className="wrap pb-10 pt-14 lg:pt-20">
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-12 lg:gap-x-8">
           <div className="col-span-2 lg:col-span-4">
@@ -135,13 +135,13 @@ export function Footer() {
           {cols.map((c) => (
             <div key={c.label} className="lg:col-span-2">
               <p className="text-[13px] font-medium">{c.label}</p>
-              <ul className="mt-4 space-y-2 text-[14px] text-[var(--mute)]">
+              <ul className="mt-3 text-[14px] text-[var(--mute)]">
                 {c.groups
                   .flatMap((g) => g.links)
                   .slice(0, 6)
                   .map((l) => (
                     <li key={l}>
-                      <a href="#" className="ulink hover:text-[var(--ink)]">
+                      <a href="#" className="inline-block py-1 transition-colors hover:text-[var(--ink)]">
                         {l}
                       </a>
                     </li>
@@ -154,12 +154,12 @@ export function Footer() {
         <div className="mt-16 flex flex-col gap-4 border-t border-[var(--line)] pt-6 text-[13px] text-[var(--mute)] sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Leyard Middle East. All rights reserved.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <a href="#" className="ulink">LinkedIn</a>
-            <a href="#" className="ulink">Instagram</a>
-            <a href="#" className="ulink">X</a>
-            <a href="#" className="ulink">YouTube</a>
-            <a href="#" className="ulink">Privacy policy</a>
-            <a href="#" className="ulink">Terms</a>
+            <a href="#" className="ulink py-1">LinkedIn</a>
+            <a href="#" className="ulink py-1">Instagram</a>
+            <a href="#" className="ulink py-1">X</a>
+            <a href="#" className="ulink py-1">YouTube</a>
+            <a href="#" className="ulink py-1">Privacy policy</a>
+            <a href="#" className="ulink py-1">Terms</a>
           </div>
         </div>
       </div>
