@@ -26,7 +26,7 @@ export function Hero() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"
-      aria-label="LED walls made in Saudi Arabia, with landmark projects"
+      aria-label="Landmark projects"
     >
       <div className="mx-auto grid max-w-[1360px] gap-8 px-5 pt-8 pb-6 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:pt-10">
         {/* Persistent Saudi message: stays put while the landmark photos rotate */}
@@ -34,30 +34,17 @@ export function Hero() {
           <div className="flex items-center gap-3">
             <img src={`${HK}/saudi-made.svg`} alt="Saudi Made" className="h-12 w-12 shrink-0" />
             <p className="text-[13px] leading-snug font-medium text-[var(--ink-2)]">
-              Made in Saudi<br />Supporting Vision 2030
+              Our own factory<br />in the Kingdom
             </p>
           </div>
           <h1 className="display mt-6 text-[30px] sm:text-[40px] xl:text-[48px]">
             LED walls, made in <span className="text-[var(--red)]">Saudi Arabia</span>
           </h1>
           <p className="mt-5 max-w-[46ch] text-[16.5px] leading-relaxed text-[var(--ink-2)]">
-            With our own production facility in the Kingdom, Leyard Middle East makes LED video walls for customers across the region.
-            Every project is backed by our local sales and service teams in Saudi Arabia.
+            Leyard Middle East builds LED video walls in its own Saudi facility and ships them to customers across the region.
+            Our sales and service teams are local too, so every project is planned, installed and looked after from here.
           </p>
-          <dl className="mt-7 grid max-w-[460px] grid-cols-2 border-t border-[var(--line)]">
-            {[
-              ['Made in KSA', '0.9–3.9 mm pitch'],
-              ['Resolution', 'Full HD to 4K'],
-              ['Delivery', 'Within weeks'],
-              ['Sales & service', 'Riyadh, KSA'],
-            ].map(([k, v], n) => (
-              <div key={k} className={`border-b border-[var(--line)] py-3 ${n % 2 === 0 ? 'pr-4' : 'border-l pl-4'}`}>
-                <dt className="text-[12px] text-[var(--ink-3)]">{k}</dt>
-                <dd className="num mt-0.5 text-[16px] font-semibold">{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="flex flex-wrap items-center gap-3 pt-7 lg:mt-auto lg:pb-2">
+          <div className="flex flex-wrap items-center gap-3 pt-8">
             <a href="#products" className="inline-flex h-11 items-center rounded-[3px] bg-[var(--red)] px-5 text-[14px] font-semibold text-white hover:bg-[#93212a]">
               Browse products
             </a>
@@ -120,13 +107,13 @@ export function Hero() {
 
 export function Intro() {
   const stats: [string, string][] = [
-    ['51%', 'Saudi Engineer Holding Group'],
-    ['49%', 'Leyard Hong Kong'],
-    ['1995', 'Leyard founded'],
-    ['30+', 'years of display experience'],
+    ['0.9–3.9 mm', 'Pixel pitch produced locally'],
+    ['Full HD to 4K', 'Resolution range'],
+    ['Weeks', 'Typical delivery time'],
+    ['Riyadh', 'Sales and service team'],
   ]
   return (
-    <section id="made-in-ksa" className="scroll-mt-[68px] bg-white pt-20 md:pt-28">
+    <section id="made-in-ksa" className="scroll-mt-[68px] border-t border-[var(--line)] bg-white py-20 md:py-28">
       <div className="mx-auto grid max-w-[1360px] gap-10 px-5 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-7">
           <figure>
@@ -137,18 +124,18 @@ export function Intro() {
           </figure>
         </div>
         <div className="flex flex-col lg:col-span-5">
-          <h2 className="display text-[26px] sm:text-[32px] xl:text-[38px]">Made in Saudi, for Vision 2030</h2>
+          <h2 className="display text-[26px] sm:text-[32px] xl:text-[38px]">A Saudi joint venture with global roots</h2>
           <p className="mt-6 text-[16.5px] leading-relaxed text-[var(--ink-2)]">
-            Leyard Middle East is a joint venture between Saudi Engineer Holding Group and Leyard, a global display maker since 1995 and the parent of Planar.
-            It produces LED displays and LED lighting in the Kingdom, in support of Made in Saudi and Vision 2030.
+            Saudi Engineer Holding Group owns 51% of Leyard Middle East and Leyard Hong Kong 49%. Behind it stands Leyard, a display maker since 1995 and the parent of Planar,
+            with more than 30 years of display experience.
           </p>
           <p className="mt-4 text-[16.5px] leading-relaxed text-[var(--ink-2)]">
-            By producing in the Kingdom, we keep pricing steady and deliver within weeks. Selected series come with the Leyard Saudi Arabia EverCare™ Lifetime Warranty.
+            Local production keeps pricing steady and lead times short. Selected series come with the Leyard Saudi Arabia EverCare™ Lifetime Warranty.
           </p>
           <dl className="mt-8 grid grid-cols-2 border-t border-[var(--line)] lg:mt-auto">
             {stats.map(([n, l], k) => (
               <div key={l} className={`border-b border-[var(--line)] py-4 ${k % 2 === 0 ? 'pr-4' : 'border-l pl-4'}`}>
-                <dt className="num text-[26px] font-semibold tracking-[-0.02em]">{n}</dt>
+                <dt className="num text-[22px] font-semibold tracking-[-0.02em] sm:text-[26px]">{n}</dt>
                 <dd className="mt-0.5 text-[13px] text-[var(--ink-2)]">{l}</dd>
               </div>
             ))}

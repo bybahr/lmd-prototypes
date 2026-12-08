@@ -27,7 +27,7 @@ export function Catalog({ tab, setTab }: { tab: CategoryId | 'all'; setTab: (t: 
         <h2 className="display max-w-[16ch] text-[30px] sm:text-[40px] lg:text-[52px]">Our products</h2>
         <p className="mt-5 max-w-[56ch] text-[17px] leading-relaxed text-[var(--ink-2)]">
           Leyard and Planar LED, LCD and cinema walls, sold, installed and serviced from Riyadh.
-          LED walls from 0.9 to 3.9 mm are made in our facility in Saudi Arabia.
+          Our Saudi plant covers LED from 0.9 to 3.9 mm.
         </p>
       </div>
 

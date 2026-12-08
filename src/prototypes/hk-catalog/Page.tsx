@@ -20,12 +20,12 @@ export default function Page() {
       <Header onCategory={goTo} />
       <main>
         <Hero />
-        <Intro />
+        <Solutions />
         <Catalog tab={tab} setTab={setTab} />
         <Planner />
+        <Intro />
         <Milestone onCategory={goTo} />
         <Cases onCategory={goTo} />
-        <Solutions />
         <News />
         <Contact />
       </main>

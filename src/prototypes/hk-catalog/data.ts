@@ -244,7 +244,7 @@ export const news = [
   {
     date: '2024.02.01',
     title: 'Leyard and Saudi Engineer Holding Group form a joint venture to make LED in the Kingdom',
-    body: 'EHG holds 51% and Leyard Hong Kong 49%. Leyard Middle East produces LED displays and LED lighting, in support of Made in Saudi and Vision 2030.',
+    body: 'EHG holds 51% and Leyard Hong Kong 49%. The new company produces LED displays and LED lighting in Saudi Arabia.',
     img: `${HK}/photos/saudi-jv-signing.jpg`,
   },
   {
