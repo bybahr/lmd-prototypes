@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { categories, products, type CategoryId, type Product } from './data'
 
 type Env = 'all' | 'indoor' | 'outdoor'
@@ -15,6 +15,36 @@ export function Catalog({ tab, setTab }: { tab: CategoryId | 'all'; setTab: (t: 
       ),
     [tab, env],
   )
+  const visible = useMemo(() => new Set(list.map((p) => p.id)), [list])
+
+  // On every filter change: keep the chosen tab inside the (scrollable) strip, and if the reader
+  // was deep in the grid, bring its top back under the sticky bar so a shorter list never
+  // leaves them below the section.
+  const strip = useRef<HTMLDivElement>(null)
+  const bar = useRef<HTMLDivElement>(null)
+  const grid = useRef<HTMLUListElement>(null)
+  const first = useRef(true)
+  useLayoutEffect(() => {
+    if (first.current) { first.current = false; return }
+    const st = strip.current, active = st?.querySelector<HTMLElement>('[aria-selected="true"]')
+    if (st && active) {
+      const l = active.offsetLeft - st.offsetLeft, r = l + active.offsetWidth
+      if (l < st.scrollLeft) st.scrollTo({ left: l - 16 })
+      else if (r > st.scrollLeft + st.clientWidth) st.scrollTo({ left: r - st.clientWidth + 16 })
+    }
+    // where the bar sits once stuck (it may have scrolled away with the section if the list just got shorter)
+    const b = bar.current
+    const barBottom = b ? parseFloat(getComputedStyle(b).top) + b.offsetHeight : 0
+    const top = grid.current?.getBoundingClientRect().top ?? 0
+    if (top < barBottom) {
+      // grid top lands just under the sticky bar (above the "n series" row)
+      const y = window.scrollY + top - barBottom - 64
+      window.scrollTo({ top: y })
+      // the browser's scroll anchoring can nudge it back after the list shrinks; reassert next frame
+      requestAnimationFrame(() => window.scrollTo({ top: y }))
+    }
+  }, [tab, env])
+
   const meta = tab === 'all' ? null : categories.find((c) => c.id === tab)!
   const tabs: { id: CategoryId | 'all'; label: string; n: number }[] = [
     { id: 'all', label: 'All', n: products.length },
@@ -32,9 +62,9 @@ export function Catalog({ tab, setTab }: { tab: CategoryId | 'all'; setTab: (t: 
       </div>
 
       {/* Category switcher: sticks under the header while you browse */}
-      <div className="sticky top-[68px] z-30 mt-10 border-y border-[var(--line)] bg-white">
+      <div ref={bar} className="sticky top-[68px] z-30 mt-10 border-y border-[var(--line)] bg-white">
         <div className="mx-auto flex max-w-[1360px] items-stretch px-5 lg:px-10">
-          <div role="tablist" aria-label="Product categories" className="no-scrollbar -mb-px flex flex-1 overflow-x-auto">
+          <div ref={strip} role="tablist" aria-label="Product categories" className="no-scrollbar -mb-px flex flex-1 overflow-x-auto">
             {tabs.map((t) => (
               <button
                 key={t.id}
@@ -92,9 +122,10 @@ export function Catalog({ tab, setTab }: { tab: CategoryId | 'all'; setTab: (t: 
           </div>
         </div>
 
-        <ul key={`${tab}-${env}`} className="grid grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--line)] lg:grid-cols-3 xl:grid-cols-4">
-          {list.map((p, i) => (
-            <li key={p.id} className="card-in bg-white" style={{ animationDelay: `${Math.min(i, 8) * 35}ms` }}>
+        <ul ref={grid} className="grid grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--line)] lg:grid-cols-3 xl:grid-cols-4">
+          {/* All cards stay mounted; filters only toggle visibility, so images never reload. */}
+          {products.map((p) => (
+            <li key={p.id} className={`card-in bg-white ${visible.has(p.id) ? '' : 'hidden'}`}>
               <ProductCard p={p} />
             </li>
           ))}
@@ -143,7 +174,6 @@ function ProductCard({ p }: { p: Product }) {
         <img
           src={p.img}
           alt={`${p.brand} ${p.name}`}
-          loading="lazy"
           className="absolute inset-0 h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
         />
         {p.tag && (

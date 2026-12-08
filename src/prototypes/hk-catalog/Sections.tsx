@@ -61,7 +61,7 @@ export function Hero() {
                 key={sl.img}
                 src={sl.img}
                 alt={sl.title}
-                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${k === i ? 'opacity-100' : 'opacity-0'}`}
+                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${k === i ? 'opacity-100' : 'opacity-0'}`}
               />
             ))}
           </div>
@@ -284,7 +284,7 @@ export function Solutions() {
         {solutions.map((s, k) => (
           <a key={s.name} href="#" className="group w-[62vw] shrink-0 snap-start sm:w-[280px]">
             <div className={`aspect-[3/4] overflow-hidden rounded-[4px] bg-[var(--mist)] ${k === 0 ? 'scoop-tr' : ''}`}>
-              <img src={s.img} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+              <img src={s.img} alt="" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
             </div>
             <p className="mt-3 flex items-baseline justify-between text-[16px] font-semibold group-hover:text-[var(--red)]">
               {s.name}

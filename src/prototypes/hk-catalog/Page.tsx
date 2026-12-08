@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type MouseEvent } from 'react'
 import './hk-catalog.css'
 import { Catalog } from './Catalog'
+import { products, slides, solutions } from './data'
 import type { CategoryId } from './data'
 import { Header } from './Header'
 import { Planner } from './Planner'
@@ -13,6 +14,19 @@ export default function Page() {
   const goTo = useCallback((c: CategoryId | 'all') => {
     setTab(c)
     requestAnimationFrame(() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }, [])
+
+  // Warm every image that swaps on a tab change, slide change, mega-menu or planner pick,
+  // so switching never waits on the network or the decoder.
+  useEffect(() => {
+    const urls = [...products.map((p) => p.img), ...slides.map((s) => s.img), ...solutions.map((s) => s.img)]
+    const keep = [...new Set(urls)].map((u) => {
+      const im = new Image()
+      im.src = u
+      im.decode?.().catch(() => {})
+      return im
+    })
+    return () => { keep.length = 0 }
   }, [])
 
   useEffect(() => {
